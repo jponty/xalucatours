@@ -21,6 +21,8 @@ import SeoHead from "@/components/SeoHead";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { getSeoMeta } from "@/lib/seoMeta";
 import { seoImageForRoute } from "@/lib/seoImages";
+import { getRouteStructuredData } from "@/lib/seoStructuredData";
+import { canonicalUrl, PUBLIC_SITE_ORIGIN } from "@/lib/siteConfig";
 
 /**
  * Single resolver — reads the current pathname and renders the right page.
@@ -56,7 +58,14 @@ const LocalizedRouter = () => {
 
   // Per-page SEO: title + description + canonical + hreflang + a branded,
   // shared 1200x630 brand social image for every resolved page.
-  const meta = getSeoMeta(routeId, lang, routeId ? pathFor(lang, routeId) : undefined);
+  const routePath = routeId ? pathFor(lang, routeId) : undefined;
+  const meta = getSeoMeta(routeId, lang, routePath);
+  const image = seoImageForRoute(routeId);
+  const jsonLd = getRouteStructuredData(routeId, {
+    url: canonicalUrl(routePath),
+    site: PUBLIC_SITE_ORIGIN,
+    meta,
+  });
   const hreflang = routeId
     ? { es: pathFor("es", routeId), en: pathFor("en", routeId), fr: pathFor("fr", routeId) }
     : undefined;
@@ -66,9 +75,10 @@ const LocalizedRouter = () => {
       <SeoHead
         title={meta.title}
         description={meta.description}
-        image={seoImageForRoute(routeId)}
+        image={image}
         lang={lang}
         hreflang={hreflang}
+        jsonLd={jsonLd}
       />
       {Component ? <Component /> : <StubPage routeId={routeId} />}
     </>

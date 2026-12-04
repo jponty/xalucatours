@@ -16,6 +16,7 @@ import {
 import { DayGalleryEditor } from "@/components/DayGalleryEditor";
 import ImageContactBubble from "@/components/ImageContactBubble";
 import { Img } from "@/components/Img";
+import { imageBankAlt } from "@/lib/imageBank";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
 import monogramaX from "@/assets/monograma-x-crop.png";
 
@@ -42,6 +43,21 @@ import monogramaX from "@/assets/monograma-x-crop.png";
 const EXTRA_COUNT = 9;
 
 const VER_GALERIA = { es: "Ver galería", en: "View gallery", fr: "Voir la galerie" };
+const GALLERY_CONTROLS = {
+  es: { image: "Ver imagen", previous: "Imagen anterior", next: "Imagen siguiente", close: "Cerrar galería" },
+  en: { image: "View image", previous: "Previous image", next: "Next image", close: "Close gallery" },
+  fr: { image: "Voir l’image", previous: "Image précédente", next: "Image suivante", close: "Fermer la galerie" },
+};
+
+const slideSource = (slide) => resolveGalleryUrl(
+  slide.url || (slide.slot ? getSlotUrl(slide.slot) : null) || slide.fallback
+);
+
+const authoredAlt = (value) => {
+  const text = typeof value === "string" ? value.trim() : "";
+  // The gallery editor used uploaded filenames as the default description.
+  return /\.(?:avif|gif|heic|heif|jpe?g|png|tiff?|webp)$/i.test(text) ? "" : text;
+};
 
 const buildImages = (base, day) => {
   const extras = Array.isArray(day.gallery) ? day.gallery : [];
@@ -61,6 +77,7 @@ const buildImages = (base, day) => {
 
 export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   const { lang } = useLanguage();
+  const controls = GALLERY_CONTROLS[lang] || GALLERY_CONTROLS.es;
   const { imageEditMode } = useEditMode();
   // Page-namespaced base → legacy inline-CMS slots, independent per URL.
   const base = useSlotId(`day.${day.id}`);
@@ -101,12 +118,12 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
       return dynamic.map((im, i) => ({
         id: `dyn-${i}`,
         url: resolveGalleryUrl(im.url),
-        alt: im.alt || alt,
+        alt: authoredAlt(im.alt),
         ratio: i === 0 ? "5/6" : "1/1",
       }));
     }
     return buildImages(base, day).map((im) => ({ ...im, id: im.slot }));
-  }, [dynamic, base, day, alt]);
+  }, [dynamic, base, day]);
 
   const [active, setActive] = useState(0);
   const touchX = useRef(null);
@@ -117,6 +134,11 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   // Clamp active if the gallery shrank (e.g. images deleted in admin).
   const safeActive = active < total ? active : 0;
   const current = slides[safeActive] || slides[0];
+  const photoAlt = (slide, src = slideSource(slide)) => slide.alt || imageBankAlt(src, lang);
+  const thumbnailLabel = (slide, index) => {
+    const description = photoAlt(slide);
+    return `${controls.image} ${index + 1}${description ? ` · ${description}` : ""}`;
+  };
 
   const renderImg = (slide, thumb) => {
     // In Image Edit Mode we suppress the per-image overlay/cropper and unify
@@ -127,18 +149,19 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
         <EditableImage
           slot={slide.slot}
           fallback={slide.fallback}
-          alt={thumb ? `${alt} · ${slide.id}` : alt}
+          alt={alt}
+          describeSource={imageBankAlt}
           aspectRatio={thumb ? "1/1" : slide.ratio}
-          imgProps={{ loading: "lazy" }}
+          imgProps={thumb ? { loading: "lazy", alt: "" } : { loading: "lazy" }}
           className="absolute inset-0 w-full h-full object-cover"
         />
       );
     }
-    const raw = slide.url || (slide.slot ? getSlotUrl(slide.slot) : null) || slide.fallback;
+    const src = slideSource(slide);
     return (
       <Img
-        src={resolveGalleryUrl(raw)}
-        alt={slide.alt || alt}
+        src={src}
+        alt={thumb ? "" : photoAlt(slide, src) || alt}
         width={thumb ? 200 : 1024}
         className="absolute inset-0 w-full h-full object-cover"
       />
@@ -169,12 +192,6 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
     const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     touchX.current = null;
-  };
-
-  // Resolve a single displayable URL for the fullscreen lightbox (object-contain).
-  const lightboxSrc = (slide) => {
-    const raw = slide?.url || (slide?.slot ? getSlotUrl(slide.slot) : null) || slide?.fallback;
-    return resolveGalleryUrl(raw);
   };
 
   // Lightbox: lock page scroll + keyboard nav (Esc / arrows).
@@ -246,7 +263,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           <button
             type="button"
             data-testid={`day-gallery-prev-${day.id}`}
-            aria-label="Imagen anterior"
+            aria-label={controls.previous}
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(-1); }}
             className="absolute left-3 top-1/2 -translate-y-1/2 z-[20] inline-flex items-center justify-center w-10 h-10 bg-[#1A1513]/55 hover:bg-[#1A1513]/85 text-[#FDFBF7] backdrop-blur-sm transition-colors"
           >
@@ -255,7 +272,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           <button
             type="button"
             data-testid={`day-gallery-next-${day.id}`}
-            aria-label="Imagen siguiente"
+            aria-label={controls.next}
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); go(1); }}
             className="absolute right-3 top-1/2 -translate-y-1/2 z-[20] inline-flex items-center justify-center w-10 h-10 bg-[#1A1513]/55 hover:bg-[#1A1513]/85 text-[#FDFBF7] backdrop-blur-sm transition-colors"
           >
@@ -301,7 +318,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
                 type="button"
                 data-thumb-idx={i}
                 data-testid={`day-gallery-thumb-${day.id}-${i}`}
-                aria-label={`Ver imagen ${i + 1}`}
+                aria-label={thumbnailLabel(img, i)}
                 aria-current={on}
                 onClick={() => setActive(i)}
                 className={`relative shrink-0 w-[72px] h-[72px] md:w-[84px] md:h-[84px] overflow-hidden bg-[#1A1513] transition-all duration-200 ${
@@ -359,7 +376,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
               <button
                 type="button"
                 data-testid={`day-gallery-lightbox-close-${day.id}`}
-                aria-label="Cerrar galería"
+                aria-label={controls.close}
                 onClick={() => setLightboxOpen(false)}
                 className="inline-flex items-center justify-center w-10 h-10 border border-[#FDFBF7]/20 text-[#FDFBF7]/80 hover:bg-[#FDFBF7]/10 hover:text-[#FDFBF7] transition-colors"
               >
@@ -377,8 +394,8 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           >
             <img
               key={current.id}
-              src={lightboxSrc(current)}
-              alt={current.alt || alt}
+              src={slideSource(current)}
+              alt={photoAlt(current) || alt}
               data-testid={`day-gallery-lightbox-image-${day.id}`}
               className="max-h-full max-w-full object-contain shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]"
             />
@@ -387,7 +404,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
                 <button
                   type="button"
                   data-testid={`day-gallery-lightbox-prev-${day.id}`}
-                  aria-label="Imagen anterior"
+                  aria-label={controls.previous}
                   onClick={(e) => { e.stopPropagation(); go(-1); }}
                   className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 md:w-12 md:h-12 bg-[#FDFBF7]/10 hover:bg-[#FDFBF7]/25 text-[#FDFBF7] backdrop-blur-sm transition-colors"
                 >
@@ -396,7 +413,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
                 <button
                   type="button"
                   data-testid={`day-gallery-lightbox-next-${day.id}`}
-                  aria-label="Imagen siguiente"
+                  aria-label={controls.next}
                   onClick={(e) => { e.stopPropagation(); go(1); }}
                   className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 md:w-12 md:h-12 bg-[#FDFBF7]/10 hover:bg-[#FDFBF7]/25 text-[#FDFBF7] backdrop-blur-sm transition-colors"
                 >
@@ -415,7 +432,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
                   key={`lb-${img.id}`}
                   type="button"
                   data-testid={`day-gallery-lightbox-thumb-${day.id}-${i}`}
-                  aria-label={`Ver imagen ${i + 1}`}
+                  aria-label={thumbnailLabel(img, i)}
                   aria-current={on}
                   onClick={() => setActive(i)}
                   className={`relative shrink-0 w-[60px] h-[60px] md:w-[72px] md:h-[72px] overflow-hidden bg-[#1A1513] transition-all duration-200 ${

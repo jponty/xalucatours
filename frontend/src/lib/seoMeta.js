@@ -34,6 +34,18 @@ const withBrand = (label) => ({
 
 const SEO = {
   home: DEFAULT_SEO,
+  tourDesiertoAtlas56: {
+    title: withBrand(T(
+      "Erg Chebbi y el Alto Atlas · 5 noches",
+      "Erg Chebbi and the High Atlas · 5 nights",
+      "Erg Chebbi et le Haut Atlas · 5 nuits"
+    )),
+    description: T(
+      "Ruta de seis días de Erfoud a Ouarzazate por las dunas del Erg Chebbi, las gargantas del Todra y el Alto Atlas.",
+      "A six-day journey from Erfoud to Ouarzazate via the Erg Chebbi dunes, the Todra Gorge and the High Atlas.",
+      "Un circuit de six jours d’Erfoud à Ouarzazate, par les dunes de l’Erg Chebbi, les gorges du Todra et le Haut Atlas."
+    ),
+  },
   privacy: {
     title: withBrand(T("Información de privacidad", "Privacy information", "Informations de confidentialité")),
     description: T(

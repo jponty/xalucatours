@@ -62,6 +62,33 @@ export const IMG = {
   essaouiraPort:   U("photo-1519594445471-0e5f86b3fb09"), // fishing boats + sunset
 };
 
+// Describe the photo itself. A stock photo may illustrate several different stops.
+const PHOTO_ALT = {
+  dunes: ["Dunas doradas del Sáhara", "Golden dunes in the Sahara", "Dunes dorées du Sahara"],
+  dunesRocky: ["Meseta rocosa del desierto", "Rocky desert plateau", "Plateau rocheux du désert"],
+  camelCaravan: ["Caravana de dromedarios entre las dunas", "Camel caravan among the dunes", "Caravane de dromadaires dans les dunes"],
+  camelDunes: ["Dromedarios en las dunas", "Camels in the dunes", "Dromadaires dans les dunes"],
+  desertWoman: ["Una mujer junto a dromedarios en el desierto", "A woman beside camels in the desert", "Une femme près de dromadaires dans le désert"],
+  atlasMisty: ["Montañas del Atlas entre la niebla", "Atlas Mountains in the mist", "Montagnes de l’Atlas dans la brume"],
+  atlasSnowy: ["Minarete de la Kutubía con el Atlas nevado al fondo", "Koutoubia minaret with the snow-covered Atlas behind it", "Minaret de la Koutoubia devant l’Atlas enneigé"],
+  atlasValley: ["Vista aérea de un valle con casas", "Aerial view of a valley with houses", "Vue aérienne d’une vallée avec des maisons"],
+  atlasVillage: ["Casas de adobe en un pueblo bereber", "Adobe houses in a Berber village", "Maisons en terre dans un village berbère"],
+  kasbahArch: ["Arco de ladrillo de una kasbah", "Brick arch in a kasbah", "Arc en brique d’une kasbah"],
+  kasbahGate: ["Entrada con un arco ornamentado", "Entrance with an ornate arch", "Entrée avec un arc orné"],
+  riadFountain: ["Fuente con mosaicos en el patio de un riad", "Mosaic fountain in a riad courtyard", "Fontaine en mosaïque dans la cour d’un riad"],
+  riadInterior: ["Fuente ornamentada en el interior de un riad", "Ornate fountain inside a riad", "Fontaine ornée à l’intérieur d’un riad"],
+  marketBaskets: ["Cestas de mimbre en un mercado", "Wicker baskets at a market", "Paniers en osier sur un marché"],
+};
+
+const photoPath = (url) => url?.split(/[?#]/)[0];
+const photoAltByPath = new Map(
+  Object.entries(PHOTO_ALT).map(([key, alt]) => [photoPath(IMG[key]), alt])
+);
+
+export function imageBankAlt(url, lang) {
+  return photoAltByPath.get(photoPath(url))?.[{ es: 0, en: 1, fr: 2 }[lang] ?? 0];
+}
+
 /* Convenience: variable-width helper for hero banners. */
 export const banner = (key, w = 1600) => {
   const url = IMG[key];

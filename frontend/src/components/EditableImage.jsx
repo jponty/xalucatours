@@ -173,7 +173,7 @@ const EmptyState = ({ className, aspectRatio, alt, slot }) => (
      lib/imageUrl for Unsplash / Pexels / our /api/files proxy.
    • Falls back to the code default ONLY if the real image errors.
 ------------------------------------------------------------ */
-const SmartImage = ({ url, fallback, alt, className, imgProps, aspectRatio, slot, priority, sizes, ready }) => {
+const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgProps, aspectRatio, slot, priority, sizes, ready }) => {
   const resolved = resolveUrl(url);
   const resolvedFallback = resolveUrl(fallback);
 
@@ -184,6 +184,7 @@ const SmartImage = ({ url, fallback, alt, className, imgProps, aspectRatio, slot
   const imgRef = useRef(null);
 
   const currentSrc = src || resolvedFallback;
+  const imageAlt = describeSource?.(currentSrc, lang) || alt;
   const canOptimize = isOptimizable(currentSrc);
 
   useEffect(() => {
@@ -277,7 +278,7 @@ const SmartImage = ({ url, fallback, alt, className, imgProps, aspectRatio, slot
       src={finalSrc}
       srcSet={finalSrcSet}
       sizes={finalSizes}
-      alt={alt}
+      alt={imageAlt}
       className={`${className} cms-img-fade${skeletonClass}`}
       style={{ ...ratioStyle, ...blurStyle }}
       onLoad={handleLoad}
@@ -286,7 +287,7 @@ const SmartImage = ({ url, fallback, alt, className, imgProps, aspectRatio, slot
       decoding="async"
       fetchPriority={priority ? "high" : undefined}
       data-cms-image-slot={slot || undefined}
-      data-cms-alt={alt || undefined}
+      data-cms-alt={imageAlt || undefined}
       {...imgProps}
     />
   );
@@ -324,6 +325,7 @@ export const EditableImage = ({
   name,
   fallback,
   alt = "",
+  describeSource,
   className = "",
   imgProps = {},
   aspectRatio,
@@ -483,6 +485,8 @@ export const EditableImage = ({
         url={effectiveUrl}
         fallback={cleared ? null : fallback}
         alt={effectiveAlt}
+        describeSource={altI18n?.[lang] ? undefined : describeSource}
+        lang={lang}
         className={className}
         imgProps={imgProps}
         aspectRatio={aspectRatio}

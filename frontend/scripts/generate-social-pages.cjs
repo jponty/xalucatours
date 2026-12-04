@@ -23,11 +23,15 @@ async function main() {
   const { ROUTES, SUPPORTED_LANGS, pathFor, canonicalUrl, PUBLIC_SITE_ORIGIN: SITE, blogPosts } = await loadSiteData();
   const { seoImageForRoute } = await importData("src/lib/seoImages.js");
   const { getSeoMeta } = await importData("src/lib/seoMeta.js");
+  const { getRouteStructuredData } = await importData("src/lib/seoStructuredData.js");
   const written = new Set();
 
-  const replaceMeta = (html, { lang, url, image, meta, alternates, noindex, article }) => {
+  const replaceMeta = (html, { lang, url, image, meta, alternates, noindex, article, routeId }) => {
     const canonical = canonicalUrl(url);
     const absoluteImage = `${SITE}${image}`;
+    const jsonLd = getRouteStructuredData(routeId, {
+      url: canonical, site: SITE, meta,
+    });
     const result = html
       .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
       .replace(/<meta property="og:locale" content="[^"]*"\s*\/>/, `<meta property="og:locale" content="${{ es: "es_ES", en: "en_GB", fr: "fr_FR" }[lang]}" />`)
@@ -41,6 +45,7 @@ async function main() {
       ...Object.entries({ ...alternates, "x-default": alternates.es }).map(([code, path]) =>
         `<link rel="alternate" hreflang="${code}" href="${canonicalUrl(path)}" />`),
       ...(noindex ? ['<meta name="robots" content="noindex,follow" />'] : []),
+      ...(jsonLd ? [`<script type="application/ld+json" data-seo="dynamic">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`] : []),
       "</head>",
     ].join("\n"));
     const browseLabel = { es: "Explorar viajes", en: "Explore trips", fr: "Explorer les voyages" }[lang];
@@ -60,14 +65,14 @@ async function main() {
       .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`);
   };
 
-  const writeRoute = ({ lang, url, image, meta, alternates, noindex, article }) => {
+  const writeRoute = ({ lang, url, image, meta, alternates, noindex, article, routeId }) => {
     const normalizedUrl = url === "/" ? url : url.replace(/\/$/, "");
     if (written.has(normalizedUrl)) return;
     written.add(normalizedUrl);
     const relative = normalizedUrl.replace(/^\//, "");
     const output = path.join(BUILD, relative, "index.html");
     fs.mkdirSync(path.dirname(output), { recursive: true });
-    const html = replaceMeta(template, { lang, url: normalizedUrl, image, meta, alternates, noindex, article });
+    const html = replaceMeta(template, { lang, url: normalizedUrl, image, meta, alternates, noindex, article, routeId });
     fs.writeFileSync(output, html);
     if (relative) fs.writeFileSync(path.join(BUILD, `${relative}.html`), html);
   };
@@ -77,7 +82,7 @@ async function main() {
     const alternates = Object.fromEntries(SUPPORTED_LANGS.map((code) => [code, pathFor(code, routeId)]));
     for (const lang of SUPPORTED_LANGS) {
       const url = pathFor(lang, routeId);
-      writeRoute({ lang, url, image: seoImageForRoute(routeId),
+      writeRoute({ lang, url, routeId, image: seoImageForRoute(routeId),
         meta: getSeoMeta(routeId, lang, url), alternates, noindex: routeId === "favorites" });
     }
   }
