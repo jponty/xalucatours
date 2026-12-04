@@ -26,3 +26,28 @@ test("canonical and social metadata use the public origin without tracking param
     delete global.IS_REACT_ACT_ENVIRONMENT;
   }
 });
+
+test("React replaces a prerendered JSON-LD script instead of duplicating it", () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  const previousPath = window.location.href;
+  const prerendered = document.createElement("script");
+  prerendered.type = "application/ld+json";
+  prerendered.dataset.seo = "dynamic";
+  prerendered.text = JSON.stringify({ "@type": "Organization", name: "Xaluca Tours" });
+  document.head.appendChild(prerendered);
+  try {
+    window.history.replaceState({}, "", "/");
+    act(() => root.render(<SeoHead title="Xaluca Tours" lang="es" jsonLd={{ "@type": "Organization", name: "Xaluca Tours" }} />));
+    const scripts = document.head.querySelectorAll('script[type="application/ld+json"][data-seo="dynamic"]');
+    expect(scripts).toHaveLength(1);
+    expect(JSON.parse(scripts[0].textContent).name).toBe("Xaluca Tours");
+  } finally {
+    act(() => root.unmount());
+    container.remove();
+    prerendered.remove();
+    window.history.replaceState({}, "", previousPath);
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
