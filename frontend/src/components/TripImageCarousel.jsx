@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { pick } from "@/contexts/LanguageContext";
 import { Img } from "@/components/Img";
 import XalucaLogoBadge from "@/components/XalucaLogoBadge";
+import { imageBankAlt } from "@/lib/imageBank";
 
 const T = (es, en, fr) => ({ es, en, fr });
 const COPY = {
@@ -21,6 +22,7 @@ export default function TripImageCarousel({
   showBadge = true,
   showCount = true,
   testidPrefix = "trip-carousel",
+  renderFrame,
   children,
 }) {
   const [active, setActive] = useState(0);
@@ -60,20 +62,37 @@ export default function TripImageCarousel({
   };
 
   if (!total) {
-    return (
-      <div className={`flex items-center justify-center bg-[#EEE4D7] text-[#9A6B4D] ${className}`} data-testid={`${testidPrefix}-empty`}>
+    const photo = (
+      <div className={`relative overflow-hidden flex items-center justify-center bg-[#EEE4D7] text-[#9A6B4D] ${className}`} data-trip-card-image="" data-testid={`${testidPrefix}-empty`}>
         <Images className="h-6 w-6" strokeWidth={1.3} />
         {children}
       </div>
     );
+    return renderFrame ? renderFrame({ photo }) : photo;
   }
 
-  return (
+  const controls = total > 1 && (
+    <>
+      <button type="button" onClick={(event) => move(event, -1)} aria-label={pick(COPY.previous, lang)}
+        data-testid={`${testidPrefix}-previous`}
+        className="pointer-events-auto absolute left-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-white/45 bg-[#1A1513]/55 text-white opacity-100 backdrop-blur-sm transition-all hover:bg-[#C16542] md:opacity-0 md:group-hover/carousel:opacity-100 md:focus-visible:opacity-100">
+        <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
+      </button>
+      <button type="button" onClick={(event) => move(event, 1)} aria-label={pick(COPY.next, lang)}
+        data-testid={`${testidPrefix}-next`}
+        className="pointer-events-auto absolute right-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-white/45 bg-[#1A1513]/55 text-white opacity-100 backdrop-blur-sm transition-all hover:bg-[#C16542] md:opacity-0 md:group-hover/carousel:opacity-100 md:focus-visible:opacity-100">
+        <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
+      </button>
+    </>
+  );
+
+  const photo = (
     <div
       className={`group/carousel relative overflow-hidden bg-[#E9DED0] touch-pan-y ${className}`}
       aria-roledescription="carousel"
       aria-label={`${pick(COPY.label, lang)} · ${title}`}
       data-testid={testidPrefix}
+      data-trip-card-image=""
       data-image-count={total}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
@@ -82,7 +101,7 @@ export default function TripImageCarousel({
       <Img
         key={images[safeActive]}
         src={images[safeActive]}
-        alt={`${title} · ${safeActive + 1}`}
+        alt={imageBankAlt(images[safeActive], lang) || ""}
         width={720}
         priority={priorityFirst && safeActive === 0}
         className={`absolute inset-0 h-full w-full object-cover animate-in fade-in duration-500 ${imageClassName}`}
@@ -96,28 +115,8 @@ export default function TripImageCarousel({
           <span className="text-[9px] font-semibold tracking-[0.16em] text-white">{safeActive + 1} / {total}</span>
         </div>
       )}
-      {total > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={(event) => move(event, -1)}
-            aria-label={pick(COPY.previous, lang)}
-            data-testid={`${testidPrefix}-previous`}
-            className="absolute left-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-white/45 bg-[#1A1513]/55 text-white opacity-100 backdrop-blur-sm transition-all hover:bg-[#C16542] md:opacity-0 md:group-hover/carousel:opacity-100 md:focus-visible:opacity-100"
-          >
-            <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
-          </button>
-          <button
-            type="button"
-            onClick={(event) => move(event, 1)}
-            aria-label={pick(COPY.next, lang)}
-            data-testid={`${testidPrefix}-next`}
-            className="absolute right-2 top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center border border-white/45 bg-[#1A1513]/55 text-white opacity-100 backdrop-blur-sm transition-all hover:bg-[#C16542] md:opacity-0 md:group-hover/carousel:opacity-100 md:focus-visible:opacity-100"
-          >
-            <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
-          </button>
-        </>
-      )}
+      {!renderFrame && controls}
     </div>
   );
+  return renderFrame ? renderFrame({ photo, controls }) : photo;
 }

@@ -5,6 +5,13 @@ import { execFileSync } from "child_process";
 import { ROUTES, SUPPORTED_LANGS, pathFor } from "./routes";
 import { canonicalUrl } from "./siteConfig";
 import { getSeoMeta } from "./seoMeta";
+import { getRouteStructuredData } from "./seoStructuredData";
+import { UPCOMING_DEPARTURES } from "./upcomingDepartures";
+
+const STRUCTURED_ROUTES = {
+  home: "Organization", tourDesiertoAtlas56: "TouristTrip",
+  contact: "ContactPage", toursLanding: "CollectionPage", tourUpcoming: "CollectionPage",
+};
 
 const escapeHtml = (value) => value.replace(/[<>&"']/g, (char) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",
@@ -29,6 +36,23 @@ test("every route publishes identical clean-URL HTML and directory metadata on t
         seen.add(route);
         expect(index).toContain(`hreflang="${lang}"`);
         if (id === "favorites") expect(index).toContain('name="robots" content="noindex,follow"');
+        if (STRUCTURED_ROUTES[id]) {
+          const scripts = [...index.matchAll(/<script type="application\/ld\+json" data-seo="dynamic">(.*?)<\/script>/g)];
+          expect(scripts).toHaveLength(1);
+          const schema = JSON.parse(scripts[0][1]);
+          expect(schema).toEqual(getRouteStructuredData(id, {
+            url: canonicalUrl(route), site: "https://xalucatours.com", lang,
+            meta: getSeoMeta(id, lang, route), departures: UPCOMING_DEPARTURES,
+            routeUrl: (id) => ROUTES[id] ? canonicalUrl(pathFor(lang, id)) : undefined,
+          }));
+          expect(schema["@type"]).toBe(STRUCTURED_ROUTES[id]);
+          if (id === "contact") expect(schema.about).toEqual({ "@id": "https://xalucatours.com/#organization" });
+          if (id === "tourUpcoming") {
+            expect(schema.mainEntity.itemListElement).toEqual(UPCOMING_DEPARTURES.filter((d) => d.tripRouteId).map((departure, i) => ({
+              "@type": "ListItem", position: i + 1, name: departure.title[lang], url: canonicalUrl(pathFor(lang, departure.tripRouteId)),
+            })));
+          }
+        }
         expect(index).not.toContain("xalucatravel.com");
         if (relative) expect(fs.readFileSync(path.join(output, `${relative}.html`), "utf8")).toBe(index);
       }

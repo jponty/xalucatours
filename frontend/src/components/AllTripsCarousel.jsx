@@ -5,6 +5,7 @@ import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { pathFor } from "@/lib/routes";
 import { tripHeroSlot, tripHeroImage, tripTextSlot } from "@/lib/tripHero";
 import EditableImage from "@/components/EditableImage";
+import { imageBankAlt } from "@/lib/imageBank";
 import EditableText from "@/components/EditableText";
 import TripCardActions from "@/components/TripCardActions";
 import FromPrice from "@/components/FromPrice";
@@ -226,6 +227,7 @@ export default function AllTripsCarousel() {
                     slot={tripHeroSlot(trip.routeId)}
                     fallback={tripHeroImage(trip.routeId) || trip.image}
                     alt={pick(trip.title, lang)}
+                    describeSource={imageBankAlt}
                     imgProps={{ loading: "lazy" }}
                     aspectRatio="4/5"
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"

@@ -9,6 +9,7 @@ import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import ImageContactBubble from "@/components/ImageContactBubble";
 import FromPrice from "@/components/FromPrice";
 import { SOUTH_TRIPS, NORTH_TRIPS, FULL_TRIPS, SHORT_TRIPS } from "@/lib/homeCarousels";
+import { imageBankAlt } from "@/lib/imageBank";
 
 /* ============================================================
    OurTrips — editorial bento grid of trip categories
@@ -153,6 +154,7 @@ const FeaturedCard = ({ trip, lang }) => {
         slot={`home.trips.${trip.id}`}
         fallback={trip.image}
         alt={pick(trip.title, lang)}
+        describeSource={imageBankAlt}
         imgProps={{ loading: "lazy" }}
         aspectRatio={trip.featured ? "16/10" : "4/5"}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
@@ -209,17 +211,18 @@ const SmallCard = ({ trip, lang }) => {
       className="group relative overflow-hidden bg-[#FBF5EA] border border-[#2C2621]/8 hover:border-[#2C2621]/25 transition-colors"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-[#1A1513]">
-        <Link to={to} aria-label={pick(trip.title, lang)} className="block absolute inset-0 z-[1]">
+        <div className="absolute inset-0">
           <EditableImage
             slot={`home.trips.${trip.id}`}
             fallback={trip.image}
             alt={pick(trip.title, lang)}
+            describeSource={imageBankAlt}
             imgProps={{ loading: "lazy" }}
             aspectRatio="16/10"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-[#1A1513]/85 via-[#1A1513]/30 to-[#1A1513]/10" />
-        </Link>
+        </div>
         <XalucaLogoBadge testid={`our-trips-logo-${trip.id}`} />
         {/* Tag */}
         <span className="absolute top-4 left-4 z-[2] inline-flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-[#FDFBF7] text-on-image pointer-events-none">
@@ -237,15 +240,15 @@ const SmallCard = ({ trip, lang }) => {
         <ImageContactBubble slug={`our-trips-${trip.id}`} align="left" />
       </div>
 
-      <Link to={to} className="block p-6 md:p-7">
+      <div className="p-6 md:p-7">
         <h3 className="font-serif-x text-2xl md:text-[26px] leading-[1.1] tracking-tight text-[#2C2621]">
-          {pick(trip.title, lang)}
+          <Link to={to} className="after:absolute after:inset-0 after:z-[1] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[#C16542]">{pick(trip.title, lang)}</Link>
         </h3>
         <p className="mt-3 text-[14px] text-[#5C5248] leading-[1.7] line-clamp-2">
           {pick(trip.desc, lang)}
         </p>
         {CATEGORY_ROUTE_IDS[trip.id]?.length ? (
-          <div className="mt-4">
+          <div className="relative z-[2] mt-4 w-fit">
             <FromPrice tone="dark" size="sm" routeIds={CATEGORY_ROUTE_IDS[trip.id]} testid={`our-trips-from-${trip.id}`} />
           </div>
         ) : null}
@@ -260,7 +263,7 @@ const SmallCard = ({ trip, lang }) => {
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.6} />
           </span>
         </div>
-      </Link>
+      </div>
     </div>
   );
 };

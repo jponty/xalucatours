@@ -11,7 +11,7 @@ import { useFavorites } from "@/contexts/FavoritesContext";
 import { pathFor } from "@/lib/routes";
 import { CONTACT } from "@/lib/data";
 import { REGIONS, EXPERIENCES, TRIPS } from "@/lib/tripsData";
-import { IMG } from "@/lib/imageBank";
+import { IMG, imageBankAlt } from "@/lib/imageBank";
 import ContactForm from "@/components/ContactForm";
 import HomeAllTripsCatalog from "@/components/HomeAllTripsCatalog";
 import EditableImage from "@/components/EditableImage";
@@ -219,6 +219,7 @@ const RegionsSection = ({ t, lang }) => (
                 slot={`viajes.region.${r.id}`}
                 fallback={r.image}
                 alt={pick(r.label, lang)}
+                describeSource={imageBankAlt}
                 aspectRatio="3/4"
                 imgProps={{ loading: "lazy" }}
                 className="ken-burns absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -297,6 +298,7 @@ const ExperiencesSection = ({ t, lang }) => (
                   slot={`viajes.experience.${e.id}`}
                   fallback={e.image}
                   alt={pick(e.label, lang)}
+                  describeSource={imageBankAlt}
                   aspectRatio="5/3"
                   imgProps={{ loading: "lazy" }}
                   className="absolute inset-0 w-full h-full object-cover opacity-70 transition-all duration-[1200ms] ease-out group-hover:opacity-100 group-hover:scale-[1.05]"
@@ -461,6 +463,7 @@ const TripExplorer = ({ t, lang }) => {
                     slot={`viajes.trip.${trip.id}`}
                     fallback={trip.image}
                     alt={pick(trip.title, lang)}
+                    describeSource={imageBankAlt}
                     aspectRatio="4/3"
                     imgProps={{ loading: "lazy" }}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -597,6 +600,7 @@ const ProximasSalidas = ({ t, lang }) => {
                   slot={`viajes.proxima.${d.id || i}`}
                   fallback={d.image}
                   alt={pick(d.title, lang)}
+                  describeSource={imageBankAlt}
                   aspectRatio="5/4"
                   imgProps={{ loading: "lazy" }}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"

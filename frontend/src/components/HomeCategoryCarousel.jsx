@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Clock, Compass, Ma
 import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { pathFor } from "@/lib/routes";
 import EditableImage from "@/components/EditableImage";
+import { imageBankAlt } from "@/lib/imageBank";
 import EditableText from "@/components/EditableText";
 import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import CardHighlightsMarquee from "@/components/CardHighlightsMarquee";
@@ -65,6 +66,7 @@ const TripCard = ({ trip, lang, tone, accent, ctaLabel, compactMeta }) => {
             slot={imgSlot}
             fallback={imgFallback}
             alt={pick(trip.title, lang)}
+            describeSource={imageBankAlt}
             imgProps={{ loading: "lazy" }}
             aspectRatio="4/3"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"

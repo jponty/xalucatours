@@ -9,6 +9,7 @@ import { MAP_ZONES, buildMoroccoTripMapIndex, tripsForMapSelection } from "@/lib
 import { tripHeroSlot, tripTextSlot } from "@/lib/tripHero";
 import EditableImage from "@/components/EditableImage";
 import EditableText from "@/components/EditableText";
+import { imageBankAlt } from "@/lib/imageBank";
 import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import xMonogramBorde from "@/assets/monograma-x-borde.png";
 import "./HomeMoroccoTripMap.css";
@@ -114,16 +115,18 @@ export default function HomeMoroccoTripMap() {
             </div>
             {available.length ? <div className="morocco-trip-map-cards">
               {available.slice(0, visibleCount).map((trip) => <article className="morocco-trip-map-card" key={trip.routeId}>
-                <Link to={pathFor(lang, trip.routeId)} className="morocco-trip-map-card-image" aria-label={`${pick(COPY.view, lang)}: ${pick(trip.title, lang)}`}>
-                  <EditableImage slot={tripHeroSlot(trip.routeId)} fallback={trip.image} alt={pick(trip.title, lang)} imgProps={{ loading: "lazy" }} className="morocco-trip-map-card-photo w-full h-full object-cover" />
+                <Link to={pathFor(lang, trip.routeId)} className="flex w-full min-w-0" aria-labelledby={`morocco-map-trip-${trip.routeId}`}>
+                <div className="morocco-trip-map-card-image">
+                  <EditableImage slot={tripHeroSlot(trip.routeId)} fallback={trip.image} alt={pick(trip.title, lang)} describeSource={imageBankAlt} imgProps={{ loading: "lazy" }} className="morocco-trip-map-card-photo w-full h-full object-cover" />
                   <img src={xMonogramBorde} alt="" aria-hidden="true" className="morocco-trip-map-card-monogram" />
-                </Link>
+                </div>
                 <div className="morocco-trip-map-card-body">
                   <EditableText as="span" slot={tripTextSlot(trip.routeId, "duration")} defaults={trip.duration} multiline={false} className="overline text-[#C16542] block" />
-                  <EditableText as="h4" slot={tripTextSlot(trip.routeId, "title")} defaults={trip.title} multiline={false} className="font-serif-x text-xl text-[#2C2621] leading-tight mt-2 block" />
+                  <div id={`morocco-map-trip-${trip.routeId}`}><EditableText as="h4" slot={tripTextSlot(trip.routeId, "title")} defaults={trip.title} multiline={false} className="font-serif-x text-xl text-[#2C2621] leading-tight mt-2 block" /></div>
                   <EditableText as="p" slot={tripTextSlot(trip.routeId, "summary")} defaults={trip.summary} className="text-sm text-[#5C5248] leading-relaxed mt-2 block" />
-                  <Link to={pathFor(lang, trip.routeId)} className="morocco-trip-map-card-link">{pick(COPY.view, lang)} <ArrowUpRight size={15} /></Link>
+                  <span className="morocco-trip-map-card-link">{pick(COPY.view, lang)} <ArrowUpRight aria-hidden="true" size={15} /></span>
                 </div>
+                </Link>
               </article>)}
             </div> : <p className="text-[#5C5248] py-10">{pick(COPY.empty, lang)}</p>}
             {available.length > visibleCount && <button type="button" className="morocco-trip-map-more" onClick={() => setVisibleCount((count) => count + 6)}>{pick(COPY.more, lang)}</button>}

@@ -5,6 +5,7 @@ const mockNavigate = jest.fn();
 jest.mock("react-router-dom", () => ({
   Link: ({ to, children, onClick, ...props }) => <a href={to} {...props} onClick={(event) => {
     onClick?.(event);
+    if (event.defaultPrevented) return;
     event.preventDefault();
     mockNavigate(to);
   }}>{children}</a>,
@@ -26,6 +27,7 @@ import { getTripParams, resolveTripContext, setTripContext } from "@/lib/tripCon
 import { getProgramTiers } from "@/lib/programPricing";
 import { getFromPrice } from "@/lib/pricing";
 import { PROGRAM_TRK_89 } from "@/lib/programs/tangerRak89";
+import { IMG } from "@/lib/imageBank";
 
 const trip = XALUCA_TRIPS.find(({ routeId }) => routeId === "tourMarrakechFez67");
 test("Tangier–Marrakech finder card uses the exact nine-day programme and its tariff", () => {
@@ -41,7 +43,7 @@ const get = (suffix) => container.querySelector(`[data-testid="trip-finder-${suf
 const carouselControl = (suffix) => container.querySelector(`[data-testid="trip-finder-carousel-${trip.routeId}-${suffix}"]`);
 const activeImage = () => get("carousel").querySelector("img");
 const click = (element) => act(() => element.click());
-const pointer = (type, pointerType = "mouse", target = get("image-link")) => act(() => {
+const pointer = (type, pointerType = "mouse", target = get("carousel")) => act(() => {
   const event = new MouseEvent(type, { bubbles: true, relatedTarget: document.body });
   Object.defineProperty(event, "pointerType", { value: pointerType });
   target.dispatchEvent(event);
@@ -49,7 +51,7 @@ const pointer = (type, pointerType = "mouse", target = get("image-link")) => act
 const touch = (type, x, y) => act(() => {
   const event = new Event(type, { bubbles: true, cancelable: true });
   Object.defineProperty(event, type === "touchstart" ? "touches" : "changedTouches", { value: [{ clientX: x, clientY: y }] });
-  get("image-link").dispatchEvent(event);
+  get("carousel").dispatchEvent(event);
 });
 
 beforeEach(() => {
@@ -78,20 +80,21 @@ afterEach(() => {
 test("opens a connected panel on mouse hover, preserving the original card and its links", () => {
   expect(get("more").getAttribute("aria-expanded")).toBe("false");
   expect(get("details").hasAttribute("inert")).toBe(true);
-  expect(get("details-cta").tabIndex).toBe(-1);
+  expect(get("details-cta")).toBeNull();
   expect(get("details-contact-cta").tabIndex).toBe(-1);
   pointer("pointerover");
   expect(get("card").dataset.expanded).toBe("true");
   expect(get("details").getAttribute("aria-hidden")).toBe("false");
   expect(get("details").hasAttribute("inert")).toBe(false);
-  expect(get("details-cta").tabIndex).toBe(0);
   expect(get("details-contact-cta").tabIndex).toBe(0);
   expect(container.querySelector("h3").textContent).toBe(tt(trip.name, "es"));
   expect(get("price").textContent).toContain("1.135 €");
   expect(get("card").textContent).toContain("6 noches · 7 días");
   expect(activeImage().getAttribute("src")).toBe(images[0]);
-  expect([...container.querySelectorAll("a")].filter((link) => link !== get("details-contact-cta"))
-    .every((link) => link.getAttribute("href") === pathFor("es", trip.routeId))).toBe(true);
+  const programLinks = [...container.querySelectorAll("a")].filter((link) => link.getAttribute("href") === pathFor("es", trip.routeId));
+  expect(programLinks).toEqual([get("main-link")]);
+  expect(get("carousel").closest("a")).toBe(get("main-link"));
+  expect(document.getElementById(get("main-link").getAttribute("aria-labelledby")).textContent).toBe(tt(trip.name, "es"));
   expect(get("details-contact-cta").getAttribute("href")).toBe(`/contacto?trip=${trip.routeId}`);
   expect(container.querySelector("a a, a button")).toBeNull();
   pointer("pointerout");
@@ -120,13 +123,13 @@ test("starts expanded on mobile/tablet, without a disclosure or extra interactio
   expect(get("card").dataset.expanded).toBe("true");
   expect(get("details").getAttribute("aria-hidden")).toBe("false");
   expect(get("details").hasAttribute("inert")).toBe(false);
-  expect(get("details-cta").tabIndex).toBe(0);
+  expect(get("main-link").tabIndex).toBe(0);
   expect(get("details-contact-cta").tabIndex).toBe(0);
   touch("touchstart", 250, 100);
   touch("touchend", 100, 110);
   expect(activeImage().getAttribute("src")).toBe(images[1]);
   expect(get("card").dataset.expanded).toBe("true");
-  click(get("details-cta"));
+  click(get("main-link"));
   expect(mockNavigate).toHaveBeenCalledWith(pathFor("es", trip.routeId));
 });
 
@@ -135,27 +138,27 @@ test("hovering the title or price alone does not open the panel on desktop", () 
   pointer("pointerover", "mouse", get("price"));
   expect(get("card").dataset.expanded).toBe("false");
   pointer("pointerover");
-  pointer("pointerover", "mouse", get("details-cta"));
+  pointer("pointerover", "mouse", get("details-contact-cta"));
   expect(get("card").dataset.expanded).toBe("true");
 });
 
 test("supports keyboard disclosure and Escape restores focus instead of hiding it", () => {
   get("more").focus();
   click(get("more"));
-  get("details-cta").focus();
-  act(() => get("details-cta").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+  get("details-contact-cta").focus();
+  act(() => get("details-contact-cta").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
   expect(get("card").dataset.expanded).toBe("false");
   expect(document.activeElement).toBe(get("more"));
 });
 
 test("keeps a hovered panel open if the keyboard focus moves into it", () => {
   pointer("pointerover");
-  get("details-cta").focus();
+  get("details-contact-cta").focus();
   pointer("pointerout");
   act(() => jest.advanceTimersByTime(200));
   expect(get("card").dataset.expanded).toBe("true");
-  click(get("details-cta"));
-  expect(mockNavigate).toHaveBeenCalledWith(pathFor("es", trip.routeId));
+  click(get("details-contact-cta"));
+  expect(mockNavigate).toHaveBeenCalledWith(`/contacto?trip=${trip.routeId}`);
 });
 
 test("the information CTA replaces stale context and never opens the trip programme", () => {
@@ -165,8 +168,6 @@ test("the information CTA replaces stale context and never opens the trip progra
   expect(cta.textContent).toBe("Solicitar información");
   expect(cta.classList.contains("bg-[#C16542]")).toBe(true);
   expect(cta.classList.contains("hover:bg-[#2C2621]")).toBe(true);
-  expect(get("details-cta").classList.contains("bg-[#2C2621]")).toBe(true);
-  expect(get("details-cta").classList.contains("hover:bg-[#C16542]")).toBe(true);
   cta.focus();
   pointer("pointerout");
   act(() => jest.advanceTimersByTime(200));
@@ -191,7 +192,7 @@ test.each([
     expect(query("details").hasAttribute("inert")).toBe(false);
     expect(cta.tabIndex).toBe(0);
     expect(cta.getAttribute("href")).toBe(`/contacto?trip=${encodeURIComponent(candidate.routeId)}`);
-    expect(query("details-cta").getAttribute("href")).toBe(pathFor("es", candidate.routeId));
+    expect(query("main-link").getAttribute("href")).toBe(pathFor("es", candidate.routeId));
     click(cta);
     expect(getTripParams()).toEqual([candidate.routeId]);
     const context = resolveTripContext(getTripParams()[0], "es");
@@ -218,10 +219,10 @@ test("horizontal swipe changes the image and suppresses accidental image-link na
   touch("touchstart", 250, 100);
   touch("touchend", 100, 110);
   expect(activeImage().getAttribute("src")).toBe(images[1]);
-  click(get("image-link"));
+  click(get("carousel"));
   expect(mockNavigate).not.toHaveBeenCalled();
   act(() => jest.advanceTimersByTime(500));
-  click(get("image-link"));
+  click(get("carousel"));
   expect(mockNavigate).toHaveBeenCalledWith(pathFor("es", trip.routeId));
 });
 
@@ -235,12 +236,20 @@ test("vertical scrolling does not change the carousel image", () => {
 test.each(["en", "fr"])("renders localized disclosure, descriptions and destination URLs in %s", (lang) => {
   act(() => root.render(<TripFinderCard trip={trip} images={images} lang={lang} favorite onToggleFavorite={mockToggleFavorite} />));
   click(get("more"));
-  expect(get("details-cta").getAttribute("href")).toBe(pathFor(lang, trip.routeId));
-  expect(get("details-cta").textContent).toContain(lang === "en" ? "View full itinerary" : "Voir le programme complet");
+  expect(get("main-link").getAttribute("href")).toBe(pathFor(lang, trip.routeId));
+  expect(document.getElementById(get("main-link").getAttribute("aria-labelledby")).textContent).toBe(tt(trip.name, lang));
   expect(get("details-contact-cta").getAttribute("href")).toBe(`${pathFor(lang, "contact")}?trip=${trip.routeId}`);
   expect(get("details-contact-cta").textContent).toBe(lang === "en" ? "Request information" : "Demander des informations");
   expect(get("description").textContent.length).toBeGreaterThan(40);
   expect(get("fav").getAttribute("aria-pressed")).toBe("true");
+});
+
+test("describes known photos in the current language without inventing captions", () => {
+  act(() => root.render(<TripFinderCard trip={trip} images={[IMG.dunes, "/unknown.jpg"]} lang="fr" onToggleFavorite={mockToggleFavorite} />));
+  expect(activeImage().getAttribute("alt")).toBe("Dunes dorées du Sahara");
+  click(carouselControl("next"));
+  expect(activeImage().getAttribute("alt")).toBe("");
+  expect(mockNavigate).not.toHaveBeenCalled();
 });
 
 test("one-image cards retain the preview without unnecessary carousel controls", () => {

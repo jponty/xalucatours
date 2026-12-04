@@ -22,6 +22,7 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import { getSeoMeta } from "@/lib/seoMeta";
 import { seoImageForRoute } from "@/lib/seoImages";
 import { getRouteStructuredData } from "@/lib/seoStructuredData";
+import { UPCOMING_DEPARTURES } from "@/lib/upcomingDepartures";
 import { canonicalUrl, PUBLIC_SITE_ORIGIN } from "@/lib/siteConfig";
 
 /**
@@ -65,6 +66,9 @@ const LocalizedRouter = () => {
     url: canonicalUrl(routePath),
     site: PUBLIC_SITE_ORIGIN,
     meta,
+    lang,
+    departures: UPCOMING_DEPARTURES,
+    routeUrl: (id) => ROUTE_COMPONENTS[id] ? canonicalUrl(pathFor(lang, id)) : undefined,
   });
   const hreflang = routeId
     ? { es: pathFor("es", routeId), en: pathFor("en", routeId), fr: pathFor("fr", routeId) }

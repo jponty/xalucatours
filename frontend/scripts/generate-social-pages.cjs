@@ -24,13 +24,16 @@ async function main() {
   const { seoImageForRoute } = await importData("src/lib/seoImages.js");
   const { getSeoMeta } = await importData("src/lib/seoMeta.js");
   const { getRouteStructuredData } = await importData("src/lib/seoStructuredData.js");
+  const { UPCOMING_DEPARTURES } = await importData("src/lib/upcomingDepartures.js");
   const written = new Set();
 
   const replaceMeta = (html, { lang, url, image, meta, alternates, noindex, article, routeId }) => {
     const canonical = canonicalUrl(url);
     const absoluteImage = `${SITE}${image}`;
     const jsonLd = getRouteStructuredData(routeId, {
-      url: canonical, site: SITE, meta,
+      url: canonical, site: SITE, meta, lang,
+      departures: UPCOMING_DEPARTURES,
+      routeUrl: (id) => ROUTES[id] ? canonicalUrl(pathFor(lang, id)) : undefined,
     });
     const result = html
       .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)

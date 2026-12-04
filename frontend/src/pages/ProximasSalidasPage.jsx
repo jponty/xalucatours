@@ -8,6 +8,7 @@ import {
 import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { pathFor } from "@/lib/routes";
 import { UPCOMING_DEPARTURES } from "@/lib/upcomingDepartures";
+import { imageBankAlt } from "@/lib/imageBank";
 import {
   JourneyHero,
   StickyNav,
@@ -286,6 +287,7 @@ const DepartureCard = ({ dep, t, lang }) => {
           slot={`proximas.departure.${dep.id}.image`}
           fallback={dep.image}
           alt={pick(dep.title, lang)}
+          describeSource={imageBankAlt}
           aspectRatio="4/3"
           imgProps={{ loading: "lazy" }}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"

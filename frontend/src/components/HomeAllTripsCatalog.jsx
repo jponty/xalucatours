@@ -17,6 +17,7 @@ import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import CardHighlightsMarquee from "@/components/CardHighlightsMarquee";
 import TripCardActions from "@/components/TripCardActions";
 import ExpandableTripCard from "@/components/ExpandableTripCard";
+import { imageBankAlt } from "@/lib/imageBank";
 import { catalogueTripPreview } from "@/lib/catalogueTripPreview";
 import monogramaX from "@/assets/monograma-x-crop.png";
 import FromPrice from "@/components/FromPrice";
@@ -177,6 +178,7 @@ const TripCard = ({ trip, lang, expandable = false }) => {
               slot={slot}
               fallback={trip.image}
               alt={pick(trip.title, lang)}
+              describeSource={imageBankAlt}
               aspectRatio="4/3"
               imgProps={{ loading: "lazy" }}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"

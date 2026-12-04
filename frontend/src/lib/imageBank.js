@@ -73,11 +73,17 @@ const PHOTO_ALT = {
   atlasSnowy: ["Minarete de la Kutubía con el Atlas nevado al fondo", "Koutoubia minaret with the snow-covered Atlas behind it", "Minaret de la Koutoubia devant l’Atlas enneigé"],
   atlasValley: ["Vista aérea de un valle con casas", "Aerial view of a valley with houses", "Vue aérienne d’une vallée avec des maisons"],
   atlasVillage: ["Casas de adobe en un pueblo bereber", "Adobe houses in a Berber village", "Maisons en terre dans un village berbère"],
+  chefBlueCity: ["Casas azules en una ladera de Chefchaouen", "Blue houses on a hillside in Chefchaouen", "Maisons bleues à flanc de colline à Chefchaouen"],
+  chefAlley: ["Callejón azul con alfombras en Chefchaouen", "Blue alley with rugs in Chefchaouen", "Ruelle bleue avec des tapis à Chefchaouen"],
+  chefCourtyard: ["Patio azul con plantas en Chefchaouen", "Blue courtyard with plants in Chefchaouen", "Cour bleue avec des plantes à Chefchaouen"],
   kasbahArch: ["Arco de ladrillo de una kasbah", "Brick arch in a kasbah", "Arc en brique d’une kasbah"],
   kasbahGate: ["Entrada con un arco ornamentado", "Entrance with an ornate arch", "Entrée avec un arc orné"],
+  koutoubia: ["Minarete de la Kutubía y un carruaje", "Koutoubia minaret and a carriage", "Minaret de la Koutoubia et une calèche"],
+  medinaPeople: ["Calle concurrida de la medina", "Busy street in the medina", "Rue animée de la médina"],
   riadFountain: ["Fuente con mosaicos en el patio de un riad", "Mosaic fountain in a riad courtyard", "Fontaine en mosaïque dans la cour d’un riad"],
   riadInterior: ["Fuente ornamentada en el interior de un riad", "Ornate fountain inside a riad", "Fontaine ornée à l’intérieur d’un riad"],
   marketBaskets: ["Cestas de mimbre en un mercado", "Wicker baskets at a market", "Paniers en osier sur un marché"],
+  essaouiraPort: ["Barcas de pesca en el puerto de Essaouira al atardecer", "Fishing boats in Essaouira harbour at sunset", "Barques de pêche dans le port d’Essaouira au coucher du soleil"],
 };
 
 const photoPath = (url) => url?.split(/[?#]/)[0];
