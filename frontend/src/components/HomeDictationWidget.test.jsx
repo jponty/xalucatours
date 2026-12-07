@@ -105,9 +105,10 @@ test("shows five distinct Moroccan banner images before the shared dictation for
   expect(banner.compareDocumentPosition(get("dictation-form-section")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
-test("keeps other floating controls in the same stack and yields to blocking UI", async () => {
+test("hides the home navigation without changing the other floating controls", async () => {
   const dock = get("home-dictation-dock");
-  expect(dock.contains(get("home-bottom-nav"))).toBe(true);
+  expect(get("home-bottom-nav")).toBeNull();
+  expect(dock.classList.contains("trip-floating-dock--home-nav")).toBe(false);
   expect(dock.contains(get("audio-control"))).toBe(true);
   expect(get("audio-control").compareDocumentPosition(get("home-dictation-trigger")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   await act(async () => { document.body.style.overflow = "hidden"; });
@@ -228,7 +229,7 @@ test.each(Object.keys(ROUTES))("%s has the correct global widget visibility in e
     mockLang = lang;
     mockPath = pathFor(lang, routeId);
     await render();
-    expect(Boolean(get("home-bottom-nav"))).toBe(routeId === "home");
+    expect(get("home-bottom-nav")).toBeNull();
     if (details.has(routeId)) {
       expect(get("home-dictation-trigger")).toBeNull();
       expect(get("home-dictation-dock")).toBeNull();

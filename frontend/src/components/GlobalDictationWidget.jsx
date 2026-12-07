@@ -2,6 +2,7 @@ import React from "react";
 import { useLocation } from "react-router-dom";
 import { redirectForPath, resolvePath } from "@/lib/routes";
 import { isTripDetailRoute } from "@/lib/tripPrograms";
+import { SHOW_HOME_BOTTOM_NAV } from "@/lib/featureFlags";
 import HomeDictationWidget from "./HomeDictationWidget";
 import HomeBottomNav from "./HomeBottomNav";
 
@@ -13,5 +14,6 @@ export default function GlobalDictationWidget() {
   if (isTripDetailRoute(routeId)) return null;
 
   // Navigation unmounts any open dialog/recorder and resets its form context.
-  return <HomeDictationWidget key={pathname} bottomNav={routeId === "home" ? <HomeBottomNav /> : null} />;
+  const bottomNav = SHOW_HOME_BOTTOM_NAV && routeId === "home" ? <HomeBottomNav /> : null;
+  return <HomeDictationWidget key={pathname} bottomNav={bottomNav} />;
 }
