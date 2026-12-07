@@ -229,6 +229,7 @@ export const HomeCategoryCarousel = ({
   accent = "#C16542",
   compactMeta = false,
   cardCtaLabel,
+  id,
   slotPrefix,           // if provided (e.g. "home.south"), the eyebrow / title /
                         // description / cta become EditableText slots
 }) => {
@@ -275,8 +276,10 @@ export const HomeCategoryCarousel = ({
 
   return (
     <section
+      id={id}
+      tabIndex={id ? -1 : undefined}
       data-testid={testid}
-      className="relative py-20 md:py-28"
+      className="relative scroll-mt-[172px] py-20 md:py-28"
       style={{ background: palette.bg, color: palette.ink }}
     >
       <div className="relative max-w-7xl mx-auto px-6 md:px-12">

@@ -120,7 +120,7 @@ export default function HomePage() {
   }, [lang]);
 
   return (
-    <div data-testid="home-page">
+    <div id="inicio" tabIndex={-1} data-testid="home-page">
       {/* The modal remains implemented and reusable; its automatic Home
           trigger is intentionally disabled while the choices are displayed
           permanently inside HomeTrustStrip. */}
@@ -132,7 +132,7 @@ export default function HomePage() {
       <HomeMoroccoTripMap />
       <MoroccoLightFilm lang={lang} />
       <DualTimezoneClock />
-      <div id="buscador" className="scroll-mt-[172px]">
+      <div id="buscador" tabIndex={-1} className="scroll-mt-[172px]">
         <TripFinder />
       </div>
       <SouthMoroccoVirtualExperience />
@@ -151,7 +151,7 @@ export default function HomePage() {
         <WhyXaluca />
       </div>
       <FeaturedQuote />
-      <div id="viajes" className="scroll-mt-[172px]">
+      <div id="viajes" tabIndex={-1} className="scroll-mt-[172px]">
         <TravelCategories />
       </div>
       <IdealTripWizard />
@@ -213,6 +213,7 @@ export default function HomePage() {
       />
 
       <HomeCategoryCarousel
+        id="salidas"
         testid="home-upcoming-carousel"
         slotPrefix="home.upcoming"
         eyebrow={COPY.upcoming.eyebrow}
@@ -249,7 +250,7 @@ export default function HomePage() {
       <MapSection />
       <PersonalConsultation />
       <CommunityCTA />
-      <div id="contacto" className="scroll-mt-[172px]">
+      <div id="contacto" tabIndex={-1} className="scroll-mt-[172px]">
         <ContactForm />
       </div>
       <NewsletterSignup />

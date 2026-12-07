@@ -22,7 +22,7 @@ const MOROCCO_BANNER = [
   { image: "chefBlueCity", label: { es: "Chefchaouen", en: "Chefchaouen", fr: "Chefchaouen" } },
 ];
 
-export default function HomeDictationWidget() {
+export default function HomeDictationWidget({ bottomNav }) {
   const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
   const [countryPortal, setCountryPortal] = useState(null);
@@ -41,7 +41,7 @@ export default function HomeDictationWidget() {
   }, []);
 
   return <Dialog open={open} onOpenChange={setOpen}>
-    <FloatingActionsDock testId="home-dictation-dock">
+    <FloatingActionsDock testId="home-dictation-dock" className={bottomNav ? "trip-floating-dock--home-nav" : ""}>
       <DialogTrigger asChild>
         <button ref={triggerButton} type="button" data-testid="home-dictation-trigger" className="home-dictation-trigger"
           onClick={event => { returnFocusTarget.current = event.currentTarget; }}
@@ -49,6 +49,7 @@ export default function HomeDictationWidget() {
           <Mic className="h-5 w-5 shrink-0" aria-hidden="true" />
         </button>
       </DialogTrigger>
+      {bottomNav}
     </FloatingActionsDock>
     <DialogPortal>
       <DialogOverlay className="home-dictation-overlay" />

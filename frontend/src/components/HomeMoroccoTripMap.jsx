@@ -60,7 +60,7 @@ export default function HomeMoroccoTripMap() {
   const choose = (next) => { setSelection(next); setVisibleCount(6); };
 
   return (
-    <section id="mapa-viajes" data-testid="home-morocco-trip-map" className="morocco-trip-map-section py-20 md:py-28 scroll-mt-[172px]">
+    <section id="mapa-viajes" tabIndex={-1} data-testid="home-morocco-trip-map" className="morocco-trip-map-section py-20 md:py-28 scroll-mt-[172px]">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="max-w-3xl mb-10 md:mb-14">
           <span className="overline inline-flex items-center gap-2 text-[#C16542]"><Compass size={15} />{pick(COPY.eyebrow, lang)}</span>
