@@ -23,6 +23,8 @@ import { setDayGalleryLocal, dayGallerySegment, buildDaySeed } from "@/lib/dayGa
 import { DayGalleryEditor } from "@/components/DayGalleryEditor";
 import { loadSupabaseImages } from "@/lib/supabaseImages";
 import { resolveManagedGallery } from "@/lib/galleryCompatibility";
+import { FIN_DE_ANO_ITINERARY } from "@/lib/programs/finDeAno2026";
+import { NEW_YEAR_ROUTE_ID, newYearDefaultGallery, newYearPhotoSlot } from "@/lib/newYearPhotos";
 
 const MAX_SEED_SLIDES = 12;
 
@@ -36,7 +38,7 @@ const buildTrips = () => {
   const regionLabel = {};
   TRIP_REGIONS.forEach((r) => { regionLabel[r.id] = r.label; });
 
-  return Object.entries(TRIP_PROGRAMS)
+  return Object.entries({ ...TRIP_PROGRAMS, [NEW_YEAR_ROUTE_ID]: { program: { days: FIN_DE_ANO_ITINERARY } } })
     .map(([routeId, { program }]) => {
       const m = meta[routeId];
       return {
@@ -63,7 +65,7 @@ export default function GalleryManager({ lang = "es" }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(trips[0]?.routeId || null);
   const [galleries, setGalleries] = useState({}); // key -> [{url,alt}]
-  const [slots, setSlots] = useState({});         // slotId -> url
+  const [slots, setSlots] = useState({});         // slotId -> persisted slot
   const [loaded, setLoaded] = useState(false);
   const [loadError, setLoadError] = useState(false);
 
@@ -74,7 +76,7 @@ export default function GalleryManager({ lang = "es" }) {
       const gm = {};
       (manifest.galleries || []).forEach((x) => { if (x.key) gm[x.key] = x.images || []; });
       const sm = {};
-      (manifest.slots || []).forEach((x) => { if (x.slot_id && x.url && !x.cleared) sm[x.slot_id] = x.url; });
+      (manifest.slots || []).forEach((x) => { if (x.slot_id) sm[x.slot_id] = x; });
       setGalleries(gm);
       setSlots(sm);
       setLoaded(true);
@@ -108,10 +110,11 @@ export default function GalleryManager({ lang = "es" }) {
   const seedFor = (key, legacyBase, day) => {
     const managed = resolveManagedGallery(key, candidate => galleries[candidate]);
     if (managed) return managed.images;
+    if (trip.routeId === NEW_YEAR_ROUTE_ID) return newYearDefaultGallery(day, slots[newYearPhotoSlot(day.id)]);
     return buildDaySeed({
       day,
       mainAlt: pick(day.title, lang),
-      slotUrl: (id) => slots[id] || null,
+      slotUrl: (id) => slots[id]?.cleared ? null : slots[id]?.url || null,
       legacyBase,
       maxSlides: MAX_SEED_SLIDES,
     });

@@ -2,8 +2,9 @@ import React from "react";
 import { ArrowRight, History, MapPin } from "lucide-react";
 import { pick } from "@/contexts/LanguageContext";
 import { useSlotId } from "@/components/slotScope";
-import { getSlotUrl } from "@/components/EditableImage";
+import { useImageSlotValue } from "@/components/EditableImage";
 import { Img } from "@/components/Img";
+import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
 import {
   dayGallerySegment,
   resolveGalleryUrl,
@@ -172,19 +173,28 @@ const jumpToChronology = () => {
   target.focus({ preventScroll: true });
 };
 
-const ChronologyDayCard = ({ day, index, lang, t }) => {
+const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
   // Use the same page-scoped keys and precedence as DayImageGallery. This
   // keeps the chronology tied to the actual gallery curated for this exact
   // day instead of relying on a generic programme image.
   const legacyBase = useSlotId(`day.${day.id}`);
   const indexedKey = useSlotId(dayGallerySegment(index + 1, day.id));
-  const managedGallery = useDayGallery(indexedKey);
-  const selectedImage = resolveGalleryUrl(managedGallery?.[0]?.url)
-    || getSlotUrl(`${legacyBase}.image`)
-    || (Array.isArray(day.gallery) ? day.gallery[0] : null)
-    || day.image;
-  const dayNumber = String(index + 1).padStart(2, "0");
+  const managedGallery = useDayGallery(indexedKey, { includeEmpty: isNewYear });
+  const saved = useImageSlotValue(isNewYear ? newYearPhotoSlot(day.id) : `${legacyBase}.image`);
+  const gallery = isNewYear ? managedGallery ?? newYearDefaultGallery(day, saved) : managedGallery;
+  const featured = gallery?.find((image) => image?.url);
+  const selectedImage = isNewYear ? resolveGalleryUrl(featured?.url)
+    : resolveGalleryUrl(managedGallery?.[0]?.url)
+      || (!saved?.cleared && saved?.url)
+      || (Array.isArray(day.gallery) ? day.gallery[0] : null)
+      || day.image;
+  const authoredAlt = featured?.alt;
   const title = pick(day.title, lang);
+  const description = isNewYear
+    ? newYearPhotoCaption(selectedImage || null, lang)
+      || (typeof authoredAlt === "string" && !/\.(avif|gif|heic|jpe?g|png|tiff?|webp)$/i.test(authoredAlt) ? authoredAlt : "")
+    : title;
+  const dayNumber = String(index + 1).padStart(2, "0");
   const summary = day.chronologySummary
     ? pick(day.chronologySummary, lang)
     : completeSummary(pick(day.body, lang));
@@ -207,15 +217,15 @@ const ChronologyDayCard = ({ day, index, lang, t }) => {
         aria-label={`${t.day} ${index + 1}: ${title}`}
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-[#161210]">
-          <Img
+          {selectedImage && <Img
             src={selectedImage}
-            alt={title}
+            alt={description || ""}
             width={640}
             sizes="(min-width: 768px) 190px, 78vw"
             priority={index === 0}
             data-testid={`journey-chronology-image-${index + 1}`}
             className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-          />
+          />}
           <div className="absolute inset-0 bg-gradient-to-t from-[#2A221E] via-transparent to-black/10" />
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-[#FDFBF7] px-3 py-2 text-[9px] uppercase tracking-[0.25em] text-[#2C2621]">
             <MapPin className="h-3 w-3 text-[#C16542]" strokeWidth={1.8} />
@@ -312,6 +322,7 @@ export default function JourneyChronology({ days, lang = "es", variant = "ad" })
                   index={index}
                   lang={lang}
                   t={t}
+                  isNewYear={variant === "newYear"}
                 />
               ))}
             </div>

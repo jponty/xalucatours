@@ -27,7 +27,7 @@ jest.mock("./EditableSection", () => ({ useSlotId: (slot) => slot }));
 jest.mock("./EditableText", () => ({ defaults, as: Tag = "span", className }) => (
   <Tag className={className}>{defaults?.[require("@/contexts/LanguageContext").useLanguage().lang]}</Tag>
 ));
-jest.mock("./EditableImage", () => () => null);
+jest.mock("./EditableImage", () => ({ __esModule: true, default: () => null, useImageSlotValue: () => undefined }));
 jest.mock("./JourneyPageSections", () => ({ StickyNav: () => null }));
 jest.mock("./DayRouteMap", () => ({ DayRouteMap: () => null }));
 jest.mock("./DayGallery", () => ({ DayGallery: () => null }));

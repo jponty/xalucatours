@@ -75,7 +75,7 @@ export const subscribeDayGallery = (key, cb) => {
 
 /* React hook: returns the ordered image list for a day, or null if the
    day has no dynamic gallery (caller falls back to legacy slots). */
-export const useDayGallery = (key) => {
+export const useDayGallery = (key, { includeEmpty = false } = {}) => {
   const [images, setImages] = useState(() => getDayGallery(key));
   useEffect(() => {
     let alive = true;
@@ -84,7 +84,7 @@ export const useDayGallery = (key) => {
     ensureDayGalleries().then(() => { if (alive) setImages(getDayGallery(key)); });
     return () => { alive = false; unsub(); };
   }, [key]);
-  return images && images.length ? images : null;
+  return images && (includeEmpty || images.length) ? images : null;
 };
 
 export const resolveGalleryUrl = (url) =>

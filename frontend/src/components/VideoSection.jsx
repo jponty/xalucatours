@@ -36,6 +36,7 @@ export default function VideoSection({
   src,
   audioSrc = DEFAULT_NARRATION_AUDIO,
   poster,
+  describePoster,
   eyebrow,
   title,
   caption,
@@ -173,7 +174,8 @@ export default function VideoSection({
           <EditableImage
             slot={`video.${testid}.poster`}
             fallback={poster}
-            alt={title ? pick(title, lang) : ""}
+            alt={!describePoster && title ? pick(title, lang) : ""}
+            describeSource={describePoster}
             aspectRatio="16/9"
             className="absolute inset-0 w-full h-full object-cover"
           />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef, useCallback } from "react";
+import React, { useEffect, useState, useRef, useCallback, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Cropper from "react-easy-crop";
 import {
@@ -106,6 +106,14 @@ export const getSlotUrl = (slotId) => {
   return v && !v.cleared ? (v.url || null) : null;
 };
 export const ensureSlotsLoaded = ensureImgLoaded;
+export const subscribeImageSlot = subscribeImg;
+export const getImageSlot = (slot) => resolveImageSlot(slot, key => imgCache.values.get(key));
+export function useImageSlotValue(slot) {
+  const subscribe = useCallback((cb) => subscribeImageSlot(slot, cb), [slot]);
+  const getSnapshot = useCallback(() => getImageSlot(slot), [slot]);
+  useEffect(() => { ensureSlotsLoaded(); }, []);
+  return useSyncExternalStore(subscribe, getSnapshot, () => undefined);
+}
 
 /* URLs already loaded+decoded this session → render instantly (no shimmer,
    no fade) on subsequent mounts/navigations, on top of the browser HTTP

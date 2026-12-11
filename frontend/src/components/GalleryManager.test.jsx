@@ -3,25 +3,33 @@ import { createRoot } from 'react-dom/client';
 import GalleryManager from './GalleryManager';
 import DayImageGallery from './DayImageGallery';
 import JourneyChronology from './JourneyChronology';
+import NewYearDayGallery from './NewYearDayGallery';
 import { PROGRAM_ENDURO_34 } from '@/lib/programs/enduroAventura34';
-import { getDayGallery } from '@/lib/dayGalleryStore';
+import { FIN_DE_ANO_ITINERARY } from '@/lib/programs/finDeAno2026';
+import { getDayGallery, setDayGalleryLocal } from '@/lib/dayGalleryStore';
 import { toast } from 'sonner';
 
 const mockShort = 'viajes.aventura.enduro.programa_3n_4d';
 const mockLong = 'viajes.aventura.enduro.programa_4n_5d';
-const mockManifest = {slots:[], galleries:[1,2,3,4,5].map(n => ({
+let mockPageNamespace = mockShort;
+const mockLegacyFin = {slot_id:'findeano.day.27-dic.image', url:'https://images.test/cms-fin.jpg', alt_i18n:{es:'Foto del editor'}};
+const mockManifest = {slots:[mockLegacyFin], galleries:[1,2,3,4,5].map(n => ({
   key:`${mockLong}.day.${n}.dia-${n}`,
   images:[{url:`https://images.test/day${n}-a.jpg`},{url:`https://images.test/day${n}-b.jpg`}],
 }))};
 jest.mock('@/lib/supabaseImages', () => ({loadSupabaseImages: () => Promise.resolve(mockManifest), updateManifestGallery:jest.fn()}));
 jest.mock('@/components/slotScope', () => ({
-  namespaceForRouteId: id => id === 'tourEnduroAventura34' ? mockShort : id === 'tourEnduroAventura45' ? mockLong : id,
-  useSlotId: name => `${mockShort}.${name}`,
+  namespaceForRouteId: id => id === 'tourEnduroAventura34' ? mockShort : id === 'tourEnduroAventura45' ? mockLong : id === 'tourFinDeAno2025' ? 'findeano2026' : id,
+  useSlotId: name => `${mockPageNamespace}.${name}`,
 }));
 jest.mock('@/contexts/LanguageContext', () => ({pick:(t,l) => t?.[l] || t?.es, useLanguage: () => ({lang:'es'})}));
 jest.mock('@/contexts/EditModeContext', () => ({useEditMode: () => ({imageEditMode:false})}));
 jest.mock('@/contexts/EditableGroupContext', () => ({EditableGroup:({children}) => children}));
-jest.mock('@/components/EditableImage', () => ({__esModule:true, default: () => null, getSlotUrl: () => null, ensureSlotsLoaded: () => Promise.resolve()}));
+jest.mock('@/components/EditableImage', () => ({
+  __esModule:true, default: () => null, getSlotUrl: () => null, getImageSlot: () => undefined,
+  subscribeImageSlot: () => () => {}, useImageSlotValue: slot => slot === mockLegacyFin.slot_id ? mockLegacyFin : undefined,
+  ensureSlotsLoaded: () => Promise.resolve(),
+}));
 jest.mock('@/components/Img', () => ({Img:({src,alt}) => <img src={src} alt={alt || ''} />}));
 jest.mock('@/components/ImageLibraryPicker', () => () => null);
 jest.mock('@/components/ImageContactBubble', () => () => null);
@@ -61,6 +69,49 @@ test('admin, public day and chronology share the gallery; saves stay on the new 
     expect(editorImage()).toBe(publicImage());
   } finally {
     await act(async () => root.unmount());
+    container.remove();
+    global.fetch = originalFetch;
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
+
+test('Fin de Año preserves the legacy photo, supports keyboard navigation and shares editable photos with the chronology', async () => {
+  const day = FIN_DE_ANO_ITINERARY[0];
+  const key = `findeano2026.day.1.${day.id}`;
+  mockPageNamespace = 'findeano2026';
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const originalFetch = global.fetch;
+  global.fetch = jest.fn(async (_url, options) => ({ok:true,json:async () => JSON.parse(options.body)}));
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const gallery = () => container.querySelector(`[data-testid="findeano-gallery-${day.id}"]`);
+  const src = () => gallery().querySelector('img')?.getAttribute('src');
+  try {
+    await act(async () => root.render(<>
+      <GalleryManager />
+      <NewYearDayGallery day={day} index={0} lang="es" />
+      <JourneyChronology days={[day]} variant="newYear" />
+    </>));
+    await act(async () => container.querySelector('[data-testid="gallery-trip-tourFinDeAno2025"]').click());
+    expect(container.querySelectorAll('[data-testid^="gallery-day-"]')).toHaveLength(6);
+    expect(src()).toBe(day.image);
+    const next = gallery().querySelector('[aria-label="Foto siguiente"]');
+    await act(async () => next.click());
+    expect(src()).toBe(mockLegacyFin.url);
+    expect(gallery().querySelector('figcaption').textContent).toContain('Foto del editor');
+    await act(async () => next.dispatchEvent(new KeyboardEvent('keydown', { key:'ArrowLeft', bubbles:true })));
+    expect(src()).toBe(day.image);
+    await act(async () => container.querySelector(`[data-testid="gallery-setmain-${key}-1"]`).click());
+    expect(global.fetch.mock.calls[0][0]).toContain(key);
+    expect(getDayGallery(key)[0].url).toBe(mockLegacyFin.url);
+    expect(container.querySelector('[data-testid="journey-chronology-day-1"] img').getAttribute('src')).toBe(mockLegacyFin.url);
+    await act(async () => setDayGalleryLocal(key, []));
+    expect(gallery()).toBeNull();
+  } finally {
+    await act(async () => root.unmount());
+    setDayGalleryLocal(key, null);
+    mockPageNamespace = mockShort;
     container.remove();
     global.fetch = originalFetch;
     delete global.IS_REACT_ACT_ENVIRONMENT;
