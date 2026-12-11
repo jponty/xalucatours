@@ -7,6 +7,11 @@ const T = (es, en, fr) => ({ es, en, fr });
 const MINT_TEA = T("Té a la menta marroquí", "Moroccan mint tea", "Thé à la menthe marocain");
 const U = (id, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
+const MEDIA = (path) => `https://xalucatours-media.b-cdn.net/xaluca/${path}`;
+// The bundled offline manifest still has these shared placeholders in a few
+// slots. Only retire them where they conflict with the reviewed photo.
+const OLD_MOSAIC_1 = MEDIA("library/migrated_19e52ca3efba4563a981d0c9005eae34.webp");
+const OLD_MOSAIC_2 = MEDIA("library/migrated_af39b14dee9d4ce4a67758e953ffd77e.webp");
 
 /* =====================================================================
    /viajes/surdemarruecos
@@ -24,7 +29,11 @@ export const SUR_GALLERIES = [
     accent: "#A07042",
     images: [
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Aït Benhaddou al amanecer", "Aït Benhaddou at dawn", "Aït Benhaddou à l'aube") },
-      { src: U("photo-1597212618440-806262de4f6b"), caption: T("Adobe del Valle del Drâa", "Drâa Valley adobe", "Pisé de la vallée du Drâa") },
+      {
+        src: MEDIA("slots/sur-gallery-kasbahs.image.1/6f2c82c4450a4f7f8c56adbc489fd164.webp"),
+        caption: T("Palmeral del sur de Marruecos", "Palm grove in southern Morocco", "Palmeraie du sud du Maroc"),
+        alt: T("Palmeras al pie de las montañas áridas", "Palm trees at the foot of arid mountains", "Palmiers au pied de montagnes arides"),
+      },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Kasbah de Taourirt · Ouarzazate", "Taourirt Kasbah · Ouarzazate", "Kasbah Taourirt · Ouarzazate") },
       { src: MOROCCO_PHOTOS.ziz, caption: T("Palmeral del sur", "Southern palm grove", "Palmeraie du sud") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Mujer imazighen tejiendo", "Imazighen woman weaving", "Femme imazighen tissant") },
@@ -62,7 +71,11 @@ export const SUR_GALLERIES = [
     accent: "#D97742",
     images: [
       { src: U("photo-1547234935-80c7145ec969"), caption: T("Marrakech · ciudad roja", "Marrakech · the red city", "Marrakech · la ville rouge") },
-      { src: MOROCCO_PHOTOS.imlil, caption: T("Valle del Alto Atlas", "High Atlas valley", "Vallée du Haut Atlas") },
+      {
+        src: MEDIA("slots/sur-gallery-atlas-sahara.image.1/17a2d787245649b486cb1d24fa1da10d.webp"),
+        caption: T("Músico con vestimenta tradicional", "Musician in traditional dress", "Musicien en tenue traditionnelle"),
+        alt: T("Músico sentado con un instrumento de cuerda", "Seated musician with a stringed instrument", "Musicien assis avec un instrument à cordes"),
+      },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra") },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Dunas del Sáhara", "Sahara dunes", "Dunes du Sahara") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Oasis de Skoura", "Skoura oasis", "Oasis de Skoura") },
@@ -85,7 +98,12 @@ export const SUR_GALLERIES = [
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Especias en el zoco de Marrakech", "Spices in the Marrakech souk", "Épices dans le souk de Marrakech") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Palmeral de Marrakech", "Marrakech palm grove", "Palmeraie de Marrakech") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Puerto de Essaouira", "Essaouira harbour", "Port d'Essaouira") },
-      { src: U("photo-1597212618440-806262de4f6b"), caption: T("Artesanos del cuero", "Leather artisans", "Artisans du cuir") },
+      {
+        src: MEDIA("library/pexels_34187909_c5ff32cd.webp"),
+        supersedes: [OLD_MOSAIC_1],
+        caption: T("Pasaje cubierto del zoco", "Covered souk passage", "Passage couvert du souk"),
+        alt: T("Callejuela cubierta del zoco con puestos a ambos lados", "Covered souk alley lined with stalls", "Ruelle couverte du souk bordée d’étals"),
+      },
     ],
   },
 ];
@@ -106,7 +124,11 @@ export const MARRUECOS_GALLERIES = [
     accent: "#A07042",
     images: [
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Fez · medina UNESCO", "Fez · UNESCO medina", "Fès · médina UNESCO") },
-      { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Cedros gigantes del Medio Atlas", "Giant cedars of the Middle Atlas", "Cèdres géants du Moyen Atlas") },
+      {
+        src: MEDIA("library/pexels_12117907_b4832f4d.jpg"),
+        caption: T("Macaco de Berbería", "Barbary macaque", "Macaque de Barbarie"),
+        alt: T("Macaco de Berbería sentado entre las ramas de un árbol", "Barbary macaque sitting among tree branches", "Macaque de Barbarie assis dans les branches d’un arbre"),
+      },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Erg Chebbi · mar de dunas", "Erg Chebbi · sea of dunes", "Erg Chebbi · mer de dunes") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Aït Benhaddou · UNESCO", "Aït Benhaddou · UNESCO", "Aït Benhaddou · UNESCO") },
       { src: MOROCCO_PHOTOS.tizi, caption: T("Tizi n'Tichka · paso del Alto Atlas", "Tizi n'Tichka · High Atlas pass", "Tizi n'Tichka · col du Haut Atlas") },
@@ -195,7 +217,12 @@ export const ESCAPADAS_GALLERIES = [
     images: [
       { src: MOROCCO_PHOTOS.imlil, caption: T("Alto Atlas · panorámica", "High Atlas · panoramic view", "Haut Atlas · panoramique") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra") },
-      { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Pueblos bereberes", "Berber villages", "Villages berbères") },
+      {
+        src: MEDIA("library/pexels_9038209_46ff67ac.webp"),
+        supersedes: [OLD_MOSAIC_2],
+        caption: T("Retrato con tocado tradicional", "Portrait with a traditional headdress", "Portrait avec une coiffe traditionnelle"),
+        alt: T("Mujer con un tocado adornado de colores", "Woman wearing a colourful decorated headdress", "Femme portant une coiffe aux ornements colorés"),
+      },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Mercado de montaña", "Mountain market", "Marché de montagne") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Senda en el Atlas", "Atlas trail", "Sentier de l'Atlas") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Pan en tannour", "Bread in the tannour", "Pain au tannour") },
@@ -216,7 +243,12 @@ export const ESCAPADAS_GALLERIES = [
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Madraza Bou Inania", "Bou Inania Madrasa", "Médersa Bou Inania") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Callejuelas de Fez el-Bali", "Fez el-Bali alleys", "Ruelles de Fès el-Bali") },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Artesanos del latón", "Brass artisans", "Artisans du laiton") },
-      { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Vista panorámica de la medina", "Medina panoramic view", "Vue panoramique de la médina") },
+      {
+        src: MEDIA("library/pexels_38112569_e638d0f0.webp"),
+        supersedes: [OLD_MOSAIC_2],
+        caption: T("Callejuela de la medina de Fez", "Alley in the Fez medina", "Ruelle de la médina de Fès"),
+        alt: T("Pasaje estrecho con puestos en la medina de Fez", "Narrow passage with stalls in the Fez medina", "Passage étroit avec des étals dans la médina de Fès"),
+      },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Patio de un riad", "Riad courtyard", "Patio d'un riad") },
     ],
   },
@@ -233,7 +265,12 @@ export const ESCAPADAS_GALLERIES = [
     images: [
       { src: U("photo-1547234935-80c7145ec969"), caption: T("Jemaa el-Fna", "Jemaa el-Fna", "Jemaa el-Fna") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Especias del zoco", "Souk spices", "Épices du souk") },
-      { src: U("photo-1597212618440-806262de4f6b"), caption: T("Palacio Bahía", "Bahia Palace", "Palais Bahia") },
+      {
+        src: MEDIA("library/pexels_15360707_382e0dfb.webp"),
+        supersedes: [OLD_MOSAIC_1],
+        caption: T("Pabellón de la Menara", "Menara Pavilion", "Pavillon de la Ménara"),
+        alt: T("Pabellón de la Menara junto al estanque de Marrakech", "Menara Pavilion beside its reflecting basin in Marrakech", "Pavillon de la Ménara au bord du bassin à Marrakech"),
+      },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Jardines Majorelle", "Majorelle Gardens", "Jardins Majorelle") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Koutoubia al atardecer", "Koutoubia at sunset", "Koutoubia au coucher du soleil") },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Madraza Ben Youssef", "Ben Youssef Madrasa", "Médersa Ben Youssef") },
@@ -250,10 +287,20 @@ export const ESCAPADAS_GALLERIES = [
     ),
     accent: "#5A7F9C",
     images: [
-      { src: U("photo-1597212618440-806262de4f6b"), caption: T("Cabo Espartel", "Cape Spartel", "Cap Spartel") },
+      {
+        src: NORTH_HUB_IMAGES.galleryRif[3],
+        supersedes: [MEDIA("library/pexels_2404046_fd0b6c35.webp"), OLD_MOSAIC_1],
+        caption: T("Faro de Cabo Espartel", "Cape Spartel lighthouse", "Phare du cap Spartel"),
+        alt: T("Faro de Cabo Espartel sobre el litoral de Tánger", "Cape Spartel lighthouse overlooking the Tangier coast", "Phare du cap Spartel dominant le littoral de Tanger"),
+      },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Chefchaouen · añil", "Chefchaouen · indigo", "Chefchaouen · indigo") },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Tetuán · medina andalusí", "Tetouan · Andalusian medina", "Tétouan · médina andalouse") },
-      { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Costa atlántica", "Atlantic coast", "Côte atlantique") },
+      {
+        src: NORTH_HUB_IMAGES.galleryRif[4],
+        supersedes: [OLD_MOSAIC_2],
+        caption: T("Asilah · costa atlántica", "Asilah · Atlantic coast", "Asilah · côte atlantique"),
+        alt: T("Murallas y casas blancas de Asilah junto al litoral rocoso", "Ramparts and white houses of Asilah beside the rocky shore", "Remparts et maisons blanches d’Asilah le long de la côte rocheuse"),
+      },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Grutas de Hércules", "Caves of Hercules", "Grottes d'Hercule") },
       { src: MOROCCO_PHOTOS.tea, caption: MINT_TEA },
     ],

@@ -87,14 +87,15 @@ export default function SectionGallery({
         <div className="grid grid-cols-12 gap-3 md:gap-4">
           {images.map((img, i) => (
             <figure
-              key={img.src || `${testid}-img-${i}`}
+              key={`${testid}-img-${i}`}
               data-testid={`${testid}-image-${i}`}
               className={`group relative overflow-hidden bg-[#1A1513] ${SPAN_CLASSES[i % SPAN_CLASSES.length]}`}
             >
               <EditableImage
                 slot={`${testid}.image.${i}`}
                 fallback={img.src}
-                alt={pickLang(img.caption, lang)}
+                supersedes={img.supersedes}
+                alt={pickLang(img.alt || img.caption, lang)}
                 aspectRatio="4/3"
                 imgProps={{ loading: "lazy" }}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"

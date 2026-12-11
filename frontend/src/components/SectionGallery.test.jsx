@@ -1,0 +1,100 @@
+import React, { act } from "react";
+import { createRoot } from "react-dom/client";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { loadSupabaseImages } from "@/lib/supabaseImages";
+import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
+import { ESCAPADAS_GALLERIES, MARRUECOS_GALLERIES, SUR_GALLERIES } from "@/lib/sectionGalleries";
+import SectionGallery from "./SectionGallery";
+
+jest.mock("@/contexts/EditModeContext", () => ({ useEditMode: () => ({ editMode: false }) }));
+jest.mock("@/contexts/LanguageContext", () => ({ useLanguage: jest.fn() }));
+jest.mock("@/lib/supabaseImages", () => ({ loadSupabaseImages: jest.fn() }));
+jest.mock("react-router-dom", () => ({ useLocation: () => ({ pathname: "/viajes/escapadas" }) }));
+jest.mock("./ImageLibraryPicker", () => () => null);
+jest.mock("./EditableImageMeta", () => () => null);
+jest.mock("./SlotUsagePanel", () => () => null);
+jest.mock("./ImageContactBubble", () => () => null);
+
+const placements = [
+  ["escapadas-gallery-alto-atlas", ESCAPADAS_GALLERIES[1], 2, "library/pexels_9038209_46ff67ac.webp"],
+  ["escapadas-gallery-fez", ESCAPADAS_GALLERIES[2], 4, "library/pexels_38112569_e638d0f0.webp"],
+  ["escapadas-gallery-marrakech", ESCAPADAS_GALLERIES[3], 2, "library/pexels_15360707_382e0dfb.webp"],
+  ["escapadas-gallery-tanger", ESCAPADAS_GALLERIES[4], 0, "library/pexels_2404046_fd0b6c35.webp"],
+  ["escapadas-gallery-tanger", ESCAPADAS_GALLERIES[4], 3, "library/migrated_af39b14dee9d4ce4a67758e953ffd77e.webp"],
+  ["sur-gallery-kasbahs", SUR_GALLERIES[0], 1, "slots/sur-gallery-kasbahs.image.1/6f2c82c4450a4f7f8c56adbc489fd164.webp"],
+  ["sur-gallery-atlas-sahara", SUR_GALLERIES[2], 1, "slots/sur-gallery-atlas-sahara.image.1/17a2d787245649b486cb1d24fa1da10d.webp"],
+  ["sur-gallery-essaouira", SUR_GALLERIES[3], 5, "library/pexels_34187909_c5ff32cd.webp"],
+  ["marruecos-gallery-intro", MARRUECOS_GALLERIES[0], 1, "library/pexels_12117907_b4832f4d.jpg"],
+];
+const savedUrl = (file) => `/api/files/xaluca/${file}`;
+const snapshot = require("../../public/supabase-images.json").slots;
+const galleries = Array.from(new Map(placements).entries());
+
+test("localizes the nine corrected captions and alt texts while replacing only the two retired Tangier photos", async () => {
+  const tg = ESCAPADAS_GALLERIES[4];
+  const newer = "https://example.test/editor-selection.webp";
+  loadSupabaseImages.mockResolvedValue({
+    slots: [
+      ...placements.map(([testid, gallery, index, file]) => ({
+        slot_id: `${testid}.image.${index}`,
+        url: savedUrl(file),
+        alt_i18n: gallery === tg ? { es: "Texto anterior" } : null,
+      })),
+      ...placements.map(([testid, , index]) => {
+        const slot = snapshot.find(({ slot_id }) => slot_id === `${testid}.image.${index}`);
+        return { ...slot, slot_id: `snapshot-${slot.slot_id}` };
+      }),
+      { slot_id: "updated.image.0", url: newer, alt_i18n: { es: "Texto del editor" } },
+      { slot_id: "cleared.image.0", url: savedUrl(placements[3][3]), cleared: true },
+    ],
+  });
+
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  const actEnvironment = global.IS_REACT_ACT_ENVIRONMENT;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  try {
+    for (const lang of ["es", "en", "fr"]) {
+      useLanguage.mockReturnValue({ lang });
+      await act(async () => root.render(
+        <>
+          {galleries.map(([testid, gallery]) => (
+            <SectionGallery key={testid} testid={testid} {...gallery} />
+          ))}
+          {galleries.map(([testid, gallery]) => (
+            <SectionGallery key={`snapshot-${testid}`} testid={`snapshot-${testid}`} {...gallery} />
+          ))}
+          <SectionGallery testid="updated" images={[tg.images[0]]} />
+          <SectionGallery testid="cleared" images={[tg.images[0]]} />
+        </>,
+      ));
+
+      for (const [testid, gallery, index, file] of placements) {
+        const { alt, caption, src } = gallery.images[index];
+        const figure = container.querySelector(`[data-testid="${testid}-image-${index}"]`);
+        const image = figure.querySelector("img[data-cms-image-slot]");
+        expect(figure.textContent).toContain(caption[lang]);
+        expect(image.alt).toBe(alt[lang]);
+        expect(alt[lang]).not.toBe(caption[lang]);
+        const actual = galleryPhotoIdentity(image.getAttribute("src"));
+        const replacesLivePhoto = gallery === tg;
+        expect(actual).toBe(galleryPhotoIdentity(replacesLivePhoto ? src : savedUrl(file)));
+        expect(actual === galleryPhotoIdentity(savedUrl(file))).toBe(!replacesLivePhoto);
+
+        const offline = container.querySelector(`[data-testid="snapshot-${testid}-image-${index}"]`);
+        const offlineImage = offline.querySelector("img[data-cms-image-slot]");
+        expect(galleryPhotoIdentity(offlineImage.getAttribute("src"))).toBe(actual);
+        expect(offlineImage.alt).toBe(alt[lang]);
+        expect(offline.textContent).toContain(caption[lang]);
+      }
+
+      const updated = container.querySelector('img[data-cms-image-slot="updated.image.0"]');
+      expect(updated.getAttribute("src")).toBe(newer);
+      if (lang === "es") expect(updated.alt).toBe("Texto del editor");
+      expect(container.querySelector('img[data-cms-image-slot="cleared.image.0"]')).toBeNull();
+    }
+  } finally {
+    await act(async () => root.unmount());
+    global.IS_REACT_ACT_ENVIRONMENT = actEnvironment;
+  }
+});

@@ -16,6 +16,7 @@ import SlotUsagePanel from "@/components/SlotUsagePanel";
 import { buildSrcSet, optimizedSrc, defaultSizes, isOptimizable, lqipSrc, preloadImageLink } from "@/lib/imageUrl";
 import { loadSupabaseImages } from "@/lib/supabaseImages";
 import { imageSlotReadKeys, resolveImageSlot } from "@/lib/galleryCompatibility";
+import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
 import { adminAuthHeaders } from "@/lib/adminSession";
 import { useAdminRegistryEntry } from "@/lib/adminRegistry";
 
@@ -310,6 +311,7 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
  * Props:
  *   slot          required, unique slot id (e.g. "home.hero.0")
  *   fallback      optional default URL when slot has no saved image
+ *   supersedes    specific retired sources that should use the current fallback
  *   alt           default alt text
  *   className     forwarded to <img>
  *   imgProps      extra <img> attributes
@@ -332,6 +334,7 @@ export const EditableImage = ({
   slot: explicitSlot,
   name,
   fallback,
+  supersedes,
   alt = "",
   describeSource,
   className = "",
@@ -362,11 +365,15 @@ export const EditableImage = ({
   const [dropOk, setDropOk] = useState(false);
   const dragDepth = useRef(0);
 
-  // Effective alt: persisted localized alt wins, falls back to the prop.
-  const effectiveAlt = (altI18n && altI18n[lang]) || alt;
+  // Later CMS selections still win unless they match a known retired source.
+  const isSuperseded = Boolean(url && supersedes?.some(
+    (source) => galleryPhotoIdentity(url) === galleryPhotoIdentity(source),
+  ));
+  const savedAlt = isSuperseded ? null : altI18n?.[lang];
+  const effectiveAlt = savedAlt || alt;
   // When the user explicitly cleared the image, override fallback with null
   // so the empty-state placeholder renders instead of the original asset.
-  const effectiveUrl = cleared ? null : (url ?? fallback ?? null);
+  const effectiveUrl = cleared ? null : ((isSuperseded ? null : url) ?? fallback ?? null);
 
   // Always-fresh ref so a stale registration entry can still read this
   // child's current url after a save.
@@ -493,7 +500,7 @@ export const EditableImage = ({
         url={effectiveUrl}
         fallback={cleared ? null : fallback}
         alt={effectiveAlt}
-        describeSource={altI18n?.[lang] ? undefined : describeSource}
+        describeSource={savedAlt ? undefined : describeSource}
         lang={lang}
         className={className}
         imgProps={imgProps}
@@ -612,7 +619,7 @@ export const EditableImage = ({
       {open && (
         <EditModal
           initialSlot={slot}
-          singleFallback={{ aspectRatio, alt, currentUrl: url, fallback }}
+          singleFallback={{ aspectRatio, alt, currentUrl: isSuperseded ? effectiveUrl : url, fallback }}
           group={group}
           onClose={() => setOpen(false)}
           onSavedOne={onSavedOne}
