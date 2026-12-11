@@ -246,6 +246,7 @@ export const TripRouteMap = ({ route, days = [], routeId }) => {
   return (
     <section
       id="route-map"
+      tabIndex={-1}
       data-testid="trip-route-map"
       className="relative z-0 bg-[#F2EBE1] py-20 md:py-28 overflow-hidden"
     >

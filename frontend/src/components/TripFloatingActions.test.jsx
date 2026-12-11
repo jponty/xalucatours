@@ -163,6 +163,28 @@ describe.each([320, 768, 1024, 1366, 1920])("trip conversion dock at %ipx", (wid
     expect(get("journey-chronology-fab")).toBeNull();
     expect(get("trip-contact-reveal").dataset.visible).toBe("true");
   });
+
+  test.each([
+    ["es", "Cronología", "Contacto"], ["en", "Timeline", "Contact"], ["fr", "Chronologie", "Contact"],
+  ])("%s bar replaces both widgets without losing contact context or audio", (lang, chronologyLabel, contactLabel) => {
+    render({ lang, sectionIds: ["description", "journey-chronology", "route-map", "itinerary", "pricing"] }, true);
+    const nav = get("trip-bottom-nav");
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    expect(links.map(link => link.getAttribute("href"))).toEqual([
+      "#description", "#journey-chronology", "#route-map", "#itinerary", "#pricing",
+    ]);
+    expect(links[1].textContent).toBe(chronologyLabel);
+    const contact = get("trip-bottom-nav-contact");
+    expect(contact.textContent).toBe(contactLabel);
+    expect(contact.getAttribute("href")).toBe(`${pathFor(lang, "contact")}?trip=tourAtlasDesierto67`);
+    contact.addEventListener("click", event => event.preventDefault());
+    act(() => contact.click());
+    expect(setTripContext).toHaveBeenCalledWith(["tourAtlasDesierto67"]);
+    expect(get("trip-floating-dock").contains(get("test-audio"))).toBe(true);
+    scroll(-1);
+    expect(get("journey-chronology-fab")).toBeNull();
+    expect(get("trip-contact-card")).toBeNull();
+  });
 });
 
 test("all registered trip pages use the shared template and retain correct contact targets", () => {

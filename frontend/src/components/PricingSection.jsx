@@ -60,6 +60,7 @@ export const PricingSection = ({ id = "pricing", testid = "pricing-section", rou
   return (
     <section
       id={id}
+      tabIndex={-1}
       data-testid={testid}
       className="relative bg-[#1A1513] text-[#FDFBF7] py-24 md:py-32 overflow-hidden"
     >

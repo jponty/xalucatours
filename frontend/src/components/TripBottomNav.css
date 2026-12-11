@@ -1,0 +1,54 @@
+.trip-floating-dock.trip-floating-dock--trip-nav { width: 100%; }
+.trip-floating-dock--trip-nav .trip-floating-extras {
+  align-self: flex-end;
+  width: min(100%, 28.5rem);
+}
+
+.trip-bottom-nav {
+  align-self: center;
+  width: min(100%, 38rem);
+  padding: 3px;
+  pointer-events: auto;
+  background: #fdfbf7;
+  border: 1px solid #d4a37399;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px #1a151344;
+}
+.trip-bottom-nav ul {
+  display: grid;
+  grid-template-columns: repeat(var(--trip-nav-items), minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.trip-bottom-nav a {
+  display: flex;
+  min-height: 48px;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 1px;
+  border-radius: 14px;
+  color: #5c5248;
+  font-size: clamp(.625rem, 2.7vw, .75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.trip-bottom-nav a:hover { background: #f2ebe1; }
+.trip-bottom-nav a:focus-visible { outline: 2px solid #8a422b; outline-offset: -2px; }
+.trip-bottom-nav a.trip-bottom-nav-contact { background: #8a422b; color: #fdfbf7; }
+.trip-bottom-nav a.trip-bottom-nav-contact:hover { background: #71341f; }
+.trip-bottom-nav a.trip-bottom-nav-contact:focus-visible { outline-color: #fdfbf7; outline-offset: -3px; }
+
+/* Reserve space even when the sticky headers reappear after an upward jump. */
+[data-trip-nav-page] :is(#description, #journey-chronology, #route-map, #overview) {
+  scroll-margin-top: var(--trip-nav-anchor-top, 0px);
+}
+[data-trip-nav-page] :is(#itinerary, #pricing) {
+  scroll-margin-top: var(--trip-nav-anchor-with-days, 0px);
+}

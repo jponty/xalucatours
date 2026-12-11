@@ -4,7 +4,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { pathFor } from "@/lib/routes";
 import { setTripContext } from "@/lib/tripContext";
+import { SHOW_TRIP_BOTTOM_NAV } from "@/lib/featureFlags";
 import { ChronologyButton } from "./JourneyChronology";
+import TripBottomNav from "./TripBottomNav";
 import "./TripFloatingActions.css";
 
 const DockContext = createContext(null);
@@ -96,7 +98,23 @@ export function FloatingActionsDock({ children, testId = "trip-floating-dock", c
   );
 }
 
-export default function TripFloatingActions({ routeId, lang = "es", hasChronology, heroSelector = '[data-testid="program-hero"]' }) {
+export default function TripFloatingActions({ routeId, lang = "es", hasChronology, sectionIds, heroSelector = '[data-testid="program-hero"]' }) {
+  const showBar = SHOW_TRIP_BOTTOM_NAV && Boolean(sectionIds?.length);
+  const contactPath = `${pathFor(lang, "contact")}${routeId ? `?trip=${encodeURIComponent(routeId)}` : ""}`;
+  const rememberTrip = () => routeId && setTripContext([routeId]);
+  return (
+    <FloatingActionsDock className={showBar ? "trip-floating-dock--trip-nav" : ""}>
+      {showBar ? (
+        <TripBottomNav lang={lang} sectionIds={sectionIds} contactPath={contactPath} onContact={rememberTrip} />
+      ) : (
+        <LegacyTripActions key={routeId} lang={lang} hasChronology={hasChronology} heroSelector={heroSelector}
+          contactPath={contactPath} onContact={rememberTrip} />
+      )}
+    </FloatingActionsDock>
+  );
+}
+
+function LegacyTripActions({ lang, hasChronology, heroSelector, contactPath, onContact }) {
   const [pastHero, setPastHero] = useState(false);
   const t = COPY[lang] || COPY.es;
 
@@ -124,24 +142,23 @@ export default function TripFloatingActions({ routeId, lang = "es", hasChronolog
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", schedule);
     };
-  }, [routeId, heroSelector]);
+  }, [heroSelector]);
 
   return (
-    <FloatingActionsDock>
+    <>
         {hasChronology && <ChronologyButton lang={lang} compact />}
         <div className="trip-contact-reveal" data-visible={pastHero} aria-hidden={!pastHero}
           inert={!pastHero ? true : undefined} data-testid="trip-contact-reveal">
           <div className="trip-contact-clip">
             <aside className="trip-contact-card" aria-label={t.title} data-testid="trip-contact-card">
               <p>{t.title}</p>
-              <Link to={`${pathFor(lang, "contact")}${routeId ? `?trip=${encodeURIComponent(routeId)}` : ""}`}
-                onClick={() => routeId && setTripContext([routeId])}
+              <Link to={contactPath} onClick={onContact}
                 tabIndex={pastHero ? 0 : -1} data-testid="trip-contact-cta" className="xaluca-button">
                 {t.cta}<ArrowRight size={16} aria-hidden="true" />
               </Link>
             </aside>
           </div>
         </div>
-    </FloatingActionsDock>
+    </>
   );
 }

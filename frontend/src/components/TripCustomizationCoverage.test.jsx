@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fs from "fs";
 import path from "path";
 import { TRIP_PROGRAMS } from "@/lib/tripPrograms";
+import { hasHiddenProgramPrices } from "@/lib/programPricing";
 import { pathFor } from "@/lib/routes";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "react-router-dom";
@@ -32,7 +33,7 @@ jest.mock("./DayRouteMap", () => ({ DayRouteMap: () => null }));
 jest.mock("./DayGallery", () => ({ DayGallery: () => null }));
 jest.mock("./TripOverview", () => ({ TripOverview: () => null }));
 jest.mock("./ProgramFlipbook", () => () => null);
-jest.mock("./TripRouteMap", () => ({ TripRouteMap: () => null }));
+jest.mock("./TripRouteMap", () => ({ TripRouteMap: () => <section id="route-map" /> }));
 jest.mock("./ContactForm", () => () => null);
 jest.mock("./HubPeerNav", () => () => null);
 jest.mock("./RelatedJourneys", () => () => null);
@@ -42,13 +43,15 @@ jest.mock("./DayImageGallery", () => ({ DayImageGallery: () => null }));
 jest.mock("./DayTravelNotes", () => () => null);
 jest.mock("./DayTestimonial", () => () => null);
 jest.mock("./DayCultureCTA", () => () => null);
-jest.mock("./PricingSection", () => () => null);
+jest.mock("./PricingSection", () => ({ id, routeId }) => (
+  require("@/lib/programPricing").hasHiddenProgramPrices(routeId) ? null : <section id={id} />
+));
 jest.mock("./FromPrice", () => () => null);
 jest.mock("./DownloadProgramModal", () => () => null);
 jest.mock("./WhatsAppContactModal", () => ({ requestWhatsAppContact: jest.fn() }));
 jest.mock("./VideoSection", () => () => null);
-jest.mock("./JourneyChronology", () => () => <section data-testid="journey-chronology" />);
-jest.mock("./TripFloatingActions", () => () => null);
+jest.mock("./JourneyChronology", () => () => <section id="journey-chronology" data-testid="journey-chronology" />);
+jest.mock("./TripFloatingActions", () => ({ sectionIds }) => <nav data-testid="trip-shortcuts" data-targets={sectionIds.join(" ")} />);
 jest.mock("./JourneyStoryPostcard", () => () => <section data-testid="journey-story-postcard" />);
 jest.mock("./FavoriteButton", () => () => null);
 
@@ -100,5 +103,14 @@ describe.each(["es", "en", "fr"])("customization rollout in %s", (lang) => {
     );
     expect(monthButtons[0].className).not.toMatch(/\b(fixed|sticky|absolute)\b/);
     expect(container.querySelector('[data-testid="best-month-fab"]')).toBeNull();
+
+    const shortcuts = container.querySelectorAll('[data-testid="trip-shortcuts"]');
+    expect(shortcuts).toHaveLength(1);
+    const ids = shortcuts[0].dataset.targets.split(" ");
+    expect(ids[0]).toBe(routeId === "tourFinDeAno2025" ? "overview" : "description");
+    expect(ids).toEqual(expect.arrayContaining(["journey-chronology", "itinerary"]));
+    expect(ids.includes("pricing")).toBe(!hasHiddenProgramPrices(routeId));
+    expect(ids.includes("route-map")).toBe(Boolean(container.querySelector("#route-map")));
+    ids.forEach(id => expect(container.querySelectorAll(`[id="${id}"]`)).toHaveLength(1));
   });
 });

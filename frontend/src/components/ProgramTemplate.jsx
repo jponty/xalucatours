@@ -41,6 +41,8 @@ import JourneyStoryPostcard from "@/components/JourneyStoryPostcard";
 import TripCustomizationSection from "@/components/TripCustomizationSection";
 import { journeyPostcardFor } from "@/lib/journeyPostcards";
 import { programAudioGuideForRoute } from "@/lib/programAudioGuides";
+import { hasHiddenProgramPrices } from "@/lib/programPricing";
+import { SHOW_TRIP_BOTTOM_NAV } from "@/lib/featureFlags";
 
 const DOWNLOAD_LABEL = { es: "Descargar programa", en: "Download programme", fr: "Télécharger le programme" };
 const ASSISTANT_LABEL = { es: "Asistente Virtual", en: "Virtual Assistant", fr: "Assistant Virtuel" };
@@ -381,7 +383,7 @@ const Description = ({ vt, t, program, variant, lang, routeId }) => {
   const descAll = metaAllLangs(program, variant, "description");
   const descLen = Array.isArray(vt.description) ? vt.description.length : 0;
   return (
-    <section id="description" data-testid="program-description"
+    <section id="description" tabIndex={-1} data-testid="program-description"
              className="relative bg-[#FDFBF7] py-24 md:py-32 overflow-hidden">
       <div className="relative max-w-4xl mx-auto px-6 md:px-12 text-center">
         <L k="desc_overline" className="overline" />
@@ -690,7 +692,7 @@ const DayTimeline = ({ days, lang, t }) => {
 };
 
 const Itinerary = ({ t, lang, days, routeId, hideDayGallery = false }) => (
-  <section id="itinerary" data-testid="program-itinerary"
+  <section id="itinerary" tabIndex={-1} data-testid="program-itinerary"
            className="relative bg-[#FDFBF7] pt-20 md:pt-28">
     <div className="relative max-w-7xl mx-auto px-6 md:px-12 text-center mb-12">
       <L k="itinerary_overline" className="overline" />
@@ -826,7 +828,7 @@ export default function ProgramTemplate({ program, variant = "da", flipbookSrc, 
 
   useEffect(() => {
     document.title = `${vt.title} · ${pick(program.duration, lang)} · Xaluca Tours`;
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [vt.title, program.duration, lang]);
 
   const navOverview = { es: "Resumen", en: "Overview", fr: "Résumé" };
@@ -843,13 +845,23 @@ export default function ProgramTemplate({ program, variant = "da", flipbookSrc, 
   const programAudioLabel = [vt.title, pick(program.duration, lang)]
     .filter(Boolean)
     .join(" · ");
+  const hasChronology = showJourneyChronology && Boolean(program.days?.length);
+  const hasRouteMap = tripRoute?.length >= 2;
+  const hasPricing = !program.hidePrices && !hasHiddenProgramPrices(routeId);
+  const bottomSectionIds = [
+    "description",
+    ...(hasChronology ? ["journey-chronology"] : []),
+    ...(hasRouteMap ? ["route-map"] : []),
+    "itinerary",
+    ...(hasPricing ? ["pricing"] : []),
+  ];
 
   const navItems = [
     { id: "description", label: t.nav_description },
     { id: "quick",       label: t.nav_quick },
     { id: "itinerary",   label: t.nav_itinerary },
     { id: "overview",    label: pick(navOverview, lang) },
-    ...(!program.hidePrices ? [{ id: "pricing", label: t.nav_pricing }] : []),
+    ...(hasPricing ? [{ id: "pricing", label: t.nav_pricing }] : []),
     { id: "includes",    label: t.nav_includes },
     { id: "contact",     label: t.nav_contact },
   ];
@@ -879,12 +891,12 @@ export default function ProgramTemplate({ program, variant = "da", flipbookSrc, 
 
   return (
     <ProgramContentVersion.Provider value={program.contentVersion || ""}>
-    <div data-testid={`program-page-${program.duration_key}`}>
-      <TripFloatingActions key={routeId} routeId={routeId} lang={lang} hasChronology={showJourneyChronology && Boolean(program.days?.length)} />
+    <div data-testid={`program-page-${program.duration_key}`} data-trip-nav-page={SHOW_TRIP_BOTTOM_NAV || undefined}>
+      <TripFloatingActions key={routeId} routeId={routeId} lang={lang} hasChronology={hasChronology} sectionIds={bottomSectionIds} />
       <ProgramHero vt={vt} t={t} program={program} lang={lang} variant={variant} routeId={routeId} onDownload={() => setDownloadOpen(true)} />
       <StickyNav items={navItems} testid="program-nav" />
       {(() => {
-        const mapSection = tripRoute && tripRoute.length >= 2
+        const mapSection = hasRouteMap
           ? <TripRouteMap route={tripRoute} days={program.days} routeId={routeId} />
           : null;
         const descSection = <Description vt={vt} t={t} program={program} variant={variant} lang={lang} routeId={routeId} />;
@@ -902,7 +914,7 @@ export default function ProgramTemplate({ program, variant = "da", flipbookSrc, 
                 localizedSummary={metaAllLangs(program, variant, "description")}
               />
             )}
-            {showJourneyChronology && (
+            {hasChronology && (
               <JourneyChronology days={program.days} lang={lang} variant={program.chronologyVariant || variant} />
             )}
             {quickSection}

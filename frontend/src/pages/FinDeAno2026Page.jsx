@@ -12,6 +12,7 @@ import ContactForm from "@/components/ContactForm";
 import VideoSection from "@/components/VideoSection";
 import JourneyChronology from "@/components/JourneyChronology";
 import TripFloatingActions from "@/components/TripFloatingActions";
+import { SHOW_TRIP_BOTTOM_NAV } from "@/lib/featureFlags";
 import TripCustomizationSection from "@/components/TripCustomizationSection";
 import { BestMonthButton } from "@/components/BestMonthFab";
 
@@ -312,12 +313,13 @@ export default function FinDeAno2026Page() {
 
   useEffect(() => {
     document.title = `${pick(COPY.hero.title, lang)} · Xaluca Tours`;
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0);
   }, [lang]);
 
   return (
-    <div data-testid="findeano-2026-page" className="bg-[#FDFBF7]">
-      <TripFloatingActions routeId="tourFinDeAno2025" lang={lang} hasChronology heroSelector='[data-testid="findeano-hero"]' />
+    <div data-testid="findeano-2026-page" className="bg-[#FDFBF7]" data-trip-nav-page={SHOW_TRIP_BOTTOM_NAV || undefined}>
+      <TripFloatingActions routeId="tourFinDeAno2025" lang={lang} hasChronology
+        sectionIds={["overview", "journey-chronology", "itinerary", "pricing"]} heroSelector='[data-testid="findeano-hero"]' />
       <Hero lang={lang} />
       <TripCustomizationSection routeId="tourFinDeAno2025" lang={lang} />
       <JourneyChronology days={FIN_DE_ANO_ITINERARY} lang={lang} variant="newYear" />
@@ -406,7 +408,7 @@ function Overview({ lang }) {
     { Icon: Sparkles, label: { es: "Precio", en: "Price", fr: "Prix" }, value: COPY.overview.price, note: COPY.overview.priceNote },
   ];
   return (
-    <section data-testid="findeano-overview" className="bg-[#FDFBF7] py-20 md:py-28">
+    <section id="overview" tabIndex={-1} data-testid="findeano-overview" className="bg-[#FDFBF7] py-20 md:py-28">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <span className="overline">{pick(COPY.overview.overline, lang)}</span>
         <h2 className="font-serif-x text-3xl md:text-4xl lg:text-5xl text-[#2C2621] mt-4 leading-[1.05] max-w-3xl">
@@ -448,6 +450,7 @@ function Itinerary({ lang }) {
   return (
     <section
       id="itinerary"
+      tabIndex={-1}
       data-testid="findeano-itinerary"
       className="relative bg-[#F2EBE1] py-24 md:py-32 overflow-hidden"
     >
@@ -522,7 +525,7 @@ function Itinerary({ lang }) {
 ============================================================ */
 function Pricing({ lang }) {
   return (
-    <section data-testid="findeano-pricing" className="bg-[#FDFBF7] py-24 md:py-32">
+    <section id="pricing" tabIndex={-1} data-testid="findeano-pricing" className="bg-[#FDFBF7] py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <span className="overline">{pick(COPY.pricing.overline, lang)}</span>
         <h2 className="font-serif-x text-3xl md:text-4xl lg:text-5xl text-[#2C2621] mt-4 leading-[1.05]">
