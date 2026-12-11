@@ -15,9 +15,15 @@ import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
      3) emotions & unexpected discoveries
 ============================================================ */
 import IMG from "@/lib/imageBank";
-import { SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
+import { ESCAPADAS_POSTCARD_PHOTOS, SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
+const verifiedStamp = (photo) => ({
+  stamp: photo.src,
+  stamp_caption: photo.caption,
+  stamp_alt: photo.alt,
+  stamp_credit: photo.credit,
+});
 
 /* ---------- Corridor postcard sets ---------- */
 const FAMILIES = {
@@ -525,8 +531,7 @@ const FAMILIES = {
       closing: T("Viajando en el tiempo,", "Travelling through time,", "En voyage dans le temps,"),
       signature: "Elena",
       postmark: "FEZ",
-      stamp: IMG.kasbahGate,
-      stamp_caption: T("Bab Bou Jeloud · Fez", "Bab Bou Jeloud · Fez", "Bab Bou Jeloud · Fès"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.fezGate),
     },
     {
       label: T("Postal desde la medina", "A postcard from the medina", "Une carte postale de la médina"),
@@ -540,8 +545,7 @@ const FAMILIES = {
       closing: T("Con el corazón en Fez,", "With my heart in Fez,", "Le cœur à Fès,"),
       signature: "Nuria",
       postmark: "FEZ",
-      stamp: IMG.marketBaskets,
-      stamp_caption: T("Curtidurías de Fez", "Tanneries of Fez", "Tanneries de Fès"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.fezChouara),
     },
     {
       label: T("Postal desde un riad", "A postcard from a riad", "Une carte postale d'un riad"),
@@ -555,8 +559,7 @@ const FAMILIES = {
       closing: T("Con la piel de gallina,", "With goosebumps,", "Avec la chair de poule,"),
       signature: "Diego",
       postmark: "FEZ",
-      stamp: IMG.riadFountain,
-      stamp_caption: T("Atardecer en Fez", "Sunset in Fez", "Coucher de soleil à Fès"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.fezSunset),
     },
   ],
 
@@ -604,8 +607,7 @@ const FAMILIES = {
       closing: T("Con los pulmones llenos,", "With my lungs full,", "Les poumons pleins,"),
       signature: "Javier",
       postmark: "ATLAS",
-      stamp: IMG.atlasValley,
-      stamp_caption: T("Cumbres del Alto Atlas", "Peaks of the High Atlas", "Sommets du Haut Atlas"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.highAtlas),
     },
   ],
 
@@ -638,8 +640,7 @@ const FAMILIES = {
       closing: T("Con el ritmo del desierto,", "To the rhythm of the desert,", "Au rythme du désert,"),
       signature: "Pablo",
       postmark: "SÁHARA",
-      stamp: IMG.camelDunes,
-      stamp_caption: T("Campamento bereber", "Berber camp", "Campement berbère"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.ergChebbiCamp),
     },
     {
       label: T("Postal desde el amanecer", "A postcard from sunrise", "Une carte postale de l'aube"),
@@ -672,8 +673,7 @@ const FAMILIES = {
       closing: T("Entre la ciudad y el desierto,", "Between city and desert,", "Entre ville et désert,"),
       signature: "Beatriz",
       postmark: "AGAFAY",
-      stamp: IMG.dunesRocky,
-      stamp_caption: T("Desierto de Agafay", "Agafay desert", "Désert d'Agafay"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.agafay),
     },
     {
       label: T("Postal desde Marrakech", "A postcard from Marrakech", "Une carte postale de Marrakech"),
@@ -702,8 +702,7 @@ const FAMILIES = {
       closing: T("Mirando al cielo,", "Gazing at the sky,", "Les yeux au ciel,"),
       signature: "Cristina",
       postmark: "AGAFAY",
-      stamp: IMG.dunes,
-      stamp_caption: T("Noche en Agafay", "Night in Agafay", "Nuit à Agafay"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.agafayCamp),
     },
   ],
 
@@ -854,10 +853,7 @@ const SIDIALI_POSTCARDS = [
   {
     ...FAMILIES.grandCrossing[0],
     postmark: "SIDI ALI",
-    stamp: sidialiStamp.src,
-    stamp_caption: sidialiStamp.caption,
-    stamp_alt: sidialiStamp.alt,
-    stamp_credit: sidialiStamp.credit,
+    ...verifiedStamp(sidialiStamp),
   },
   ...FAMILIES.grandCrossing.slice(1),
 ];

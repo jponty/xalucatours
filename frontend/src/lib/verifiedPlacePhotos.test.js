@@ -8,8 +8,8 @@ import { DAY_ATLAS_MGOUN, PROGRAM_AD_45, PROGRAM_AD_56, PROGRAM_AD_67 } from "./
 const photos = Object.entries(VERIFIED_PLACE_PHOTOS);
 const snapshot = require("../../public/supabase-images.json");
 
-test("the retired gallery and guide images have distinct bundled, credited and localized replacements", () => {
-  expect(photos).toHaveLength(21);
+test("the reviewed gallery and guide images have distinct bundled, credited and localized replacements", () => {
+  expect(photos).toHaveLength(23);
   expect(new Set(photos.map(([, photo]) => photo.src)).size).toBe(photos.length);
   for (const [slot, photo] of photos) {
     expect(photo.credit.author).toBeTruthy();
@@ -23,15 +23,15 @@ test("the retired gallery and guide images have distinct bundled, credited and l
     }
 
     const snapshotSlot = snapshot.slots.find(({ slot_id }) => slot_id === slot);
-    expect(snapshotSlot?.url).toBeTruthy();
     if (photo.supersedes.length) {
+      expect(snapshotSlot?.url).toBeTruthy();
       expect(isVerifiedPlacePhotoActive(photo, snapshotSlot)).toBe(true);
       expect(isVerifiedPlacePhotoActive(photo, { url: photo.supersedes[0] + "?w=960" })).toBe(true);
-    } else {
+    } else if (snapshotSlot?.url) {
       expect(isVerifiedPlacePhotoActive(photo, snapshotSlot)).toBe(false);
       expect(isVerifiedPlacePhotoActive(VERIFIED_EDITOR_PHOTO_COPY[slot], snapshotSlot)).toBe(true);
-      expect(isVerifiedPlacePhotoActive(photo, null)).toBe(true);
     }
+    expect(isVerifiedPlacePhotoActive(photo, null)).toBe(true);
     expect(isVerifiedPlacePhotoActive(photo, { url: photo.src })).toBe(true);
     expect(isVerifiedPlacePhotoActive(photo, { url: photo.src, cleared: true })).toBe(false);
     expect(isVerifiedPlacePhotoActive(photo, { url: "/api/files/xaluca/library/new-editor-photo.webp" })).toBe(false);

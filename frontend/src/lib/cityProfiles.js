@@ -1,5 +1,5 @@
 import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
-import { SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
+import { SIDIALI_LAKE_PHOTOS, VERIFIED_PLACE_PHOTOS } from "@/lib/verifiedPlacePhotos";
 /* ============================================================
    cityProfiles.js
    ----
@@ -55,7 +55,6 @@ const IMG = {
   marrakech:     BANK.koutoubia,        // Koutoubia minaret
   jemaa:         BANK.medinaPeople,     // crowded square
   riad:          BANK.riadFountain,     // mosaic courtyard
-  agafay:        BANK.dunesRocky,       // stony hammada
   essaouira:     BANK.essaouiraPort,    // fishing boats sunset
   // Atlas
   atlas:         BANK.atlasSnowy,       // snowy peaks + city
@@ -382,16 +381,16 @@ export const CITY_PROFILES = {
       "À 40 minutes de Marrakech : hammada pierreuse, dromadaires au crépuscule, bivouacs de luxe sous les étoiles.",
     ),
     gallery: G([
-      [IMG.agafay,
-        T("Hammada al atardecer", "Hammada at sunset", "Hammada au crépuscule"),
-        T("Desierto rocoso, no de arena: paisaje lunar con el Atlas nevado al fondo.",
-          "Stony, not sandy: a lunar landscape with the snowy Atlas as backdrop.",
-          "Rocheux et non sableux : paysage lunaire avec l'Atlas enneigé en arrière-plan.")],
-      [IMG.bivouac,
-        T("Bivouac de lujo", "Luxury bivouac", "Bivouac de luxe"),
-        T("Haimas con cama de matrimonio, ducha caliente y cena bereber a fuego abierto.",
-          "Tents with king beds, hot showers and Berber dinner over open fire.",
-          "Tentes avec lit double, douche chaude et dîner berbère au feu ouvert.")],
+      [VERIFIED_PLACE_PHOTOS["poi.agafay.gallery.0"].src,
+        T("El desierto de piedra", "The stone desert", "Le désert de pierre"),
+        T("El terreno se ondula entre lomas ocres, con las montañas del Atlas en la distancia.",
+          "Ochre hills rise and fall, with the Atlas Mountains in the distance.",
+          "Les collines ocre ondulent, avec les montagnes de l’Atlas au loin.")],
+      [VERIFIED_PLACE_PHOTOS["poi.agafay.gallery.1"].src,
+        T("Un paseo en dromedario", "A camel ride", "Une promenade à dos de dromadaire"),
+        T("Los paseos atraviesan la llanura de piedra de Agafay.",
+          "The rides cross the stony plain of Agafay.",
+          "Les promenades traversent la plaine pierreuse d’Agafay.")],
       [IMG.marrakech,
         T("Marrakech a la vuelta", "Marrakech around the corner", "Marrakech à un pas"),
         T("La Atlas nevada y el Atlas pedregoso a una hora de coche desde la medina.",

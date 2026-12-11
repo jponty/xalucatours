@@ -4,6 +4,7 @@ const T = (es, en, fr) => ({ es, en, fr });
 const LICENCES = {
   "CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
   "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+  "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
   "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
   "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
   "Public Domain Mark 1.0": "https://creativecommons.org/publicdomain/mark/1.0/",
@@ -46,9 +47,52 @@ export const SIDIALI_LAKE_PHOTOS = Object.freeze([
   ),
 ]);
 
+export const ESCAPADAS_POSTCARD_PHOTOS = Object.freeze({
+  fezGate: P("fez-blue-gate", null,
+    C("Fes Bab Bou Jeloud 2011.jpg", "Bjørn Christian Tørrissen", "CC BY-SA 3.0"),
+    T("La Puerta Azul de Fez", "The Blue Gate of Fez", "La Porte bleue de Fès"),
+    T("Fachada de Bab Bou Jeloud con mosaicos azules y tres arcos", "Bab Bou Jeloud façade with blue mosaic tiles and three arches", "Façade de Bab Bou Jeloud avec des mosaïques bleues et trois arches"),
+  ),
+  fezChouara: P("fez-chouara", null,
+    C("Tannerie Chouara, Fes.jpg", "SALHI Kaouthar"),
+    T("Entrada a la curtiduría Chouara, Fez", "Entrance to Chouara Tannery, Fez", "Entrée de la tannerie Chouara, Fès"),
+    T("Cartel de azulejos de la curtiduría Chouara junto a su entrada", "Tiled sign for Chouara Tannery beside its entrance", "Plaque en céramique de la tannerie Chouara près de son entrée"),
+  ),
+  fezSunset: P("fez-sunset", null,
+    C("Sunset at Fez Morocco (16917515315).jpg", "Esin Üstün", "CC BY 2.0"),
+    T("La medina de Fez al atardecer", "The medina of Fez at sunset", "La médina de Fès au coucher du soleil"),
+    T("Luz anaranjada sobre los edificios y las murallas de Fez", "Orange evening light across the buildings and walls of Fez", "Lumière orangée sur les bâtiments et les remparts de Fès"),
+  ),
+  highAtlas: P("high-atlas-toubkal", null,
+    C("Toubkal, high atlas mountains.jpg", "amine iken"),
+    T("El macizo del Toubkal, Alto Atlas", "The Toubkal massif, High Atlas", "Le massif du Toubkal, Haut Atlas"),
+    T("Crestas rocosas cubiertas de nieve en el macizo del Toubkal", "Snow-covered rocky ridges in the Toubkal massif", "Crêtes rocheuses enneigées dans le massif du Toubkal"),
+  ),
+  ergChebbiCamp: P("erg-chebbi-camp", null,
+    C("Berber camp, Erg Chebbi, Sahara Desert, Morocco.jpg", "cattan2011", "CC BY 2.0"),
+    T("Campamento bereber en Erg Chebbi", "Berber camp in Erg Chebbi", "Campement berbère à l’erg Chebbi"),
+    T("Refugio de cañas y tela al pie de las dunas anaranjadas de Erg Chebbi", "Reed-and-cloth shelter below the orange dunes of Erg Chebbi", "Abri de roseaux et de toile au pied des dunes orangées de l’erg Chebbi"),
+  ),
+  agafay: P("agafay-high-atlas", null,
+    C("Agafay Desert, Morocco, 20250125 1751 7274.jpg", "Jakub Hałun", "CC BY 4.0"),
+    T("Agafay con el Alto Atlas al fondo", "Agafay with the High Atlas in the distance", "Agafay avec le Haut Atlas à l’horizon"),
+    T("Una caravana cruza la llanura pedregosa de Agafay con montañas al fondo", "A camel train crosses Agafay’s stony plain with mountains in the distance", "Une caravane traverse la plaine pierreuse d’Agafay avec les montagnes au loin"),
+  ),
+  agafayCamp: P("agafay-camp", null,
+    C("Agafay.jpg", "Josephhassane", "CC0"),
+    T("Campamento en el desierto de Agafay", "Camp in the Agafay desert", "Campement dans le désert d’Agafay"),
+    T("Tiendas y toldos en una llanura pedregosa entre las colinas de Agafay", "Tents and canopies on a stony plain amid the Agafay hills", "Tentes et auvents sur une plaine pierreuse entre les collines d’Agafay"),
+  ),
+});
+
 // Keep these saved editorial photos; only describe the exact image inspected.
 // The copy is not carried over if the editor replaces or clears that image.
 export const VERIFIED_EDITOR_PHOTO_COPY = Object.freeze({
+  "poi.agafay.gallery.2": E(
+    "library/unsplash_jMb3w4jsorA_9fded996.jpg",
+    T("Entre colinas pedregosas", "Among the stony hills", "Entre les collines pierreuses"),
+    T("Pistas de tierra entre colinas áridas", "Dirt tracks among dry hills", "Pistes de terre entre des collines arides"),
+  ),
   "landmark.khettaras.gallery.0": E(
     "library/pexels_17444741_64c24b21.jpg",
     T("Tornos de madera junto a un pozo", "Wooden windlasses beside a well", "Treuils en bois près d’un puits"),
@@ -94,6 +138,18 @@ export const VERIFIED_EDITOR_PHOTO_COPY = Object.freeze({
 // Use the same exact slots in the itinerary mosaic and the map's place cards.
 // The old source is retired only in the listed slot: it may be valid elsewhere.
 export const VERIFIED_PLACE_PHOTOS = Object.freeze({
+  "poi.agafay.gallery.0": P(
+    "agafay-hills", null,
+    C("Agafay Desert, Morocco, 20250125 1847 7294.jpg", "Jakub Hałun", "CC BY 4.0"),
+    T("Las colinas de Agafay", "The hills of Agafay", "Les collines d’Agafay"),
+    T("Colinas pedregosas y redondeadas con el Alto Atlas en el horizonte", "Rounded stony hills with the High Atlas on the horizon", "Collines pierreuses arrondies avec le Haut Atlas à l’horizon"),
+  ),
+  "poi.agafay.gallery.1": P(
+    "agafay-dromedaries", null,
+    C("Dromedaries in the Agafay Desert, Morocco, 20250125 1751 7271.jpg", "Jakub Hałun", "CC BY 4.0"),
+    T("Dromedarios en Agafay", "Dromedaries in Agafay", "Dromadaires à Agafay"),
+    T("Dos dromedarios ensillados en una llanura de piedra, con una caravana al fondo", "Two saddled dromedaries on a stony plain, with a camel train in the distance", "Deux dromadaires sellés sur une plaine pierreuse, avec une caravane au loin"),
+  ),
   "poi.habs-qara.gallery.0": P(
     "qara-entrance", "e771481a57a34488bda6ae8bd51a0386",
     C("Prison Qara , vue de l'exterieur.jpg", "Charchay"),
