@@ -23,6 +23,7 @@ import ContactForm from "@/components/ContactForm";
 import Testimonials from "@/components/Testimonials";
 import ToursRegionMap from "@/components/ToursRegionMap";
 import FeaturedDepartureBanner from "@/components/FeaturedDepartureBanner";
+import { useVerifiedPlacePhoto, VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 
 const EXP_ICONS = { Bike, Mountain, Truck, Tent, Palmtree, Flame, Sparkles, Trophy };
 
@@ -244,6 +245,16 @@ const AdventureIntro = ({ lang }) => {
 /* ============================================================
    ExperiencesGrid — 8 immersive adventure cards
 ============================================================ */
+function AdventurePhotoCaption({ id, lang }) {
+  const image = useVerifiedPlacePhoto(`aventura.exp.${id}.image`, lang);
+  if (!image?.caption) return null;
+  return (
+    <p className="px-6 pt-3 text-xs leading-snug text-[#FDFBF7]/75 md:px-7">
+      {image.caption}<VerifiedPlacePhotoCredit credit={image.credit} lang={lang} />
+    </p>
+  );
+}
+
 const ExperiencesGrid = ({ t, lang }) => (
   <section
     id="experiences"
@@ -293,6 +304,7 @@ const ExperiencesGrid = ({ t, lang }) => (
                 </span>
                 <CardBrandOverlay slug={`aventura-exp-${e.id}`} testid={`aventura-exp-${e.id}`} />
               </div>
+              <AdventurePhotoCaption id={e.id} lang={lang} />
 
               <div className="p-6 md:p-7 flex flex-col flex-1">
                 <h3 className="font-serif-x text-xl md:text-[22px] leading-[1.15]">

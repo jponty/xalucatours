@@ -8,7 +8,8 @@ import {
 } from "lucide-react";
 import { useEditMode } from "@/contexts/EditModeContext";
 import { useEditableGroup } from "@/contexts/EditableGroupContext";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, pick } from "@/contexts/LanguageContext";
+import { ADVENTURE_SLOT_PHOTOS } from "@/lib/adventurePhotos";
 import { useSlotId } from "@/components/slotScope";
 import ImageLibraryPicker from "@/components/ImageLibraryPicker";
 import EditableImageMeta from "@/components/EditableImageMeta";
@@ -333,8 +334,8 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
 export const EditableImage = ({
   slot: explicitSlot,
   name,
-  fallback,
-  supersedes,
+  fallback: defaultFallback,
+  supersedes: supersededSources,
   alt = "",
   describeSource,
   className = "",
@@ -346,6 +347,10 @@ export const EditableImage = ({
 }) => {
   const scopedSlot = useSlotId(name);
   const slot = explicitSlot || (name ? scopedSlot : null);
+  // Shared master slots remain synchronized in the catalogue, hub, and trip.
+  const reviewed = ADVENTURE_SLOT_PHOTOS[slot];
+  const fallback = reviewed?.src || defaultFallback;
+  const supersedes = reviewed?.supersedes || supersededSources;
   const { editMode } = useEditMode();
   const { lang } = useLanguage();
   const group = useEditableGroup();
@@ -500,7 +505,9 @@ export const EditableImage = ({
         url={effectiveUrl}
         fallback={cleared ? null : fallback}
         alt={effectiveAlt}
-        describeSource={savedAlt ? undefined : describeSource}
+        describeSource={savedAlt ? undefined : reviewed
+          ? (src) => (galleryPhotoIdentity(src) === galleryPhotoIdentity(reviewed.src) ? pick(reviewed.alt, lang) : describeSource?.(src, lang))
+          : describeSource}
         lang={lang}
         className={className}
         imgProps={imgProps}

@@ -5,6 +5,8 @@ import DayImageGallery from './DayImageGallery';
 import JourneyChronology from './JourneyChronology';
 import NewYearDayGallery from './NewYearDayGallery';
 import { PROGRAM_ENDURO_34 } from '@/lib/programs/enduroAventura34';
+import { PROGRAM_ENDURO_45 } from '@/lib/programs/enduroAventura45';
+import { ENDURO_RETURN_GALLERY_KEY, enduroDayPhotoCopy } from '@/lib/adventurePhotos';
 import { FIN_DE_ANO_ITINERARY } from '@/lib/programs/finDeAno2026';
 import { NORTHERN_PHOTOS } from '@/lib/verifiedPlacePhotos';
 import { getDayGallery, setDayGalleryLocal } from '@/lib/dayGalleryStore';
@@ -190,6 +192,52 @@ test.each(['es', 'en', 'fr'])('Northern corrections keep the editor gallery and 
   } finally {
     await act(async () => root.unmount());
     setDayGalleryLocal(key, null);
+    mockPageNamespace = mockShort;
+    mockLang = 'es';
+    container.remove();
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
+
+test.each(['es', 'en', 'fr'])('Enduro return shows the existing airport photo and preserves editorial media in %s', async (lang) => {
+  mockLang = lang;
+  mockPageNamespace = mockLong;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const day = PROGRAM_ENDURO_45.days[4];
+  const airport = '/api/files/xaluca/slots/landmark.errachidia-airport.gallery.1/e4525b3c8b58410297360cffa912e842.webp';
+  const photo = enduroDayPhotoCopy(ENDURO_RETURN_GALLERY_KEY, airport);
+  const dune = { url: '/api/files/xaluca/slots/landmark.mirador-desierto.gallery.1/fc093d3636374e9ea8f25545369d0ff2.webp', alt: 'Regreso' };
+  const camel = { url: '/api/files/xaluca/library/pexels_4869960_922b5d94.webp' };
+  const editor = { url: 'https://images.test/selected.png', alt: 'A carefully written photo description' };
+  const terminal = { url: airport, alt: 'landmark.errachidia-airport.gallery.1.webp' };
+  const saved = [dune, camel, editor, terminal];
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const byTest = (id) => document.querySelector(`[data-testid="${id}"]`);
+  const chronologyImage = () => byTest('journey-chronology-day-5').querySelector('img');
+  try {
+    await act(async () => root.render(<>
+      <DayImageGallery day={day} dayIndex={5} dayNum="05" dayLabel="Día" />
+      <JourneyChronology days={PROGRAM_ENDURO_45.days} lang={lang} variant="enduro" />
+    </>));
+    await act(async () => setDayGalleryLocal(ENDURO_RETURN_GALLERY_KEY, saved));
+    expect(container.querySelectorAll('[data-thumb-idx]')).toHaveLength(2);
+    expect(chronologyImage().getAttribute('src').endsWith(airport)).toBe(true);
+    expect(chronologyImage().getAttribute('alt')).toBe(photo.alt[lang]);
+    expect(byTest('journey-chronology-caption-5').textContent).toBe(photo.caption[lang]);
+    await act(async () => byTest('day-gallery-open-dia-5').click());
+    expect(byTest('day-gallery-lightbox-image-dia-5').getAttribute('alt')).toBe(photo.alt[lang]);
+    expect(byTest('day-gallery-lightbox-caption-dia-5').textContent).toBe(photo.caption[lang]);
+    await act(async () => byTest('day-gallery-lightbox-next-dia-5').click());
+    expect(byTest('day-gallery-lightbox-image-dia-5').getAttribute('alt')).toBe(editor.alt);
+    expect(getDayGallery(ENDURO_RETURN_GALLERY_KEY)).toEqual(saved);
+    await act(async () => setDayGalleryLocal(ENDURO_RETURN_GALLERY_KEY, [editor, dune, terminal]));
+    expect(chronologyImage().getAttribute('src')).toBe(editor.url);
+    expect(chronologyImage().getAttribute('alt')).toBe(editor.alt);
+  } finally {
+    await act(async () => root.unmount());
+    setDayGalleryLocal(ENDURO_RETURN_GALLERY_KEY, null);
     mockPageNamespace = mockShort;
     mockLang = 'es';
     container.remove();

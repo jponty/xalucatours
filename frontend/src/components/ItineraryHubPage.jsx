@@ -8,6 +8,7 @@ import EditableText from "@/components/EditableText";
 import FromPrice from "@/components/FromPrice";
 import { SlotScope, useSlotId } from "@/components/slotScope";
 import { tripHeroSlot, tripHeroImage, usesTripMaster } from "@/lib/tripHero";
+import { useVerifiedPlacePhoto } from "@/components/VerifiedPlacePhoto";
 import { warmTripHero } from "@/lib/tripHero";
 import {
   JourneyHero,
@@ -129,6 +130,11 @@ const Intro = ({ intro, lang }) => {
   );
 };
 
+function ProgramPhotoCaption({ slot, lang }) {
+  const photo = useVerifiedPlacePhoto(slot, lang);
+  return photo?.caption ? <p className="mt-2 text-xs text-[#FDFBF7]/80">{photo.caption}</p> : null;
+}
+
 const OptionsGrid = ({ options, programs, lang, ctaTarget, t }) => {
   const groupedKeys = Array.from(new Set(programs.map((p) => p.direction)));
   const getLabel = (k) => k === "a" ? pick(options.group_a, lang) : pick(options.group_b, lang);
@@ -205,6 +211,7 @@ const OptionsGrid = ({ options, programs, lang, ctaTarget, t }) => {
                         defaults={p.blurb}
                         className="mt-3 text-sm text-[#FDFBF7]/80 leading-relaxed line-clamp-3"
                       />
+                      <ProgramPhotoCaption slot={imgSlotProps.slot} lang={lang} />
                       <span className="mt-5 inline-flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-[#D4A373] group-hover:gap-4 transition-all duration-300">
                         <L k="cta_card" /><ArrowRight className="w-3 h-3" strokeWidth={1.5} />
                       </span>

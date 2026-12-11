@@ -3,11 +3,12 @@ import { pick } from "@/contexts/LanguageContext";
 import { useImageSlotValue } from "./EditableImage";
 import { VERIFIED_EDITOR_PHOTO_COPY, VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
 import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
+import { ADVENTURE_SLOT_PHOTOS } from "@/lib/adventurePhotos";
 
 const RESIZED = { es: "versión reducida", en: "resized", fr: "version redimensionnée" };
 
 export function useVerifiedPlacePhoto(slot, lang) {
-  const fallbackPhoto = VERIFIED_PLACE_PHOTOS[slot];
+  const fallbackPhoto = VERIFIED_PLACE_PHOTOS[slot] || ADVENTURE_SLOT_PHOTOS[slot];
   const editorPhoto = VERIFIED_EDITOR_PHOTO_COPY[slot];
   const saved = useImageSlotValue(fallbackPhoto || editorPhoto ? slot : null);
   const photo = isVerifiedPlacePhotoActive(editorPhoto, saved) ? editorPhoto : fallbackPhoto || editorPhoto;

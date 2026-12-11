@@ -20,6 +20,7 @@ import { imageBankAlt } from "@/lib/imageBank";
 import { distinctGalleryPhotos } from "@/lib/galleryPhotoIdentity";
 import { granSurDayPhotoCopy, granSurDayPhotoIdentity } from "@/lib/granSurDayPhotos";
 import { northDayPhotoCopy, northDayPhotoReplacement } from "@/lib/northDayPhotos";
+import { correctEnduroDayGallery, enduroAuthoredAlt, enduroDayPhotoCopy, isEnduroDayGallery } from "@/lib/adventurePhotos";
 import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
 import monogramaX from "@/assets/monograma-x-crop.png";
@@ -141,7 +142,8 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
       // The retired slot/alt must not override the different photo now shown.
       return photo ? { id: slide.id, ratio: slide.ratio, url: photo.src } : slide;
     });
-    return distinctGalleryPhotos(reviewedSlides, slideSource, (src) => granSurDayPhotoIdentity(galleryKey, src));
+    const displayedSlides = correctEnduroDayGallery(galleryKey, reviewedSlides, slideSource);
+    return distinctGalleryPhotos(displayedSlides, slideSource, (src) => granSurDayPhotoIdentity(galleryKey, src));
   }, [dynamic, galleryKey, legacySlides, slotVersion]);
 
   const [active, setActive] = useState(0);
@@ -153,9 +155,12 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   // Clamp active if the gallery shrank (e.g. images deleted in admin).
   const safeActive = active < total ? active : 0;
   const current = slides[safeActive] || slides[0];
+  const photoCopy = (src) => enduroDayPhotoCopy(galleryKey, src)
+    || northDayPhotoCopy(galleryKey, src) || granSurDayPhotoCopy(galleryKey, src);
   const photoAlt = (slide, src = slideSource(slide)) => {
-    const authored = authoredAlt(slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : slide.alt);
-    const reviewed = northDayPhotoCopy(galleryKey, src) || granSurDayPhotoCopy(galleryKey, src);
+    const rawAlt = slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : slide.alt;
+    const authored = isEnduroDayGallery(galleryKey) ? enduroAuthoredAlt(rawAlt) : authoredAlt(rawAlt);
+    const reviewed = photoCopy(src);
     // Keep an explicit image description; an itinerary title copied into
     // the field isn't a description of a specific image.
     const sameAsDay = Object.values(day.title || {}).includes(authored);
@@ -164,7 +169,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
       || imageBankAlt(src, lang);
   };
   const activeSource = current && slideSource(current);
-  const activePhotoCopy = activeSource && (northDayPhotoCopy(galleryKey, activeSource) || granSurDayPhotoCopy(galleryKey, activeSource));
+  const activePhotoCopy = activeSource && photoCopy(activeSource);
   const thumbnailLabel = (slide, index) => {
     const description = photoAlt(slide);
     return `${controls.image} ${index + 1}${description ? ` · ${description}` : ""}`;

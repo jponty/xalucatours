@@ -17,6 +17,7 @@
 ============================================================ */
 import { ALL_TRIPS } from "@/lib/allTripsCatalog";
 import { prefetchImage } from "@/lib/imageUrl";
+import { ADVENTURE_SLOT_PHOTOS } from "@/lib/adventurePhotos";
 
 export const tripHeroSlot = (routeId) => `trip.${routeId}.hero`;
 
@@ -45,7 +46,7 @@ const HERO_IMAGE_BY_ROUTE = ALL_TRIPS.reduce((map, trip) => {
 
 /* The master default image for a route (used as the shared fallback by
    the Hero and every listing, so all appearances match from the start). */
-export const tripHeroImage = (routeId) => HERO_IMAGE_BY_ROUTE[routeId] || null;
+export const tripHeroImage = (routeId) => ADVENTURE_SLOT_PHOTOS[tripHeroSlot(routeId)]?.src || HERO_IMAGE_BY_ROUTE[routeId] || null;
 
 /* Warm the browser + server cache for a trip's hero on hover/focus, at the
    width the browser will actually request for a 100vw hero (viewport × DPR,

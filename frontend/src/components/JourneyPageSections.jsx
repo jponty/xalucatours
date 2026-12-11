@@ -9,6 +9,7 @@ import { pathFor } from "@/lib/routes";
 import { CONTACT } from "@/lib/data";
 import { COMMON_NIGHTS } from "@/lib/itineraryHubs";
 import EditableImage from "@/components/EditableImage";
+import { useVerifiedPlacePhoto, VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import FromPrice from "@/components/FromPrice";
 import ImageBrandBadges from "@/components/ImageBrandBadges";
 import CardHighlightsMarquee from "@/components/CardHighlightsMarquee";
@@ -342,6 +343,7 @@ export const ItineraryBlock = ({ itinerary, index, lang, t, ctaTarget }) => {
 export const EditorialBlock = ({ block, lang }) => {
   const paragraphs = pick(block.body, lang) || [];
   const imgSlot = useSlotId(`editorial.${block.id}.image`);
+  const photo = useVerifiedPlacePhoto(imgSlot, lang);
   return (
     <section
       id={block.id}
@@ -390,6 +392,9 @@ export const EditorialBlock = ({ block, lang }) => {
       <div className="relative py-20 md:py-28">
         <div className="absolute inset-0 berber-bg-diamond opacity-[0.08] pointer-events-none" aria-hidden="true" />
         <div className="relative max-w-3xl mx-auto px-6 md:px-12 space-y-7 text-[15px] md:text-base text-[#3D352C] leading-[1.85]">
+          {photo?.caption && <p className="text-xs text-[#5C5248]">
+            {photo.caption}<VerifiedPlacePhotoCredit credit={photo.credit} lang={lang} />
+          </p>}
           {paragraphs.map((p, i) => (
             <p
               key={i}

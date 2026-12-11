@@ -6,6 +6,7 @@ import { useImageSlotValue } from "@/components/EditableImage";
 import { Img } from "@/components/Img";
 import { imageBankAlt } from "@/lib/imageBank";
 import { northDayPhotoCopy, northDayPhotoReplacement } from "@/lib/northDayPhotos";
+import { correctEnduroDayGallery, enduroAuthoredAlt, enduroDayPhotoCopy, isEnduroDayGallery } from "@/lib/adventurePhotos";
 import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
 import {
@@ -185,14 +186,17 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
   const managedGallery = useDayGallery(indexedKey, { includeEmpty: isNewYear });
   const saved = useImageSlotValue(isNewYear ? newYearPhotoSlot(day.id) : `${legacyBase}.image`);
   const gallery = isNewYear ? managedGallery ?? newYearDefaultGallery(day, saved) : managedGallery;
-  const featured = gallery?.find((image) => image?.url);
+  const displayedGallery = gallery && correctEnduroDayGallery(indexedKey, gallery, (image) => image?.url);
+  const featured = displayedGallery?.find((image) => image?.url);
   const fromSlot = !isNewYear && !featured && saved?.url && !saved.cleared;
   const rawImage = resolveGalleryUrl(featured?.url || (fromSlot && saved.url)
     || (!isNewYear && ((!saved?.cleared && day.image) || day.gallery?.[0])));
   const replacement = northDayPhotoReplacement(indexedKey, rawImage);
   const selectedImage = replacement?.src || rawImage;
-  const reviewedPhoto = replacement || northDayPhotoCopy(indexedKey, selectedImage);
-  const authoredAlt = replacement ? "" : featured?.alt || (fromSlot && saved.alt_i18n?.[lang]);
+  const enduroPhoto = enduroDayPhotoCopy(indexedKey, selectedImage);
+  const reviewedPhoto = replacement || enduroPhoto || northDayPhotoCopy(indexedKey, selectedImage);
+  const rawAlt = replacement ? "" : featured?.alt || (fromSlot && saved.alt_i18n?.[lang]);
+  const authoredAlt = isEnduroDayGallery(indexedKey) ? enduroAuthoredAlt(rawAlt) : rawAlt;
   const description = isNewYear
     ? newYearPhotoCaption(selectedImage || null, lang)
       || (typeof authoredAlt === "string" && !/\.(avif|gif|heic|jpe?g|png|tiff?|webp)$/i.test(authoredAlt) ? authoredAlt : "")

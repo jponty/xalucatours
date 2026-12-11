@@ -16,6 +16,7 @@ import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 ============================================================ */
 import IMG from "@/lib/imageBank";
 import { ESCAPADAS_POSTCARD_PHOTOS, NORTHERN_PHOTOS, SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
+import { ENDURO_PHOTOS } from "@/lib/adventurePhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
 const verifiedStamp = (photo) => ({
@@ -702,22 +703,21 @@ const FAMILIES = {
     },
   ],
 
-  /* O — Enduro / motorbike adventure across Atlas tracks & desert pistes */
+  /* O — Enduro / motorbike adventure through the south and the Sahara */
   enduro: [
     {
       label: T("Postal desde la pista", "A postcard from the track", "Une carte postale de la piste"),
       tagline: T("Pura adrenalina", "Pure adrenaline", "Adrénaline pure"),
       greeting: T("Hola desde la aventura,", "Hello from the adventure,", "Bonjour de l'aventure,"),
       body: [T(
-        "Llevamos días sobre la moto cruzando pistas del Atlas, ríos secos, pueblos de adobe y mares de dunas. Cada curva es un paisaje nuevo y cada noche caemos rendidos y felices. Marruecos en enduro es pura adrenalina.",
-        "We've spent days on the bike crossing Atlas tracks, dry riverbeds, adobe villages and seas of dunes. Every bend is a new landscape and every night we crash out, exhausted and happy. Morocco on an enduro is pure adrenaline.",
-        "Cela fait des jours que nous roulons à moto sur les pistes de l'Atlas, les rivières asséchées, les villages de terre et les mers de dunes. Chaque virage est un nouveau paysage et chaque soir nous tombons de fatigue, heureux. Le Maroc en enduro, c'est de l'adrénaline pure.",
+        "Llevamos días sobre la moto cruzando pistas del sur, cauces secos, pueblos de adobe y mares de dunas. Cada curva es un paisaje nuevo y cada noche caemos rendidos y felices. Marruecos en enduro es pura adrenalina.",
+        "We've spent days on the bike crossing southern desert tracks, dry riverbeds, adobe villages and seas of dunes. Every bend is a new landscape and every night we crash out, exhausted and happy. Morocco on an enduro is pure adrenaline.",
+        "Cela fait des jours que nous roulons à moto sur les pistes du sud, entre lits de rivières asséchées, villages de terre et mers de dunes. Chaque virage est un nouveau paysage et chaque soir nous tombons de fatigue, heureux. Le Maroc en enduro, c'est de l'adrénaline pure.",
       )],
       closing: T("Con polvo y sonrisa,", "Covered in dust and smiles,", "Couverts de poussière et de sourires,"),
       signature: "Rubén",
-      postmark: "ATLAS",
-      stamp: IMG.dunesRocky,
-      stamp_caption: T("Pistas del Atlas", "Atlas tracks", "Pistes de l'Atlas"),
+      postmark: "ERG CHEBBI",
+      ...verifiedStamp(ENDURO_PHOTOS.track),
     },
     {
       label: T("Postal desde un pueblo del sur", "A postcard from a southern village", "Une carte postale d'un village du sud"),
@@ -732,7 +732,8 @@ const FAMILIES = {
       signature: "Dani",
       postmark: "MARRUECOS",
       stamp: IMG.atlasVillage,
-      stamp_caption: T("Pueblo bereber del sur", "Southern Berber village", "Village berbère du sud"),
+      stamp_caption: T("Arquitectura de tierra junto a un palmeral", "Earthen buildings beside a palm grove", "Bâtisses en terre près d’une palmeraie"),
+      stamp_alt: T("Casas de tierra delante de un palmeral con montañas al fondo", "Earthen houses in front of a palm grove with mountains in the distance", "Maisons en terre devant une palmeraie avec des montagnes au loin"),
     },
     {
       label: T("Postal desde el vivac", "A postcard from the bivouac", "Une carte postale du bivouac"),
@@ -746,8 +747,7 @@ const FAMILIES = {
       closing: T("Acelerando recuerdos,", "Throttling up memories,", "À pleins gaz de souvenirs,"),
       signature: "Víctor",
       postmark: "SÁHARA",
-      stamp: IMG.camelDunes,
-      stamp_caption: T("Campamento en las dunas", "Camp in the dunes", "Campement dans les dunes"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.ergChebbiCamp),
     },
   ],
 };
