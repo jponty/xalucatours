@@ -7,8 +7,10 @@ import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
 const RESIZED = { es: "versión reducida", en: "resized", fr: "version redimensionnée" };
 
 export function useVerifiedPlacePhoto(slot, lang) {
-  const photo = VERIFIED_PLACE_PHOTOS[slot] || VERIFIED_EDITOR_PHOTO_COPY[slot];
-  const saved = useImageSlotValue(photo ? slot : null);
+  const fallbackPhoto = VERIFIED_PLACE_PHOTOS[slot];
+  const editorPhoto = VERIFIED_EDITOR_PHOTO_COPY[slot];
+  const saved = useImageSlotValue(fallbackPhoto || editorPhoto ? slot : null);
+  const photo = isVerifiedPlacePhotoActive(editorPhoto, saved) ? editorPhoto : fallbackPhoto || editorPhoto;
   if (!photo) return null;
   const active = isVerifiedPlacePhotoActive(photo, saved);
   const alt = pick(photo.alt, lang);

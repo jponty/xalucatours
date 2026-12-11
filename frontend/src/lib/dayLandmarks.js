@@ -21,6 +21,7 @@ export const LANDMARK_KINDS = {
   mountain:  { color: "#5A6B4F", label: T("Montaña", "Mountain", "Montagne") },
   town:      { color: "#8A5A44", label: T("Ciudad", "Town", "Ville") },
   valley:    { color: "#7C8B5C", label: T("Valle", "Valley", "Vallée") },
+  lake:      { color: "#3E7C8C", label: T("Lago", "Lake", "Lac") },
   camp:      { color: "#C97B3C", label: T("Vivac", "Desert camp", "Bivouac") },
   site:      { color: "#9C6B3F", label: T("Sitio histórico", "Historic site", "Site historique") },
 };

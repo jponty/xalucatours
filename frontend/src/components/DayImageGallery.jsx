@@ -18,6 +18,7 @@ import ImageContactBubble from "@/components/ImageContactBubble";
 import { Img } from "@/components/Img";
 import { imageBankAlt } from "@/lib/imageBank";
 import { distinctGalleryPhotos } from "@/lib/galleryPhotoIdentity";
+import { granSurDayPhotoCopy, granSurDayPhotoIdentity } from "@/lib/granSurDayPhotos";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
 import monogramaX from "@/assets/monograma-x-crop.png";
 
@@ -133,8 +134,8 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
         ratio: i === 0 ? "5/6" : "1/1",
       }))
       : legacySlides;
-    return distinctGalleryPhotos(candidates, slideSource);
-  }, [dynamic, legacySlides, slotVersion]);
+    return distinctGalleryPhotos(candidates, slideSource, (src) => granSurDayPhotoIdentity(galleryKey, src));
+  }, [dynamic, galleryKey, legacySlides, slotVersion]);
 
   const [active, setActive] = useState(0);
   const touchX = useRef(null);
@@ -145,8 +146,17 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   // Clamp active if the gallery shrank (e.g. images deleted in admin).
   const safeActive = active < total ? active : 0;
   const current = slides[safeActive] || slides[0];
-  const photoAlt = (slide, src = slideSource(slide)) =>
-    authoredAlt(slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : slide.alt) || imageBankAlt(src, lang);
+  const photoAlt = (slide, src = slideSource(slide)) => {
+    const authored = authoredAlt(slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : slide.alt);
+    const reviewed = granSurDayPhotoCopy(galleryKey, src);
+    // Keep an explicit image description; an itinerary title copied into
+    // the field isn't a description of a specific image.
+    const sameAsDay = Object.values(day.title || {}).includes(authored);
+    return (authored && (!reviewed || !sameAsDay) ? authored : null)
+      || (reviewed && pick(reviewed.alt, lang))
+      || imageBankAlt(src, lang);
+  };
+  const activePhotoCopy = current && granSurDayPhotoCopy(galleryKey, slideSource(current));
   const thumbnailLabel = (slide, index) => {
     const description = photoAlt(slide);
     return `${controls.image} ${index + 1}${description ? ` · ${description}` : ""}`;
@@ -162,7 +172,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           slot={slide.slot}
           fallback={slide.fallback}
           alt={alt}
-          describeSource={imageBankAlt}
+          describeSource={(src) => photoAlt(slide, src)}
           aspectRatio={thumb ? "1/1" : slide.ratio}
           imgProps={thumb ? { loading: "lazy", alt: "" } : { loading: "lazy" }}
           className="absolute inset-0 w-full h-full object-cover"
@@ -314,6 +324,12 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           <ImageContactBubble slug={`gallery-day-${idx1}`} align="left" zClass="z-[10]" />
         </div>
 
+        {activePhotoCopy && (
+          <p data-testid={`day-gallery-caption-${day.id}`} aria-live="polite" className="mt-2 text-sm text-[#5C5046]">
+            {pick(activePhotoCopy.caption, lang)}
+          </p>
+        )}
+
         {/* ---- Thumbnail rail ---- */}
         {/* Same width as the main viewer (both full-width children of the
             gallery wrapper); horizontal scroll keeps thumbs inside that
@@ -436,6 +452,12 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
               </>
             )}
           </div>
+
+          {activePhotoCopy && (
+            <p data-testid={`day-gallery-lightbox-caption-${day.id}`} aria-live="polite" className="shrink-0 px-4 pb-1 text-center text-sm text-[#FDFBF7]">
+              {pick(activePhotoCopy.caption, lang)}
+            </p>
+          )}
 
           {/* Thumbnail strip */}
           <div className="shrink-0 flex gap-2 overflow-x-auto no-scrollbar px-4 md:px-10 py-4 md:justify-center">

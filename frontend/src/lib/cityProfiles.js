@@ -1,4 +1,5 @@
 import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
+import { SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
 /* ============================================================
    cityProfiles.js
    ----
@@ -452,30 +453,14 @@ export const CITY_PROFILES = {
     ]),
   },
   sidiali: {
-    kind: "mountain",
+    kind: "lake",
     name: T("Aguelmane Sidi Ali", "Aguelmane Sidi Ali", "Aguelmane Sidi Ali"),
     blurb: T(
       "Lago volcánico a 2.050 m: prados altos, rebaños de transhumancia bereber y silencio absoluto.",
       "Volcanic lake at 2,050 m: high meadows, Berber transhumance herds, absolute silence.",
       "Lac volcanique à 2 050 m : prairies d'altitude, troupeaux de transhumance berbère, silence absolu.",
     ),
-    gallery: G([
-      [IMG.sidiali,
-        T("El lago a 2.050 m", "The lake at 2,050 m", "Le lac à 2 050 m"),
-        T("Cráter volcánico hoy lleno de agua — el lago natural más alto de Marruecos.",
-          "Volcanic crater now full of water — Morocco's highest natural lake.",
-          "Cratère volcanique aujourd'hui rempli d'eau — le plus haut lac naturel du Maroc.")],
-      [IMG.atlas,
-        T("Pastores bereberes", "Berber shepherds", "Bergers berbères"),
-        T("Verano: rebaños de cabras y caballos suben desde los valles bajos.",
-          "Summer: goat and horse herds climb up from the lower valleys.",
-          "Été : troupeaux de chèvres et chevaux remontent des vallées basses.")],
-      [IMG.ifrane,
-        T("Carretera del Atlas Medio", "Middle Atlas road", "Route du Moyen Atlas"),
-        T("Una de las rutas escénicas más fotografiadas: cedros, prados y pueblos bereberes.",
-          "One of the most photographed scenic routes: cedars, meadows and Berber villages.",
-          "L'une des routes panoramiques les plus photographiées : cèdres, prairies et villages berbères.")],
-    ]),
+    gallery: SIDIALI_LAKE_PHOTOS.map(({ src, caption, alt }) => ({ src, title: caption, description: alt })),
   },
   imlil: {
     kind: "village",

@@ -15,6 +15,7 @@ import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
      3) emotions & unexpected discoveries
 ============================================================ */
 import IMG from "@/lib/imageBank";
+import { SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
 
@@ -842,9 +843,29 @@ export const ROUTE_FAMILY = {
   tourEnduroAventura34: "enduro",
 };
 
+// These routes start or end in Ouarzazate without crossing Tizi n’Tichka.
+// The other Grand South routes keep the pass in their original postcard.
+const SIDIALI_POSTCARD_ROUTES = new Set([
+  "tourFezSidialiOzz56", "tourFezSidialiOzz67", "tourFezSidialiOzz78",
+  "tourOzzSidialiFez56", "tourOzzSidialiFez67", "tourOzzSidialiFez78",
+]);
+const [sidialiStamp] = SIDIALI_LAKE_PHOTOS;
+const SIDIALI_POSTCARDS = [
+  {
+    ...FAMILIES.grandCrossing[0],
+    postmark: "SIDI ALI",
+    stamp: sidialiStamp.src,
+    stamp_caption: sidialiStamp.caption,
+    stamp_alt: sidialiStamp.alt,
+    stamp_credit: sidialiStamp.credit,
+  },
+  ...FAMILIES.grandCrossing.slice(1),
+];
+
 /* Returns the 3 postcards for a given routeId (falls back to a
    generic Morocco set if the route is not mapped). */
 export function getTripPostcards(routeId) {
+  if (SIDIALI_POSTCARD_ROUTES.has(routeId)) return SIDIALI_POSTCARDS;
   const family = (routeId && ROUTE_FAMILY[routeId]) || "morocco";
   return FAMILIES[family] || FAMILIES.morocco;
 }

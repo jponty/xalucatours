@@ -66,6 +66,7 @@ export const GAZETTEER = [
   { id: "volubilis", kind: "site", name: T("Volubilis", "Volubilis", "Volubilis"), lat: 34.0731, lng: -5.5556, profileKey: "volubilis", aliases: ["volubilis"] },
   { id: "moulayidriss", kind: "town", name: T("Moulay Idriss", "Moulay Idriss", "Moulay Idriss"), lat: 34.0547, lng: -5.5225, aliases: ["moulay idriss"] },
   { id: "ifrane", kind: "town", name: T("Ifrane", "Ifrane", "Ifrane"), lat: 33.5228, lng: -5.1106, profileKey: "ifrane", aliases: ["ifrane"] },
+  { id: "sidiali", kind: "lake", name: T("Lago de Sidi Ali", "Lake Sidi Ali", "Lac de Sidi Ali"), lat: 33.07167, lng: -4.99778, profileKey: "sidiali", aliases: ["sidi ali", "sidi-ali"] },
   { id: "midelt", kind: "town", name: T("Midelt", "Midelt", "Midelt"), lat: 32.6852, lng: -4.7450, aliases: ["midelt"] },
 
   // ---- Marrakech zone ----

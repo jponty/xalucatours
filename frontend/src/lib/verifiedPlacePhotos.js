@@ -16,7 +16,7 @@ const C = (file, author, license = "CC BY-SA 4.0") => ({
 });
 const P = (file, retired, credit, caption, alt) => ({
   src: `/gallery-photos/${file}.jpg`,
-  supersedes: [`/api/files/xaluca/library/${retired.includes(".") ? retired : `migrated_${retired}.webp`}`],
+  supersedes: retired ? [`/api/files/xaluca/library/${retired.includes(".") ? retired : `migrated_${retired}.webp`}`] : [],
   credit,
   caption,
   alt,
@@ -27,6 +27,24 @@ const E = (storagePath, caption, alt) => ({
   caption,
   alt,
 });
+
+export const SIDIALI_LAKE_PHOTOS = Object.freeze([
+  P("sidiali-lake-spring", null,
+    C("Sidi Ali lake.jpg", "Azamiz08", "CC BY-SA 3.0"),
+    T("El lago de Sidi Ali en primavera", "Lake Sidi Ali in spring", "Le lac de Sidi Ali au printemps"),
+    T("Aguas azul verdoso bajo una ladera boscosa con manchas de nieve", "Blue-green water below a wooded slope with patches of snow", "Eau bleu-vert au pied d’un versant boisé parsemé de neige"),
+  ),
+  P("sidiali-lake-shore", null,
+    C("Aguelmam Sidi Ali.jpg", "Erwan de Kerhister"),
+    T("La orilla de Sidi Ali", "The shore of Lake Sidi Ali", "La rive du lac de Sidi Ali"),
+    T("Pradera junto a las aguas tranquilas del lago, con colinas al fondo", "Grassy shore beside the still lake, with hills in the distance", "Prairie au bord du lac calme, avec des collines au loin"),
+  ),
+  P("sidiali-lake-mountains", null,
+    C("Aguelmame sidi ali.jpg", "Soukaina malak"),
+    T("Sidi Ali en el Medio Atlas", "Lake Sidi Ali in the Middle Atlas", "Le lac de Sidi Ali dans le Moyen Atlas"),
+    T("Orilla pedregosa frente a las aguas azules del lago y las colinas del Medio Atlas", "Rocky shore overlooking the blue lake and Middle Atlas hills", "Rive pierreuse face aux eaux bleues du lac et aux collines du Moyen Atlas"),
+  ),
+]);
 
 // Keep these saved editorial photos; only describe the exact image inspected.
 // The copy is not carried over if the editor replaces or clears that image.
@@ -45,6 +63,31 @@ export const VERIFIED_EDITOR_PHOTO_COPY = Object.freeze({
     "slots/landmark.errachidia-airport.gallery.1/e4525b3c8b58410297360cffa912e842.webp",
     T("Entrada al aeropuerto Moulay Ali Cherif", "Entrance to Moulay Ali Cherif Airport", "Entrée de l’aéroport Moulay Ali Cherif"),
     T("Fachada de la terminal de Errachidia con el nombre del aeropuerto sobre el tejado", "Façade of the Errachidia terminal with the airport name on the roof", "Façade de l’aérogare d’Errachidia avec le nom de l’aéroport sur le toit"),
+  ),
+  "poi.cedros-atlas.gallery.0": E(
+    "library/pexels_35503956_938b0cde.jpg",
+    T("Un cedro entre el follaje", "A cedar among the foliage", "Un cèdre dans le sous-bois"),
+    T("Tronco y ramas extendidas de un gran cedro", "Trunk and spreading branches of a large cedar", "Tronc et branches étalées d’un grand cèdre"),
+  ),
+  "poi.cedros-atlas.gallery.2": E(
+    "library/pexels_12117907_b4832f4d.jpg",
+    T("Un macaco de Berbería", "A Barbary macaque", "Un macaque de Barbarie"),
+    T("Macaco de Berbería agarrado al tronco de un árbol", "Barbary macaque clinging to a tree trunk", "Macaque de Barbarie agrippé au tronc d’un arbre"),
+  ),
+  "poi.sidiali.gallery.0": E(
+    "slots/poi.sidiali.gallery.0/f260678203934ef480bf793167512bda.webp",
+    T("La terraza frente al lago de Sidi Ali", "Terrace overlooking Lake Sidi Ali", "Terrasse face au lac de Sidi Ali"),
+    T("Terraza de madera con mesas y vistas al lago de Sidi Ali", "Wooden terrace with tables overlooking Lake Sidi Ali", "Terrasse en bois avec des tables et vue sur le lac de Sidi Ali"),
+  ),
+  "poi.sidiali.gallery.1": E(
+    "slots/poi.sidiali.gallery.1/79df65e3d0d348ec9ea267ddde5230ce.webp",
+    T("El hotel Xaluca junto al lago", "The Xaluca hotel by the lake", "L’hôtel Xaluca au bord du lac"),
+    T("Fachada de piedra del hotel Xaluca bajo una ladera rojiza", "Stone façade of the Xaluca hotel below a red hillside", "Façade en pierre de l’hôtel Xaluca au pied d’un versant rougeâtre"),
+  ),
+  "poi.sidiali.gallery.2": E(
+    "slots/poi.sidiali.gallery.2/5274daa2d93b4f8db63116cd6c088251.webp",
+    T("Sidi Ali con nieve", "Snow at Lake Sidi Ali", "Neige au lac de Sidi Ali"),
+    T("Camino junto al lago con nieve en las laderas de la orilla opuesta", "Lakeside road with snow on the slopes across the water", "Route au bord du lac avec de la neige sur les versants de l’autre rive"),
   ),
 });
 
@@ -153,6 +196,15 @@ export const VERIFIED_PLACE_PHOTOS = Object.freeze({
     T("Atardecer en el aeropuerto de Errachidia", "Sunset at Errachidia Airport", "Coucher de soleil à l’aéroport d’Errachidia"),
     T("Ala y motor de un avión estacionado en la plataforma de Errachidia al atardecer", "Wing and engine of an aircraft parked on the Errachidia apron at sunset", "Aile et moteur d’un avion stationné sur le tarmac d’Errachidia au coucher du soleil"),
   ),
+  "poi.cedros-atlas.gallery.1": P(
+    "azrou-cedar-forest", "pexels_18614213_ac1d1793.jpg",
+    C("Cédraie Azrou.jpg", "Reda Abouakil", "CC BY-SA 3.0"),
+    T("Bosque de cedros cerca de Azrou", "Cedar forest near Azrou", "Cédraie près d’Azrou"),
+    T("Cedros altos sobre un suelo pedregoso cubierto de vegetación", "Tall cedars above rocky ground covered in greenery", "Grands cèdres sur un sol pierreux couvert de végétation"),
+  ),
+  "poi.sidiali.gallery.0": SIDIALI_LAKE_PHOTOS[0],
+  "poi.sidiali.gallery.1": SIDIALI_LAKE_PHOTOS[1],
+  "poi.sidiali.gallery.2": SIDIALI_LAKE_PHOTOS[2],
 });
 
 export function isVerifiedPlacePhotoActive(photo, saved) {

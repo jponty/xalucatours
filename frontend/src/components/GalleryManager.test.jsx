@@ -104,6 +104,44 @@ test('public day gallery omits fillers and duplicate overrides without trimming 
   }
 });
 
+test('reviewed Gran Sur photos keep editor copy, filter the duplicate and describe the selected image in both viewers', async () => {
+  const day = { id: 'trk89-d2', title: { es: 'Chefchaouen · Volubilis · Moulay Idriss · Meknes · Fez' } };
+  mockPageNamespace = 'viajes.gransur.tanger-rak.programa_8n_9d';
+  const key = `${mockPageNamespace}.day.2.${day.id}`;
+  const base = 'https://xalucatours-media.b-cdn.net/xaluca/library/';
+  const editorAlt = 'Mercado visto desde la plaza';
+  const images = [
+    {url: `${base}pexels_19629321_badf9334.jpg`, alt: day.title.es},
+    {url: `${base}pexels_19629321_b748d6ed.jpg`, alt: 'Pexels · Janeth Charris.jpg'},
+    {url: `${base}pexels_4652060_ed88e887.jpg`, alt: editorAlt},
+  ];
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const byTest = (id) => document.querySelector(`[data-testid="${id}-${day.id}"]`);
+  try {
+    await act(async () => root.render(<DayImageGallery day={day} dayIndex={2} dayNum="02" dayLabel="Día" />));
+    await act(async () => setDayGalleryLocal(key, images));
+    const viewer = byTest('day-gallery-viewer');
+    expect(container.querySelectorAll('[data-thumb-idx]')).toHaveLength(2);
+    expect(viewer.querySelector('img').getAttribute('alt')).toBe('Casas en lo alto de una colina verde vistas desde el valle');
+    expect(byTest('day-gallery-caption').textContent).toBe('Pueblo sobre la colina');
+    await act(async () => byTest('day-gallery-open').click());
+    expect(byTest('day-gallery-lightbox-image').getAttribute('alt')).toBe(viewer.querySelector('img').getAttribute('alt'));
+    expect(byTest('day-gallery-lightbox-caption').textContent).toBe('Pueblo sobre la colina');
+    await act(async () => byTest('day-gallery-lightbox-next').click());
+    expect(byTest('day-gallery-lightbox-image').getAttribute('alt')).toBe(editorAlt);
+    expect(getDayGallery(key)).toEqual(images);
+  } finally {
+    await act(async () => root.unmount());
+    setDayGalleryLocal(key, null);
+    mockPageNamespace = mockShort;
+    container.remove();
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
+
 test('Fin de Año preserves the legacy photo, supports keyboard navigation and shares editable photos with the chronology', async () => {
   const day = FIN_DE_ANO_ITINERARY[0];
   const key = `findeano2026.day.1.${day.id}`;

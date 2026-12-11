@@ -9,7 +9,7 @@ const photos = Object.entries(VERIFIED_PLACE_PHOTOS);
 const snapshot = require("../../public/supabase-images.json");
 
 test("the retired gallery and guide images have distinct bundled, credited and localized replacements", () => {
-  expect(photos).toHaveLength(17);
+  expect(photos).toHaveLength(21);
   expect(new Set(photos.map(([, photo]) => photo.src)).size).toBe(photos.length);
   for (const [slot, photo] of photos) {
     expect(photo.credit.author).toBeTruthy();
@@ -24,8 +24,14 @@ test("the retired gallery and guide images have distinct bundled, credited and l
 
     const snapshotSlot = snapshot.slots.find(({ slot_id }) => slot_id === slot);
     expect(snapshotSlot?.url).toBeTruthy();
-    expect(isVerifiedPlacePhotoActive(photo, snapshotSlot)).toBe(true);
-    expect(isVerifiedPlacePhotoActive(photo, { url: photo.supersedes[0] + "?w=960" })).toBe(true);
+    if (photo.supersedes.length) {
+      expect(isVerifiedPlacePhotoActive(photo, snapshotSlot)).toBe(true);
+      expect(isVerifiedPlacePhotoActive(photo, { url: photo.supersedes[0] + "?w=960" })).toBe(true);
+    } else {
+      expect(isVerifiedPlacePhotoActive(photo, snapshotSlot)).toBe(false);
+      expect(isVerifiedPlacePhotoActive(VERIFIED_EDITOR_PHOTO_COPY[slot], snapshotSlot)).toBe(true);
+      expect(isVerifiedPlacePhotoActive(photo, null)).toBe(true);
+    }
     expect(isVerifiedPlacePhotoActive(photo, { url: photo.src })).toBe(true);
     expect(isVerifiedPlacePhotoActive(photo, { url: photo.src, cleared: true })).toBe(false);
     expect(isVerifiedPlacePhotoActive(photo, { url: "/api/files/xaluca/library/new-editor-photo.webp" })).toBe(false);
@@ -38,7 +44,7 @@ test.each(Object.entries(VERIFIED_EDITOR_PHOTO_COPY))(
     const snapshotSlot = snapshot.slots.find(({ slot_id }) => slot_id === slot);
     expect(photo.src).toBeUndefined();
     expect(photo.supersedes).toBeUndefined();
-    expect(VERIFIED_PLACE_PHOTOS[slot]).toBeUndefined();
+    expect(VERIFIED_PLACE_PHOTOS[slot]?.supersedes || []).toEqual([]);
     expect(isVerifiedPlacePhotoActive(photo, snapshotSlot)).toBe(true);
     expect(isVerifiedPlacePhotoActive(photo, { url: photo.editorSource + "?width=960" })).toBe(true);
     expect(isVerifiedPlacePhotoActive(photo, { ...snapshotSlot, cleared: true })).toBe(false);

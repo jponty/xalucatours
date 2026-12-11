@@ -28,10 +28,10 @@ export function galleryPhotoIdentity(value) {
   return `${base}${url.search}${url.hash}`;
 }
 
-export function distinctGalleryPhotos(slides, source) {
+export function distinctGalleryPhotos(slides, source, identify = galleryPhotoIdentity) {
   const seen = new Set();
   return slides.filter((slide) => {
-    const key = galleryPhotoIdentity(source(slide));
+    const key = identify(source(slide));
     if (!key || seen.has(key)) return false;
     seen.add(key);
     return true;
