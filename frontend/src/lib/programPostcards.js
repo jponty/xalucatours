@@ -15,7 +15,7 @@ import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
      3) emotions & unexpected discoveries
 ============================================================ */
 import IMG from "@/lib/imageBank";
-import { ESCAPADAS_POSTCARD_PHOTOS, SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
+import { ESCAPADAS_POSTCARD_PHOTOS, NORTHERN_PHOTOS, SIDIALI_LAKE_PHOTOS } from "@/lib/verifiedPlacePhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
 const verifiedStamp = (photo) => ({
@@ -237,8 +237,7 @@ const FAMILIES = {
       closing: T("Viajando en el tiempo,", "Travelling through time,", "En voyage dans le temps,"),
       signature: "Teresa",
       postmark: "MEKNES",
-      stamp: IMG.kasbahGate,
-      stamp_caption: T("Volubilis · Meknes", "Volubilis · Meknes", "Volubilis · Meknès"),
+      ...verifiedStamp(NORTHERN_PHOTOS.volubilis),
     },
     {
       label: T("Postal desde Fez", "A postcard from Fez", "Une carte postale de Fès"),
@@ -267,8 +266,7 @@ const FAMILIES = {
       closing: T("Enamorado de cada ciudad,", "In love with every city,", "Amoureux de chaque ville,"),
       signature: "Andrés",
       postmark: "RABAT",
-      stamp: IMG.chefCourtyard,
-      stamp_caption: T("Kasbah de los Oudayas · Rabat", "Kasbah of the Oudayas · Rabat", "Kasbah des Oudayas · Rabat"),
+      ...verifiedStamp(NORTHERN_PHOTOS.oudayas),
     },
   ],
 
@@ -301,8 +299,7 @@ const FAMILIES = {
       closing: T("Con el estómago y el corazón llenos,", "With a full stomach and a full heart,", "Le ventre et le cœur pleins,"),
       signature: "Rosa",
       postmark: "FEZ",
-      stamp: IMG.medinaPeople,
-      stamp_caption: T("Medina de Fez", "Medina of Fez", "Médina de Fès"),
+      ...verifiedStamp(ESCAPADAS_POSTCARD_PHOTOS.fezSunset),
     },
     {
       label: T("Postal desde el Rif", "A postcard from the Rif", "Une carte postale du Rif"),
@@ -365,8 +362,7 @@ const FAMILIES = {
       closing: T("Con sabor a mar,", "With a taste of the sea,", "Avec un goût de mer,"),
       signature: "Marina",
       postmark: "ASILAH",
-      stamp: IMG.chefCourtyard,
-      stamp_caption: T("Asilah · Costa atlántica", "Asilah · Atlantic coast", "Asilah · Côte atlantique"),
+      ...verifiedStamp(NORTHERN_PHOTOS.asilah),
     },
   ],
 
@@ -858,10 +854,40 @@ const SIDIALI_POSTCARDS = [
   ...FAMILIES.grandCrossing.slice(1),
 ];
 
+// These routes visit Tetuán but don't include Asilah. Leave the other
+// north itineraries' editorial postcards intact.
+const NORTH_WITHOUT_ASILAH = new Set(["tourTangerFez45", "tourFezTanger56"]);
+const NORTH_TETOUAN_POSTCARDS = [
+  {
+    ...FAMILIES.north[0],
+    body: [T(
+      "Desde Tánger se ven a la vez dos continentes: el estrecho y, al otro lado, España. La medina blanca se asoma al mar. El norte de Marruecos huele a sal y a aventura.",
+      "From Tangier you can see two continents at once: the strait and, on the other side, Spain. The white medina overlooks the sea. Northern Morocco smells of salt and adventure.",
+      "Depuis Tanger, on aperçoit deux continents à la fois : le détroit et, de l’autre côté, l’Espagne. La médina blanche surplombe la mer. Le nord du Maroc sent le sel et l’aventure.",
+    )],
+  },
+  FAMILIES.north[1],
+  {
+    label: T("Postal desde Tetuán", "A postcard from Tetouan", "Une carte postale de Tétouan"),
+    tagline: T("La ciudad blanca", "The white city", "La ville blanche"),
+    greeting: T("Desde el norte de Marruecos,", "From northern Morocco,", "Depuis le nord du Maroc,"),
+    body: [T(
+      "En Tetuán, las casas blancas trepan por la ladera. La medina conserva una huella andalusí que se descubre entre plazas, puertas y callejuelas.",
+      "In Tetouan, white houses climb the hillside. In the medina, squares, doorways and narrow streets reveal the city’s Andalusian heritage.",
+      "À Tétouan, les maisons blanches grimpent à flanc de colline. Dans la médina, places, portes et ruelles témoignent de l’héritage andalou de la ville.",
+    )],
+    closing: T("Hasta pronto,", "See you soon,", "À bientôt,"),
+    signature: "Xaluca Tours",
+    postmark: "TETUÁN",
+    ...verifiedStamp(NORTHERN_PHOTOS.tetouan),
+  },
+];
+
 /* Returns the 3 postcards for a given routeId (falls back to a
    generic Morocco set if the route is not mapped). */
 export function getTripPostcards(routeId) {
   if (SIDIALI_POSTCARD_ROUTES.has(routeId)) return SIDIALI_POSTCARDS;
+  if (NORTH_WITHOUT_ASILAH.has(routeId)) return NORTH_TETOUAN_POSTCARDS;
   const family = (routeId && ROUTE_FAMILY[routeId]) || "morocco";
   return FAMILIES[family] || FAMILIES.morocco;
 }

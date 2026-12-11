@@ -1,4 +1,5 @@
 import { galleryPhotoIdentity } from "./galleryPhotoIdentity";
+import { NORTH_HUB_IMAGES } from "./northHubImages";
 
 const T = (es, en, fr) => ({ es, en, fr });
 const LICENCES = {
@@ -82,6 +83,44 @@ export const ESCAPADAS_POSTCARD_PHOTOS = Object.freeze({
     C("Agafay.jpg", "Josephhassane", "CC0"),
     T("Campamento en el desierto de Agafay", "Camp in the Agafay desert", "Campement dans le désert d’Agafay"),
     T("Tiendas y toldos en una llanura pedregosa entre las colinas de Agafay", "Tents and canopies on a stony plain amid the Agafay hills", "Tentes et auvents sur une plaine pierreuse entre les collines d’Agafay"),
+  ),
+});
+
+export const NORTHERN_PHOTOS = Object.freeze({
+  volubilis: {
+    src: NORTH_HUB_IMAGES.galleryImperial[2],
+    caption: T("Mosaicos romanos de Volubilis", "Roman mosaics at Volubilis", "Mosaïques romaines de Volubilis"),
+    alt: T("Mosaico en el suelo de las ruinas de Volubilis, con columnas de piedra al fondo", "Floor mosaic among the ruins of Volubilis, with stone columns in the distance", "Mosaïque au sol dans les ruines de Volubilis, avec des colonnes de pierre au loin"),
+  },
+  oudayas: P("rabat-oudayas-gate", null,
+    C("Kasbah of the Udayas, Rabat - Bab Oudaia gate.jpg", "Aemazy"),
+    T("Entrada a la kasbah de los Oudayas, Rabat", "Entrance to the Kasbah of the Udayas, Rabat", "Entrée de la kasbah des Oudayas, Rabat"),
+    T("Escalinata entre palmeras que sube hasta la puerta de piedra de la kasbah", "Steps between palm trees leading up to the stone gate of the kasbah", "Escalier bordé de palmiers menant à la porte en pierre de la kasbah"),
+  ),
+  asilah: {
+    src: NORTH_HUB_IMAGES.galleryRif[4],
+    caption: T("Murallas de Asilah", "The ramparts of Asilah", "Les remparts d’Asilah"),
+    alt: T("Casas blancas detrás de las murallas de piedra de Asilah, junto a la costa", "White houses behind the stone ramparts of Asilah on the coast", "Maisons blanches derrière les remparts en pierre d’Asilah, sur la côte"),
+  },
+  tetouan: {
+    src: NORTH_HUB_IMAGES.galleryRif[1],
+    caption: T("Tetuán, la ciudad blanca", "Tetouan, the white city", "Tétouan, la ville blanche"),
+    alt: T("Una plaza de Tetuán con arcos blancos y casas que suben por la ladera", "A square in Tetouan with white arches and houses climbing the hillside", "Une place de Tétouan avec des arcades blanches et des maisons à flanc de colline"),
+  },
+  fezAirport: P("fez-saiss-airport", null,
+    C("Fes Airport.jpg", "Flower.brp"),
+    T("Aeropuerto de Fez-Saïss", "Fez–Saïss Airport", "Aéroport de Fès-Saïss"),
+    T("Fachada geométrica de la terminal de Fez-Saïss al amanecer", "The geometric façade of the Fez–Saïss terminal at dawn", "Façade aux motifs géométriques de l’aérogare de Fès-Saïss à l’aube"),
+  ),
+  casablanca: P("casablanca-hassan-ii", null,
+    C("Mezquita Hassan II (reflejo en agua).jpg", "Fraguando"),
+    T("Mezquita Hassan II, Casablanca", "Hassan II Mosque, Casablanca", "Mosquée Hassan II, Casablanca"),
+    T("El alminar de la mezquita Hassan II reflejado en el agua entre las rocas de la costa", "The minaret of the Hassan II Mosque reflected in water among coastal rocks", "Le minaret de la mosquée Hassan II se reflète dans l’eau entre les rochers du littoral"),
+  ),
+  marrakech: P("marrakech-koutoubia", null,
+    C("Kutubiyya Mosque Minaret in Marrakech medina along with palm tree and lamp.jpg", "FuriousYogi"),
+    T("La Koutoubia, Marrakech", "The Koutoubia, Marrakech", "La Koutoubia, Marrakech"),
+    T("Alminar de la Koutoubia junto a una palmera bajo un cielo azul", "The Koutoubia minaret beside a palm tree under a blue sky", "Minaret de la Koutoubia à côté d’un palmier sous un ciel bleu"),
   ),
 });
 

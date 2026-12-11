@@ -5,6 +5,8 @@ import { useSlotId } from "@/components/slotScope";
 import { useImageSlotValue } from "@/components/EditableImage";
 import { Img } from "@/components/Img";
 import { imageBankAlt } from "@/lib/imageBank";
+import { northDayPhotoCopy, northDayPhotoReplacement } from "@/lib/northDayPhotos";
+import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
 import {
   dayGallerySegment,
@@ -185,13 +187,16 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
   const gallery = isNewYear ? managedGallery ?? newYearDefaultGallery(day, saved) : managedGallery;
   const featured = gallery?.find((image) => image?.url);
   const fromSlot = !isNewYear && !featured && saved?.url && !saved.cleared;
-  const selectedImage = resolveGalleryUrl(featured?.url || (fromSlot && saved.url)
+  const rawImage = resolveGalleryUrl(featured?.url || (fromSlot && saved.url)
     || (!isNewYear && ((!saved?.cleared && day.image) || day.gallery?.[0])));
-  const authoredAlt = featured?.alt || (fromSlot && saved.alt_i18n?.[lang]);
+  const replacement = northDayPhotoReplacement(indexedKey, rawImage);
+  const selectedImage = replacement?.src || rawImage;
+  const reviewedPhoto = replacement || northDayPhotoCopy(indexedKey, selectedImage);
+  const authoredAlt = replacement ? "" : featured?.alt || (fromSlot && saved.alt_i18n?.[lang]);
   const description = isNewYear
     ? newYearPhotoCaption(selectedImage || null, lang)
       || (typeof authoredAlt === "string" && !/\.(avif|gif|heic|jpe?g|png|tiff?|webp)$/i.test(authoredAlt) ? authoredAlt : "")
-    : authoredAlt || imageBankAlt(selectedImage || null, lang);
+    : authoredAlt || (reviewedPhoto && pick(reviewedPhoto.alt, lang)) || imageBankAlt(selectedImage || null, lang);
   const dayNumber = String(index + 1).padStart(2, "0");
   const title = pick(day.title, lang);
   const summary = day.chronologySummary
@@ -239,12 +244,20 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
           <p className="mt-3 min-h-[80px] text-xs leading-5 text-[#FDFBF7]/60 xl:text-[13px]">
             {summary}
           </p>
+          {reviewedPhoto && (
+            <p data-testid={`journey-chronology-caption-${index + 1}`} className="mb-3 text-xs text-[#FDFBF7]/75">
+              {pick(reviewedPhoto.caption, lang)}
+            </p>
+          )}
           <span className="mt-auto flex items-center gap-2 border-t border-[#FDFBF7]/10 pt-4 text-[9px] uppercase tracking-[0.23em] text-[#D4A373]">
             {t.explore}
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" strokeWidth={1.5} />
           </span>
         </div>
       </a>
+      {reviewedPhoto?.credit && (
+        <div className="mt-1 text-[#FDFBF7]/75"><VerifiedPlacePhotoCredit credit={reviewedPhoto.credit} lang={lang} /></div>
+      )}
     </article>
   );
 };

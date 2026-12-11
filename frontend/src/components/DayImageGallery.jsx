@@ -19,6 +19,8 @@ import { Img } from "@/components/Img";
 import { imageBankAlt } from "@/lib/imageBank";
 import { distinctGalleryPhotos } from "@/lib/galleryPhotoIdentity";
 import { granSurDayPhotoCopy, granSurDayPhotoIdentity } from "@/lib/granSurDayPhotos";
+import { northDayPhotoCopy, northDayPhotoReplacement } from "@/lib/northDayPhotos";
+import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
 import monogramaX from "@/assets/monograma-x-crop.png";
 
@@ -134,7 +136,12 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
         ratio: i === 0 ? "5/6" : "1/1",
       }))
       : legacySlides;
-    return distinctGalleryPhotos(candidates, slideSource, (src) => granSurDayPhotoIdentity(galleryKey, src));
+    const reviewedSlides = candidates.map((slide) => {
+      const photo = northDayPhotoReplacement(galleryKey, slideSource(slide));
+      // The retired slot/alt must not override the different photo now shown.
+      return photo ? { id: slide.id, ratio: slide.ratio, url: photo.src } : slide;
+    });
+    return distinctGalleryPhotos(reviewedSlides, slideSource, (src) => granSurDayPhotoIdentity(galleryKey, src));
   }, [dynamic, galleryKey, legacySlides, slotVersion]);
 
   const [active, setActive] = useState(0);
@@ -148,7 +155,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   const current = slides[safeActive] || slides[0];
   const photoAlt = (slide, src = slideSource(slide)) => {
     const authored = authoredAlt(slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : slide.alt);
-    const reviewed = granSurDayPhotoCopy(galleryKey, src);
+    const reviewed = northDayPhotoCopy(galleryKey, src) || granSurDayPhotoCopy(galleryKey, src);
     // Keep an explicit image description; an itinerary title copied into
     // the field isn't a description of a specific image.
     const sameAsDay = Object.values(day.title || {}).includes(authored);
@@ -156,7 +163,8 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
       || (reviewed && pick(reviewed.alt, lang))
       || imageBankAlt(src, lang);
   };
-  const activePhotoCopy = current && granSurDayPhotoCopy(galleryKey, slideSource(current));
+  const activeSource = current && slideSource(current);
+  const activePhotoCopy = activeSource && (northDayPhotoCopy(galleryKey, activeSource) || granSurDayPhotoCopy(galleryKey, activeSource));
   const thumbnailLabel = (slide, index) => {
     const description = photoAlt(slide);
     return `${controls.image} ${index + 1}${description ? ` · ${description}` : ""}`;
@@ -325,9 +333,10 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
         </div>
 
         {activePhotoCopy && (
-          <p data-testid={`day-gallery-caption-${day.id}`} aria-live="polite" className="mt-2 text-sm text-[#5C5046]">
-            {pick(activePhotoCopy.caption, lang)}
-          </p>
+          <div className="mt-2 text-sm text-[#5C5046]">
+            <p data-testid={`day-gallery-caption-${day.id}`} aria-live="polite">{pick(activePhotoCopy.caption, lang)}</p>
+            <VerifiedPlacePhotoCredit credit={activePhotoCopy.credit} lang={lang} />
+          </div>
         )}
 
         {/* ---- Thumbnail rail ---- */}
@@ -454,9 +463,10 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           </div>
 
           {activePhotoCopy && (
-            <p data-testid={`day-gallery-lightbox-caption-${day.id}`} aria-live="polite" className="shrink-0 px-4 pb-1 text-center text-sm text-[#FDFBF7]">
-              {pick(activePhotoCopy.caption, lang)}
-            </p>
+            <div className="shrink-0 px-4 pb-1 text-center text-sm text-[#FDFBF7]">
+              <p data-testid={`day-gallery-lightbox-caption-${day.id}`} aria-live="polite">{pick(activePhotoCopy.caption, lang)}</p>
+              <VerifiedPlacePhotoCredit credit={activePhotoCopy.credit} lang={lang} />
+            </div>
           )}
 
           {/* Thumbnail strip */}

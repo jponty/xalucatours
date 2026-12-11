@@ -6,12 +6,14 @@ import JourneyChronology from './JourneyChronology';
 import NewYearDayGallery from './NewYearDayGallery';
 import { PROGRAM_ENDURO_34 } from '@/lib/programs/enduroAventura34';
 import { FIN_DE_ANO_ITINERARY } from '@/lib/programs/finDeAno2026';
+import { NORTHERN_PHOTOS } from '@/lib/verifiedPlacePhotos';
 import { getDayGallery, setDayGalleryLocal } from '@/lib/dayGalleryStore';
 import { toast } from 'sonner';
 
 const mockShort = 'viajes.aventura.enduro.programa_3n_4d';
 const mockLong = 'viajes.aventura.enduro.programa_4n_5d';
 let mockPageNamespace = mockShort;
+let mockLang = 'es';
 const mockLegacyFin = {slot_id:'findeano.day.27-dic.image', url:'https://images.test/cms-fin.jpg', alt_i18n:{es:'Foto del editor'}};
 const mockManifest = {slots:[mockLegacyFin], galleries:[1,2,3,4,5].map(n => ({
   key:`${mockLong}.day.${n}.dia-${n}`,
@@ -22,7 +24,7 @@ jest.mock('@/components/slotScope', () => ({
   namespaceForRouteId: id => id === 'tourEnduroAventura34' ? mockShort : id === 'tourEnduroAventura45' ? mockLong : id === 'tourFinDeAno2025' ? 'findeano2026' : id,
   useSlotId: name => `${mockPageNamespace}.${name}`,
 }));
-jest.mock('@/contexts/LanguageContext', () => ({pick:(t,l) => t?.[l] || t?.es, useLanguage: () => ({lang:'es'})}));
+jest.mock('@/contexts/LanguageContext', () => ({pick:(t,l) => t?.[l] || t?.es, useLanguage: () => ({lang:mockLang})}));
 jest.mock('@/contexts/EditModeContext', () => ({useEditMode: () => ({imageEditMode:false})}));
 jest.mock('@/contexts/EditableGroupContext', () => ({EditableGroup:({children}) => children}));
 jest.mock('@/components/EditableImage', () => ({
@@ -137,6 +139,59 @@ test('reviewed Gran Sur photos keep editor copy, filter the duplicate and descri
     await act(async () => root.unmount());
     setDayGalleryLocal(key, null);
     mockPageNamespace = mockShort;
+    container.remove();
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
+
+test.each(['es', 'en', 'fr'])('Northern corrections keep the editor gallery and show the same caption and alt in %s', async (lang) => {
+  mockLang = lang;
+  mockPageNamespace = 'viajes.norte.ciudades_imperiales.programa_6n_7d';
+  const day = {
+    id: 'ci-d1',
+    image: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?fit=crop&w=800',
+    title: { es: 'Casablanca', en: 'Casablanca', fr: 'Casablanca' },
+    body: { es: 'Primera etapa', en: 'First stage', fr: 'Première étape' },
+  };
+  const key = `${mockPageNamespace}.day.1.${day.id}`;
+  const corrected = NORTHERN_PHOTOS.casablanca;
+  const editorial = { url: 'https://images.test/editor-casablanca.jpg', alt: 'Editorial photo description' };
+  const saved = [{ url: day.image, alt: 'Retired photo description' }, editorial];
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const byTest = (id) => document.querySelector(`[data-testid="${id}"]`);
+  const gallery = () => byTest(`day-gallery-viewer-${day.id}`).querySelector('img');
+  const chronology = () => byTest('journey-chronology-day-1').querySelector('img');
+  try {
+    await act(async () => root.render(<>
+      <DayImageGallery day={day} dayIndex={1} dayNum="01" dayLabel="Día" />
+      <JourneyChronology days={[day]} lang={lang} variant="enduro" />
+    </>));
+    expect(chronology().getAttribute('src')).toBe(corrected.src); // legacy fallback
+    await act(async () => setDayGalleryLocal(key, saved));
+    for (const image of [gallery(), chronology()]) {
+      expect(image.getAttribute('src')).toBe(corrected.src);
+      expect(image.getAttribute('alt')).toBe(corrected.alt[lang]);
+    }
+    expect(byTest(`day-gallery-caption-${day.id}`).textContent).toBe(corrected.caption[lang]);
+    expect(byTest('journey-chronology-caption-1').textContent).toBe(corrected.caption[lang]);
+    await act(async () => byTest(`day-gallery-open-${day.id}`).click());
+    expect(byTest(`day-gallery-lightbox-image-${day.id}`).getAttribute('alt')).toBe(corrected.alt[lang]);
+    expect(byTest(`day-gallery-lightbox-caption-${day.id}`).textContent).toBe(corrected.caption[lang]);
+    expect(getDayGallery(key)).toEqual(saved);
+    await act(async () => byTest(`day-gallery-lightbox-next-${day.id}`).click());
+    expect(byTest(`day-gallery-lightbox-image-${day.id}`).getAttribute('alt')).toBe(editorial.alt);
+    await act(async () => setDayGalleryLocal(key, [editorial, saved[0]]));
+    expect(chronology().getAttribute('src')).toBe(editorial.url);
+    expect(chronology().getAttribute('alt')).toBe(editorial.alt);
+    expect(byTest('journey-chronology-caption-1')).toBeNull();
+  } finally {
+    await act(async () => root.unmount());
+    setDayGalleryLocal(key, null);
+    mockPageNamespace = mockShort;
+    mockLang = 'es';
     container.remove();
     delete global.IS_REACT_ACT_ENVIRONMENT;
   }
