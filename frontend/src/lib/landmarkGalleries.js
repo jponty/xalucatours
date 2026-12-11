@@ -777,20 +777,20 @@ export const LANDMARK_GALLERIES = {
   "khettaras": [
     {
       src: IMG.desertB,
-      title: T("Acueductos invisibles", "Invisible aqueducts", "Aqueducs invisibles"),
+      title: T("Pozos en superficie", "Wells at the surface", "Puits en surface"),
       description: T(
-        "Túneles subterráneos de hasta 10 km que transportan agua del Atlas hasta el oasis.",
-        "Underground tunnels up to 10 km long carrying Atlas water to the oasis.",
-        "Tunnels souterrains jusqu'à 10 km transportant l'eau de l'Atlas vers l'oasis."
+        "Los pozos visibles desde la superficie dan acceso a los canales de riego subterráneos.",
+        "The wells visible from the surface give access to the underground irrigation channels.",
+        "Les puits visibles en surface donnent accès aux canaux d’irrigation souterrains."
       ),
     },
     {
       src: IMG.tracks,
-      title: T("Ingeniería medieval", "Medieval engineering", "Ingénierie médiévale"),
+      title: T("El canal subterráneo", "The underground channel", "Le canal souterrain"),
       description: T(
-        "Sistema importado de Persia en el siglo XI — sigue funcionando 900 años después.",
-        "A system imported from Persia in the 11th century — still functioning 900 years on.",
-        "Système importé de Perse au XIe siècle — toujours en service 900 ans plus tard."
+        "Una ligera pendiente permite que el agua fluya por gravedad hacia los cultivos del oasis.",
+        "A gentle slope lets water flow by gravity towards the oasis fields.",
+        "Une légère pente permet à l’eau de s’écouler par gravité vers les cultures de l’oasis."
       ),
     },
     {
@@ -806,11 +806,11 @@ export const LANDMARK_GALLERIES = {
   "errachidia-airport": [
     {
       src: IMG.tracks,
-      title: T("Carretera panorámica", "Scenic road", "Route panoramique"),
+      title: T("La terminal desde la plataforma", "The terminal from the apron", "L’aérogare vue depuis le tarmac"),
       description: T(
-        "El tramo final cruza la Hamada del Guir — un paisaje lunar que despide el sur marroquí.",
-        "The final stretch crosses the Hamada du Guir — a lunar landscape closing the southern leg.",
-        "Le dernier tronçon traverse la Hamada du Guir — paysage lunaire qui clôt le sud marocain."
+        "Vista del aeropuerto Moulay Ali Cherif desde la zona de estacionamiento de aviones.",
+        "View of Moulay Ali Cherif Airport from the aircraft parking area.",
+        "Vue de l’aéroport Moulay Ali Cherif depuis l’aire de stationnement des avions."
       ),
     },
     {
@@ -824,11 +824,11 @@ export const LANDMARK_GALLERIES = {
     },
     {
       src: IMG.desertB,
-      title: T("Conexión internacional", "International connection", "Liaison internationale"),
+      title: T("La plataforma al atardecer", "The apron at sunset", "Le tarmac au coucher du soleil"),
       description: T(
-        "Desde Casablanca, conexiones diarias con Madrid, París, Bruselas y los principales hubs europeos.",
-        "From Casablanca, daily connections to Madrid, Paris, Brussels and major European hubs.",
-        "Depuis Casablanca, vols quotidiens vers Madrid, Paris, Bruxelles et les grands hubs européens."
+        "La última luz del día sobre la plataforma del aeropuerto de Errachidia.",
+        "The last light of day over the apron at Errachidia Airport.",
+        "Les dernières lueurs du jour sur le tarmac de l’aéroport d’Errachidia."
       ),
     },
   ],

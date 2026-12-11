@@ -15,13 +15,14 @@ import { pathFor } from "@/lib/routes";
 import { IMG, banner } from "@/lib/imageBank";
 import { REGIONS as CLIMATE_REGIONS } from "@/lib/bestTimeData";
 import EditableImage from "@/components/EditableImage";
+import { useVerifiedPlacePhoto, VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import HeroMonogram from "@/components/HeroMonogram";
 import CardBrandOverlay from "@/components/CardBrandOverlay";
 import FromPrice from "@/components/FromPrice";
 import { priceRouteIds } from "@/lib/programNav";
 import CircuitTestimonials from "@/components/CircuitTestimonials";
 import { getPlaceTestimonials } from "@/lib/placeTestimonials";
-import { SlotScope } from "@/components/slotScope";
+import { SlotScope, useSlotId } from "@/components/slotScope";
 
 /* ============================================================
    Doc title per language — same pattern as HomePage to avoid
@@ -588,17 +589,18 @@ const Intro = ({ lang }) => (
   </section>
 );
 
-const DestinationCard = ({ card, sectionAccent, lang }) => (
-  <SlotScope id={card.id}>
-    <article
-      data-testid={`qvm-card-${card.id}`}
-      className="group relative bg-[#FDFBF7] border border-[#2C2621]/10 hover:border-[#2C2621]/30 transition-colors duration-300 flex flex-col overflow-hidden"
-    >
+const DestinationPhoto = ({ card, sectionAccent, lang }) => {
+  const slot = useSlotId("image");
+  const photo = useVerifiedPlacePhoto(slot, lang);
+  return (
+    <figure>
       <div className="relative aspect-[4/3] overflow-hidden bg-[#1A1513]">
         <EditableImage
-          name="image"
-          fallback={card.image}
-          alt={pick(card.name, lang)}
+          slot={slot}
+          fallback={photo?.fallback || card.image}
+          supersedes={photo?.supersedes}
+          describeSource={photo?.describeSource}
+          alt={photo?.alt || pick(card.name, lang)}
           aspectRatio="4/3"
           imgProps={{ loading: "lazy" }}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -614,6 +616,23 @@ const DestinationCard = ({ card, sectionAccent, lang }) => (
         </span>
         <CardBrandOverlay slug={`qvm-card-${card.id}`} testid={`qvm-card-${card.id}`} />
       </div>
+      {photo?.caption && (
+        <figcaption className="border-b border-[#2C2621]/10 px-6 py-2 text-xs leading-snug text-[#5C5248]" data-testid="verified-place-photo-caption">
+          <p>{photo.caption}</p>
+          <VerifiedPlacePhotoCredit credit={photo.credit} lang={lang} />
+        </figcaption>
+      )}
+    </figure>
+  );
+};
+
+const DestinationCard = ({ card, sectionAccent, lang }) => (
+  <SlotScope id={card.id}>
+    <article
+      data-testid={`qvm-card-${card.id}`}
+      className="group relative bg-[#FDFBF7] border border-[#2C2621]/10 hover:border-[#2C2621]/30 transition-colors duration-300 flex flex-col overflow-hidden"
+    >
+      <DestinationPhoto card={card} sectionAccent={sectionAccent} lang={lang} />
 
       <div className="p-6 md:p-7 flex flex-col flex-1">
         <h3 className="font-serif-x text-2xl md:text-[26px] leading-[1.12] text-[#2C2621]">

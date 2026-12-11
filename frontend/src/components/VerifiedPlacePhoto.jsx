@@ -1,24 +1,25 @@
 import React from "react";
 import { pick } from "@/contexts/LanguageContext";
 import { useImageSlotValue } from "./EditableImage";
-import { VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
+import { VERIFIED_EDITOR_PHOTO_COPY, VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
 import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
 
 const RESIZED = { es: "versión reducida", en: "resized", fr: "version redimensionnée" };
 
 export function useVerifiedPlacePhoto(slot, lang) {
-  const photo = VERIFIED_PLACE_PHOTOS[slot];
+  const photo = VERIFIED_PLACE_PHOTOS[slot] || VERIFIED_EDITOR_PHOTO_COPY[slot];
   const saved = useImageSlotValue(photo ? slot : null);
   if (!photo) return null;
   const active = isVerifiedPlacePhotoActive(photo, saved);
   const alt = pick(photo.alt, lang);
+  const describedSource = galleryPhotoIdentity(photo.src || photo.editorSource);
   return {
     fallback: photo.src,
     supersedes: photo.supersedes,
-    alt: active ? alt : null,
+    alt: active && !photo.editorSource ? alt : null,
     caption: active ? pick(photo.caption, lang) : null,
     credit: active ? photo.credit : null,
-    describeSource: (src) => galleryPhotoIdentity(src) === galleryPhotoIdentity(photo.src) ? alt : undefined,
+    describeSource: (src) => galleryPhotoIdentity(src) === describedSource ? alt : undefined,
   };
 }
 

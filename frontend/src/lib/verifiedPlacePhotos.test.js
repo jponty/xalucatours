@@ -1,16 +1,16 @@
 import fs from "fs";
 import path from "path";
-import { VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "./verifiedPlacePhotos";
+import { VERIFIED_EDITOR_PHOTO_COPY, VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "./verifiedPlacePhotos";
 import { buildRouteGalleryCells } from "./routeLandmarks";
 import { deriveDayPlaces } from "./dayPlaceGazetteer";
-import { DAY_ATLAS_MGOUN } from "./programData";
+import { DAY_ATLAS_MGOUN, PROGRAM_AD_45, PROGRAM_AD_56, PROGRAM_AD_67 } from "./programData";
 
 const photos = Object.entries(VERIFIED_PLACE_PHOTOS);
 const snapshot = require("../../public/supabase-images.json");
 
-test("the nine retired POI placements have distinct bundled, credited and localized replacements", () => {
-  expect(photos).toHaveLength(9);
-  expect(new Set(photos.map(([, photo]) => photo.src)).size).toBe(9);
+test("the retired gallery and guide images have distinct bundled, credited and localized replacements", () => {
+  expect(photos).toHaveLength(17);
+  expect(new Set(photos.map(([, photo]) => photo.src)).size).toBe(photos.length);
   for (const [slot, photo] of photos) {
     expect(photo.credit.author).toBeTruthy();
     expect(photo.credit.source).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
@@ -32,6 +32,38 @@ test("the nine retired POI placements have distinct bundled, credited and locali
   }
 });
 
+test.each(Object.entries(VERIFIED_EDITOR_PHOTO_COPY))(
+  "new photo copy for %s does not override the editor's saved, replaced or cleared image",
+  (slot, photo) => {
+    const snapshotSlot = snapshot.slots.find(({ slot_id }) => slot_id === slot);
+    expect(photo.src).toBeUndefined();
+    expect(photo.supersedes).toBeUndefined();
+    expect(VERIFIED_PLACE_PHOTOS[slot]).toBeUndefined();
+    expect(isVerifiedPlacePhotoActive(photo, snapshotSlot)).toBe(true);
+    expect(isVerifiedPlacePhotoActive(photo, { url: photo.editorSource + "?width=960" })).toBe(true);
+    expect(isVerifiedPlacePhotoActive(photo, { ...snapshotSlot, cleared: true })).toBe(false);
+    expect(isVerifiedPlacePhotoActive(photo, null)).toBe(false);
+    expect(isVerifiedPlacePhotoActive(photo, { url: "/api/files/xaluca/library/new-editor-photo.webp" })).toBe(false);
+    for (const lang of ["es", "en", "fr"]) {
+      expect(photo.alt[lang]).toBeTruthy();
+      expect(photo.caption[lang]).toBeTruthy();
+      expect(photo.alt[lang]).not.toBe(photo.caption[lang]);
+    }
+  },
+);
+
+test.each(["es", "en", "fr"])("the three Atlas–Desert itineraries share the verified gallery slots in %s", (lang) => {
+  const slots = [
+    "landmark.khettaras.gallery.0", "landmark.khettaras.gallery.1", "landmark.khettaras.gallery.2",
+    "landmark.errachidia-airport.gallery.0", "landmark.errachidia-airport.gallery.1", "landmark.errachidia-airport.gallery.2",
+  ];
+  for (const program of [PROGRAM_AD_45, PROGRAM_AD_56, PROGRAM_AD_67]) {
+    const cells = buildRouteGalleryCells(program.days, lang).map(({ slot }) => slot);
+    expect(cells.filter((slot) => slots.includes(slot))).toHaveLength(slots.length);
+    expect(cells).toEqual(expect.arrayContaining(slots));
+  }
+});
+
 test("does not retire the same photo where it still belongs, or replace unrelated editor selections", () => {
   for (const slot of [
     "poi.valle-dades.gallery.2",
@@ -39,10 +71,28 @@ test("does not retire the same photo where it still belongs, or replace unrelate
     "poi.medina-fez.gallery.1",
     "poi.gargantas-mgoun.gallery.1",
     "poi.gargantas-mgoun.gallery.2",
-    "poi.heri-es-souani.gallery.2",
+    "poi.errachidia.gallery.2",
+    "poi.boutaghrar.gallery.0",
+    "poi.boutaghrar.gallery.2",
+    "poi.atlas.gallery.2",
   ]) {
     expect(VERIFIED_PLACE_PHOTOS[slot]).toBeUndefined();
   }
+});
+
+test("the shared palm-grove image is replaced by a distinct verified view in each affected slot", () => {
+  const slots = [
+    "poi.errachidia.gallery.1",
+    "poi.boutaghrar.gallery.1",
+    "que-ver-en-Marruecos.destinations.atlas.imlil.image",
+  ];
+  const replacements = slots.map((slot) => VERIFIED_PLACE_PHOTOS[slot]);
+  expect(new Set(replacements.map((photo) => photo.src)).size).toBe(3);
+  expect(new Set(replacements.map((photo) => photo.supersedes[0])).size).toBe(1);
+  expect(replacements.every((photo) => !isVerifiedPlacePhotoActive(photo, {
+    url: "/api/files/xaluca/library/verified-new-editor-selection.jpg",
+    alt_i18n: { es: "Texto del editor", en: "Editor’s text", fr: "Texte éditorial" },
+  }))).toBe(true);
 });
 
 test.each(["es", "en", "fr"])("the M’Goun Gorge is the same map point and gallery slot in %s", (lang) => {
