@@ -17,6 +17,7 @@ jest.mock("./ImageContactBubble", () => () => null);
 
 const placements = [
   ["escapadas-gallery-alto-atlas", ESCAPADAS_GALLERIES[1], 2, "library/pexels_9038209_46ff67ac.webp"],
+  ["escapadas-gallery-alto-atlas", ESCAPADAS_GALLERIES[1], 4, "library/pexels_37700545_c213fe92.webp"],
   ["escapadas-gallery-fez", ESCAPADAS_GALLERIES[2], 4, "library/pexels_38112569_e638d0f0.webp"],
   ["escapadas-gallery-marrakech", ESCAPADAS_GALLERIES[3], 2, "library/pexels_15360707_382e0dfb.webp"],
   ["escapadas-gallery-tanger", ESCAPADAS_GALLERIES[4], 0, "library/pexels_2404046_fd0b6c35.webp"],
@@ -30,7 +31,7 @@ const savedUrl = (file) => `/api/files/xaluca/${file}`;
 const snapshot = require("../../public/supabase-images.json").slots;
 const galleries = Array.from(new Map(placements).entries());
 
-test("localizes the nine corrected captions and alt texts while replacing only the two retired Tangier photos", async () => {
+test("localizes corrected captions and alt texts without replacing correct live photos", async () => {
   const tg = ESCAPADAS_GALLERIES[4];
   const newer = "https://example.test/editor-selection.webp";
   loadSupabaseImages.mockResolvedValue({
@@ -45,7 +46,7 @@ test("localizes the nine corrected captions and alt texts while replacing only t
         return { ...slot, slot_id: `snapshot-${slot.slot_id}` };
       }),
       { slot_id: "updated.image.0", url: newer, alt_i18n: { es: "Texto del editor" } },
-      { slot_id: "cleared.image.0", url: savedUrl(placements[3][3]), cleared: true },
+      { slot_id: "cleared.image.0", url: tg.images[0].supersedes[0], cleared: true },
     ],
   });
 

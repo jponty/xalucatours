@@ -110,9 +110,9 @@ export const ensureSlotsLoaded = ensureImgLoaded;
 export const subscribeImageSlot = subscribeImg;
 export const getImageSlot = (slot) => resolveImageSlot(slot, key => imgCache.values.get(key));
 export function useImageSlotValue(slot) {
-  const subscribe = useCallback((cb) => subscribeImageSlot(slot, cb), [slot]);
+  const subscribe = useCallback((cb) => (slot ? subscribeImageSlot(slot, cb) : () => {}), [slot]);
   const getSnapshot = useCallback(() => getImageSlot(slot), [slot]);
-  useEffect(() => { ensureSlotsLoaded(); }, []);
+  useEffect(() => { if (slot) ensureSlotsLoaded(); }, [slot]);
   return useSyncExternalStore(subscribe, getSnapshot, () => undefined);
 }
 

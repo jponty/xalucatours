@@ -224,7 +224,12 @@ export const ESCAPADAS_GALLERIES = [
         alt: T("Mujer con un tocado adornado de colores", "Woman wearing a colourful decorated headdress", "Femme portant une coiffe aux ornements colorés"),
       },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Mercado de montaña", "Mountain market", "Marché de montagne") },
-      { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Senda en el Atlas", "Atlas trail", "Sentier de l'Atlas") },
+      {
+        src: MEDIA("library/pexels_37700545_c213fe92.webp"),
+        supersedes: [MEDIA("library/migrated_81c17041174f4e468c4d77acd45a2126.webp")],
+        caption: T("Carretera de montaña en el Atlas", "Mountain road in the Atlas", "Route de montagne dans l’Atlas"),
+        alt: T("Carretera asfaltada entre laderas rocosas del Atlas", "Paved road between rocky slopes in the Atlas Mountains", "Route goudronnée entre les versants rocheux de l’Atlas"),
+      },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Pan en tannour", "Bread in the tannour", "Pain au tannour") },
     ],
   },

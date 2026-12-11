@@ -1,0 +1,36 @@
+import React from "react";
+import { pick } from "@/contexts/LanguageContext";
+import { useImageSlotValue } from "./EditableImage";
+import { VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
+import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
+
+const RESIZED = { es: "versión reducida", en: "resized", fr: "version redimensionnée" };
+
+export function useVerifiedPlacePhoto(slot, lang) {
+  const photo = VERIFIED_PLACE_PHOTOS[slot];
+  const saved = useImageSlotValue(photo ? slot : null);
+  if (!photo) return null;
+  const active = isVerifiedPlacePhotoActive(photo, saved);
+  const alt = pick(photo.alt, lang);
+  return {
+    fallback: photo.src,
+    supersedes: photo.supersedes,
+    alt: active ? alt : null,
+    caption: active ? pick(photo.caption, lang) : null,
+    credit: active ? photo.credit : null,
+    describeSource: (src) => galleryPhotoIdentity(src) === galleryPhotoIdentity(photo.src) ? alt : undefined,
+  };
+}
+
+export function VerifiedPlacePhotoCredit({ credit, lang }) {
+  if (!credit) return null;
+  return (
+    <span className="block text-[11px] leading-snug opacity-90" data-testid="verified-place-photo-credit">
+      <a href={credit.source} className="underline underline-offset-2">{credit.author}</a>
+      {" · "}
+      <a href={credit.licenseUrl} className="underline underline-offset-2">{credit.license}</a>
+      {" · "}
+      {pick(RESIZED, lang)}
+    </span>
+  );
+}

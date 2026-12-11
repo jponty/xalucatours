@@ -224,7 +224,11 @@ export const EXTRA_POIS = [
   { id: "gargantas-mgoun", kind: "gorges", lat: 31.55, lng: -6.4,
     name: T("Gargantas del M'Goun", "M'Goun Gorges", "Gorges du M'Goun"),
     blurb: T("Descubre un paisaje de cañones, paredes rocosas y valles escondidos en una de las zonas más auténticas del Atlas.", "Discover a landscape of canyons, rocky walls, and hidden valleys in one of the most authentic areas of the Atlas.", "Découvrez un paysage de canyons, de murs rocheux et de vallées cachées dans l'une des zones les plus authentiques de l'Atlas."),
-    aliases: ["gargantas del m'goun", "gargantas del mgoun", "gargantas del m goun"] },
+    aliases: [
+      "gargantas del m'goun", "gargantas del m’goun", "gargantas del mgoun", "gargantas del m goun",
+      "m'goun gorges", "m’goun gorges", "mgoun gorges",
+      "gorges du m'goun", "gorges du m’goun", "gorges du mgoun",
+    ] },
   { id: "atlas-studios", kind: "site", lat: 30.895, lng: -6.945,
     name: T("Atlas Studios", "Atlas Film Studios", "Studios Atlas"),
     blurb: T("Descubre uno de los estudios cinematográficos más famosos de Marruecos, situado a las puertas de Ouarzazate.", "Discover one of the most famous film studios in Morocco, located at the gates of Ouarzazate.", "Découvrez l'un des studios de cinéma les plus célèbres du Maroc, situé aux portes de Ouarzazate."),

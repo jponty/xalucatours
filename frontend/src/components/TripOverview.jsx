@@ -10,6 +10,7 @@ import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { buildRouteGalleryCells } from "@/lib/routeLandmarks";
 import EditableImage from "@/components/EditableImage";
 import EditableText from "@/components/EditableText";
+import { useVerifiedPlacePhoto, VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 
 /* ----- Trilingual labels ----- */
 const T = {
@@ -168,6 +169,47 @@ const useColumnCount = () => {
   return cols;
 };
 
+const RouteGalleryTile = ({ c, i, lang }) => {
+  const photo = useVerifiedPlacePhoto(c.slot, lang);
+  const captionLayout = photo?.caption
+    ? "relative bg-[#1A1513]"
+    : "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1513]/85 via-[#1A1513]/35 to-transparent";
+  return (
+    <figure
+      data-testid={`route-gallery-tile-${i}`}
+      data-route-gallery-slot={c.slot}
+      className="relative break-inside-avoid overflow-hidden bg-[#1A1513] group"
+    >
+      <EditableImage
+        slot={c.slot}
+        fallback={photo?.fallback || c.src}
+        supersedes={photo?.supersedes}
+        describeSource={photo?.describeSource}
+        alt={photo?.alt || pick(c.caption, lang)}
+        imgProps={{ loading: "lazy" }}
+        className="block w-full h-auto transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+      />
+      {c.caption && (
+        <figcaption className={`${captionLayout} z-[2] p-3 md:p-4 text-[#FDFBF7]`}>
+          <EditableText
+            slot={c.nameSlot}
+            defaults={c.caption}
+            as="h6"
+            multiline={false}
+            className="font-serif-x text-[13px] md:text-[15px] leading-snug [text-shadow:_0_1px_6px_rgba(26,21,19,0.55)]"
+          />
+          {photo?.caption && (
+            <div className="mt-1 text-[12px] leading-snug" data-testid="verified-place-photo-caption">
+              <p>{photo.caption}</p>
+              <VerifiedPlacePhotoCredit credit={photo.credit} lang={lang} />
+            </div>
+          )}
+        </figcaption>
+      )}
+    </figure>
+  );
+};
+
 const RouteImageGallery = ({ days, t }) => {
   const { lang } = useLanguage();
   const colCount = useColumnCount();
@@ -199,33 +241,7 @@ const RouteImageGallery = ({ days, t }) => {
       <div className="mt-6 flex gap-3 md:gap-4 items-start">
         {columns.map((col, ci) => (
           <div key={ci} className="flex-1 min-w-0 flex flex-col gap-3 md:gap-4">
-            {col.map(({ c, i }) => (
-              <figure
-                key={`${c.slot}-${i}`}
-                data-testid={`route-gallery-tile-${i}`}
-                data-route-gallery-slot={c.slot}
-                className="relative break-inside-avoid overflow-hidden bg-[#1A1513] group"
-              >
-                <EditableImage
-                  slot={c.slot}
-                  fallback={c.src}
-                  alt={pick(c.caption, lang)}
-                  imgProps={{ loading: "lazy" }}
-                  className="block w-full h-auto transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-                />
-                {c.caption && (
-                  <figcaption className="absolute inset-x-0 bottom-0 z-[2] p-3 md:p-4 bg-gradient-to-t from-[#1A1513]/85 via-[#1A1513]/35 to-transparent">
-                    <EditableText
-                      slot={c.nameSlot}
-                      defaults={c.caption}
-                      as="h6"
-                      multiline={false}
-                      className="font-serif-x text-[#FDFBF7] text-[13px] md:text-[15px] leading-snug [text-shadow:_0_1px_6px_rgba(0,0,0,0.55)]"
-                    />
-                  </figcaption>
-                )}
-              </figure>
-            ))}
+            {col.map(({ c, i }) => <RouteGalleryTile key={`${c.slot}-${i}`} c={c} i={i} lang={lang} />)}
           </div>
         ))}
       </div>

@@ -13,6 +13,7 @@ import { EXTRA_POI_CARDS } from "@/lib/extraPois";
 
 const CARD_COPY = { ...POI_CARD_COPY, ...EXTRA_POI_CARDS };
 import EditableImage from "@/components/EditableImage";
+import { useVerifiedPlacePhoto, VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import EditableText from "@/components/EditableText";
 import ImageContactBubble from "@/components/ImageContactBubble";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
@@ -66,6 +67,7 @@ const CALL_TEL = CONTACT.phoneRaw;
 const APPOINTMENT_CTA = { es: "Cita previa", en: "Book an appointment", fr: "Prendre rendez-vous" };
 
 const Card = ({ image, accent, placeName, lang, index, total, slot }) => {
+  const photo = useVerifiedPlacePhoto(slot, lang);
   return (
   <article
     data-testid={`landmark-card-${index}`}
@@ -74,8 +76,10 @@ const Card = ({ image, accent, placeName, lang, index, total, slot }) => {
     <div className="relative aspect-[4/5] overflow-hidden bg-[#1A1513]">
       <EditableImage
         slot={slot}
-        fallback={image.src}
-        alt={pick(image.title, lang)}
+        fallback={photo?.fallback || image.src}
+        supersedes={photo?.supersedes}
+        describeSource={photo?.describeSource}
+        alt={photo?.alt || pick(image.title, lang)}
         aspectRatio="4/5"
         imgProps={{ loading: "lazy" }}
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -110,6 +114,12 @@ const Card = ({ image, accent, placeName, lang, index, total, slot }) => {
       <ImageContactBubble slug={`landmark-${index}`} align="left" vertical="bottom" zClass="z-[6]" />
     </div>
     <div className="flex-1 p-5 md:p-6 flex flex-col gap-3">
+      {photo?.caption && (
+        <div className="text-[12px] leading-snug text-[#5C5046]" data-testid="verified-place-photo-caption">
+          <p>{photo.caption}</p>
+          <VerifiedPlacePhotoCredit credit={photo.credit} lang={lang} />
+        </div>
+      )}
       <EditableText
         slot={`${slot}.title`}
         defaults={image.title}
