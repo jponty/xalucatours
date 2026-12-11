@@ -1,5 +1,7 @@
 // Editorial image galleries shown on each day of the program detail page.
 // Each key is a `day.route_id`. Each gallery has up to 10 images with optional caption.
+import { MOROCCO_PHOTOS } from "./moroccoPhotos";
+import { IMG } from "./imageBank";
 // kind: paisaje | hotel | gastronomia | cultura | ruta | actividad
 
 const T = (es, en, fr) => ({ es, en, fr });
@@ -55,10 +57,10 @@ export const DAY_GALLERIES = {
 
   // Day 3 — Erfoud → Erg Chebbi (Total Desert)
   "desert-bivouac": [
-    { src: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
-      kind: "paisaje", caption: T("Dunas del Erg Chebbi al atardecer", "Erg Chebbi dunes at sunset", "Dunes de l'Erg Chebbi au coucher du soleil") },
-    { src: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=85",
-      kind: "actividad", caption: T("Caravana de dromedarios hacia el bivouac", "Camel caravan to the bivouac", "Caravane de dromadaires vers le bivouac") },
+    { src: MOROCCO_PHOTOS.ergChebbi,
+      kind: "paisaje", caption: T("Amanecer en las dunas del Erg Chebbi", "Sunrise over the Erg Chebbi dunes", "Lever du soleil sur les dunes de l’Erg Chebbi") },
+    { src: IMG.camelCaravan,
+      kind: "actividad", caption: T("Caravana de dromedarios entre las dunas", "Camel caravan among the dunes", "Caravane de dromadaires dans les dunes") },
     { src: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1600&q=85",
       kind: "ruta", caption: T("Pistas históricas del Rally Dakar", "Historic Dakar Rally tracks", "Pistes historiques du Rallye Dakar") },
     { src: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=1600&q=85",
@@ -69,8 +71,8 @@ export const DAY_GALLERIES = {
       kind: "hotel", caption: T("Bivouac de Luxe · cena bajo las estrellas", "Bivouac de Luxe · dinner under the stars", "Bivouac de Luxe · dîner sous les étoiles") },
     { src: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1600&q=85",
       kind: "paisaje", caption: T("Cielo absolutamente estrellado del Sahara", "Absolute Saharan starry sky", "Ciel étoilé absolu du Sahara") },
-    { src: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=85",
-      kind: "actividad", caption: T("Sandboard sobre las dunas doradas", "Sandboarding on the golden dunes", "Sandboard sur les dunes dorées") },
+    { src: MOROCCO_PHOTOS.merzougaQuad,
+      kind: "actividad", caption: T("Quads en las dunas de Merzouga", "Quad bikes in the Merzouga dunes", "Quads dans les dunes de Merzouga") },
     { src: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1600&q=85",
       kind: "cultura", caption: T("Té de bienvenida en el campamento", "Welcome tea at the camp", "Thé de bienvenue au campement") },
     { src: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=1600&q=85",
@@ -138,8 +140,8 @@ export const DEFAULT_DAY_GALLERY = [
     kind: "paisaje", caption: T("Montañas y valles del Atlas", "Atlas mountains and valleys", "Montagnes et vallées de l'Atlas") },
   { src: "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1600&q=85",
     kind: "cultura", caption: T("Kasbahs de tierra y adobe", "Earth and adobe kasbahs", "Kasbahs de terre et d'adobe") },
-  { src: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=85",
-    kind: "paisaje", caption: T("Dunas del desierto del Sahara", "Sahara desert dunes", "Dunes du désert du Sahara") },
+  { src: MOROCCO_PHOTOS.ergChebbi,
+    kind: "paisaje", caption: T("Amanecer en las dunas del Erg Chebbi", "Sunrise over the Erg Chebbi dunes", "Lever du soleil sur les dunes de l’Erg Chebbi") },
   { src: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1600&q=85",
     kind: "gastronomia", caption: T("Sabores de la cocina marroquí", "Flavours of Moroccan cuisine", "Saveurs de la cuisine marocaine") },
   { src: "https://images.unsplash.com/photo-1559925523-10de9e23cf90?auto=format&fit=crop&w=1600&q=85",

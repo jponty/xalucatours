@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    dayNarrativeGallery.js
    ----
@@ -41,10 +42,10 @@ const DESERT  = [I.dunes, I.camelDunes, I.dunesRocky];
 const CAMELS  = [I.camelCaravan, I.camelDunes, I.desertWoman];
 const SUNSET  = [I.dunes, I.camelDunes, I.desertWoman];
 const KASBAH  = [I.kasbahArch, I.kasbahGate];
-const ATLAS   = [I.atlasMisty, I.atlasSnowy, I.atlasValley, I.atlasVillage];
-const VALLEY  = [I.atlasValley, I.atlasMisty];
+const ATLAS   = [MOROCCO_PHOTOS.tizi, I.atlasSnowy, I.atlasValley, I.atlasVillage];
+const VALLEY  = [I.atlasValley, MOROCCO_PHOTOS.draa];
 const OASIS   = [I.atlasValley, I.riadInterior];
-const GORGE   = [I.atlasMisty, I.dunesRocky];
+const GORGE   = [MOROCCO_PHOTOS.dades, I.dunesRocky];
 const ROCKY   = [I.dunesRocky, I.camelDunes];
 const MARKET  = [I.marketBaskets];
 const MEDINA  = [I.medinaPeople];
@@ -164,7 +165,7 @@ export const NARRATIVE_LEXICON = [
   { id: "artesania", name: T("Artesanía", "Craftsmanship", "Artisanat"), imgs: [I.marketBaskets, I.medinaPeople], aliases: ["tejedores", "alfombras", "artesania", "artesanos", "babuchas", "babouches", "tintoreros", "joyeros", "artisan"] },
   { id: "farmacia", name: T("Farmacia bereber", "Berber Pharmacy", "Pharmacie berbère"), imgs: [I.marketBaskets], aliases: ["farmacia bereber", "pharmacie berbere", "berber pharmacy"] },
   { id: "mercado", name: T("Mercado", "Market", "Marché"), imgs: MARKET, aliases: ["mercado", "marche", "market"] },
-  { id: "mirador", name: T("Mirador", "Viewpoint", "Mirador"), imgs: [I.atlasMisty, I.dunesRocky], aliases: ["mirador", "viewpoint"] },
+  { id: "mirador", name: T("Mirador", "Viewpoint", "Mirador"), imgs: [MOROCCO_PHOTOS.tizi, I.dunesRocky], aliases: ["mirador", "viewpoint"] },
   { id: "senderismo", name: T("Senderismo", "Trekking", "Randonnée"), imgs: ATLAS, aliases: ["senderismo", "trekking", "randonnee", "caminata", "caminaremos", "caminar"] },
   { id: "medina", name: T("Medina", "Medina", "Médina"), imgs: MEDINA, aliases: ["medina"] },
   { id: "kasbah", name: T("Kasbah", "Kasbah", "Kasbah"), imgs: KASBAH, aliases: ["kasbah", "ksar"] },

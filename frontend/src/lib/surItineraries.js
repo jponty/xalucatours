@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Itineraries + editorial blocks + brand pillars for the
 // /viajes/surdemarruecos gateway page. Focus: Sahara, Atlas,
 // kasbahs, oasis and the Atlantic gem of Essaouira.
@@ -14,7 +15,7 @@ export const SUR_ITINERARIES = [
       fr: "Ouarzazate · Cordillère du Haut Atlas · Dunes de l'Erg Chebbi · Errachidia",
     },
     duration: { es: "Varias duraciones disponibles", en: "Multiple durations", fr: "Plusieurs durées" },
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2200&q=85",
+    image: MOROCCO_PHOTOS.dades,
     accent: "#C16542",
     stages: [
       { es: "Ouarzazate",      en: "Ouarzazate",      fr: "Ouarzazate" },
@@ -214,7 +215,7 @@ export const SUR_EDITORIAL = [
   },
   {
     id: "puerta-del-desierto",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2200&q=85",
+    image: MOROCCO_PHOTOS.ergChebbi,
     eyebrow: { es: "Leyenda del Sahara", en: "Sahara legend", fr: "Légende du Sahara" },
     title: {
       es: "La puerta del desierto",

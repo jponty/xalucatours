@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    programPostcards — handwritten "travel postcards" for every
    individual trip page. Each itinerary shows 3 unique postcards
@@ -180,8 +181,8 @@ const FAMILIES = {
       closing: T("De punta a punta del país,", "From one end of the country to the other,", "D'un bout à l'autre du pays,"),
       signature: "Marcos",
       postmark: "MARRUECOS",
-      stamp: IMG.atlasMisty,
-      stamp_caption: T("Del Atlas al desierto", "From the Atlas to the desert", "De l'Atlas au désert"),
+      stamp: MOROCCO_PHOTOS.tizi,
+      stamp_caption: T("Tizi n’Tichka · Alto Atlas", "Tizi n’Tichka · High Atlas", "Tizi n’Tichka · Haut Atlas"),
     },
     {
       label: T("Postal desde Fez", "A postcard from Fez", "Une carte postale de Fès"),
@@ -572,7 +573,7 @@ const FAMILIES = {
       closing: T("Respirando montaña,", "Breathing the mountains,", "À respirer la montagne,"),
       signature: "Carlos",
       postmark: "IMLIL",
-      stamp: IMG.atlasMisty,
+      stamp: MOROCCO_PHOTOS.imlil,
       stamp_caption: T("Valle de Imlil · Alto Atlas", "Imlil Valley · High Atlas", "Vallée d'Imlil · Haut Atlas"),
     },
     {

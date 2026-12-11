@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Marrakech → Fez · 6 nights / 7 days — complete trilingual programme data
 // powered by the universal ProgramTemplate (variant: "frm").
 
@@ -120,7 +121,7 @@ export const DAY_03_DADES_TODRA_ERFOUD = {
 export const DAY_04_DESERT_BIVOUAC = {
   route_id: "desert-bivouac",
   id: "frm67-d4",
-  image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+  image: MOROCCO_PHOTOS.bivouac,
   accent: "#C16542",
   title: T(
     "Erfoud · pistas del desierto · Oasis · Erg Chebbi · Bivouac",

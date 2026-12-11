@@ -2,7 +2,7 @@ import React, { useMemo, useRef, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 import { useLanguage, pick } from "@/contexts/LanguageContext";
-import EditableImage, { getSlotUrl, ensureSlotsLoaded } from "@/components/EditableImage";
+import EditableImage, { getSlotUrl, getImageSlot, subscribeImageSlot, ensureSlotsLoaded } from "@/components/EditableImage";
 import { EditableGroup } from "@/contexts/EditableGroupContext";
 import { useEditMode } from "@/contexts/EditModeContext";
 import { useSlotId } from "@/components/slotScope";
@@ -17,6 +17,7 @@ import { DayGalleryEditor } from "@/components/DayGalleryEditor";
 import ImageContactBubble from "@/components/ImageContactBubble";
 import { Img } from "@/components/Img";
 import { imageBankAlt } from "@/lib/imageBank";
+import { distinctGalleryPhotos } from "@/lib/galleryPhotoIdentity";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
 import monogramaX from "@/assets/monograma-x-crop.png";
 
@@ -49,9 +50,10 @@ const GALLERY_CONTROLS = {
   fr: { image: "Voir l’image", previous: "Image précédente", next: "Image suivante", close: "Fermer la galerie" },
 };
 
-const slideSource = (slide) => resolveGalleryUrl(
-  slide.url || (slide.slot ? getSlotUrl(slide.slot) : null) || slide.fallback
-);
+const slideSource = (slide) => {
+  const entry = slide.slot ? getImageSlot(slide.slot) : null;
+  return entry?.cleared ? null : resolveGalleryUrl(slide.url || entry?.url || slide.fallback);
+};
 
 const authoredAlt = (value) => {
   const text = typeof value === "string" ? value.trim() : "";
@@ -68,7 +70,7 @@ const buildImages = (base, day) => {
     images.push({
       slot: `${base}.slide.${i}`,
       ratio: "1/1",
-      fallback: extras[i] || day.image,
+      fallback: extras[i],
       isMain: false,
     });
   }
@@ -102,39 +104,49 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   const [editorOpen, setEditorOpen] = useState(false);
   // Fullscreen lightbox (public "Ver galería") — dialog/modal viewer.
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  // Warm the image-slot cache so the editor seed reflects CMS overrides even
-  // if the editor is opened before any EditableImage finished hydrating.
-  useEffect(() => { ensureSlotsLoaded?.(); }, []);
+  const legacySlides = useMemo(() => buildImages(base, day).map((im) => ({ ...im, id: im.slot })), [base, day]);
+  // An override can add a legacy slide without a bundled fallback, clear a
+  // fallback, or turn two unique slides into one. Re-evaluate on hydration
+  // and whenever the editor changes one of these slots.
+  const [slotVersion, bumpSlotVersion] = useState(0);
+  useEffect(() => {
+    const update = () => bumpSlotVersion((v) => v + 1);
+    const unsubscribe = legacySlides.map(({ slot }) => subscribeImageSlot(slot, update));
+    update();
+    ensureSlotsLoaded();
+    return () => unsubscribe.forEach((dispose) => dispose());
+  }, [legacySlides]);
 
   const seed = useMemo(() => {
     if (dynamic && dynamic.length) return dynamic;
     return buildDaySeed({ day, mainAlt: alt, slotUrl: (id) => getSlotUrl(id), legacyBase: base });
-  }, [dynamic, day, alt, base]);
+  }, [dynamic, day, alt, base, slotVersion]);
 
   const handleSaved = (key, images) => { setDayGalleryLocal(key, images); };
 
   const slides = useMemo(() => {
-    if (dynamic && dynamic.length) {
-      return dynamic.map((im, i) => ({
+    const candidates = dynamic?.length
+      ? dynamic.map((im, i) => ({
         id: `dyn-${i}`,
         url: resolveGalleryUrl(im.url),
         alt: authoredAlt(im.alt),
         ratio: i === 0 ? "5/6" : "1/1",
-      }));
-    }
-    return buildImages(base, day).map((im) => ({ ...im, id: im.slot }));
-  }, [dynamic, base, day]);
+      }))
+      : legacySlides;
+    return distinctGalleryPhotos(candidates, slideSource);
+  }, [dynamic, legacySlides, slotVersion]);
 
   const [active, setActive] = useState(0);
   const touchX = useRef(null);
   const railRef = useRef(null);
 
   const total = slides.length;
-  const go = (dir) => setActive((p) => (p + dir + total) % total);
+  const go = (dir) => { if (total > 1) setActive((p) => ((p < total ? p : 0) + dir + total) % total); };
   // Clamp active if the gallery shrank (e.g. images deleted in admin).
   const safeActive = active < total ? active : 0;
   const current = slides[safeActive] || slides[0];
-  const photoAlt = (slide, src = slideSource(slide)) => slide.alt || imageBankAlt(src, lang);
+  const photoAlt = (slide, src = slideSource(slide)) =>
+    authoredAlt(slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : slide.alt) || imageBankAlt(src, lang);
   const thumbnailLabel = (slide, index) => {
     const description = photoAlt(slide);
     return `${controls.image} ${index + 1}${description ? ` · ${description}` : ""}`;
@@ -211,6 +223,8 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
     };
   }, [lightboxOpen, total]);
 
+  if (!current && !imageEditMode) return null;
+
   return (
     <EditableGroup id={base} label={`Galería · ${dayLabel} ${dayNum}`}>
       <div className="relative z-0">
@@ -221,9 +235,9 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
-          <div key={current.id} className="ken-burns absolute inset-0">
+          {current && <div key={current.id} className="ken-burns absolute inset-0">
             {renderImg(current, false)}
-          </div>
+          </div>}
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A1513]/55 via-transparent to-transparent pointer-events-none" />
           <span className="film-grain" />
 
@@ -252,15 +266,15 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           </div>
 
           {/* Image counter */}
-          <span
+          {total > 1 && <span
             className="absolute bottom-4 right-4 z-[4] bg-[#1A1513]/70 text-[#FDFBF7] text-[10px] tracking-[0.25em] uppercase px-2.5 py-1 tabular-nums pointer-events-none"
             data-testid={`day-gallery-counter-${day.id}`}
           >
             {safeActive + 1} / {total}
-          </span>
+          </span>}
 
           {/* Prev / next arrows */}
-          <button
+          {total > 1 && <><button
             type="button"
             data-testid={`day-gallery-prev-${day.id}`}
             aria-label={controls.previous}
@@ -277,7 +291,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
             className="absolute right-3 top-1/2 -translate-y-1/2 z-[20] inline-flex items-center justify-center w-10 h-10 bg-[#1A1513]/55 hover:bg-[#1A1513]/85 text-[#FDFBF7] backdrop-blur-sm transition-colors"
           >
             <ChevronRight className="w-5 h-5" strokeWidth={1.7} />
-          </button>
+          </button></>}
 
           {/* Inline gallery edit trigger — only while Image Edit Mode is on.
               Opens the SAME editor the Admin uses (full parity). */}
@@ -304,7 +318,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
         {/* Same width as the main viewer (both full-width children of the
             gallery wrapper); horizontal scroll keeps thumbs inside that
             width on every breakpoint. */}
-        <div
+        {total > 1 && <div
           data-testid={`day-gallery-thumbs-${day.id}`}
           ref={railRef}
           className="mt-4 flex gap-2.5 overflow-x-auto no-scrollbar px-1 py-1.5 scroll-smooth w-full"
@@ -330,10 +344,10 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
               </button>
             );
           })}
-        </div>
+        </div>}
 
         {/* ---- "Ver galería" → fullscreen lightbox ---- */}
-        <div className="mt-3 flex justify-center">
+        {current && <div className="mt-3 flex justify-center">
           <button
             type="button"
             data-testid={`day-gallery-open-${day.id}`}
@@ -343,11 +357,11 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
             <Images className="w-3.5 h-3.5" strokeWidth={1.6} />
             {VER_GALERIA[lang] || VER_GALERIA.es}
           </button>
-        </div>
+        </div>}
       </div>
 
       {/* ---- Fullscreen gallery lightbox (dialog/modal) ---- */}
-      {lightboxOpen && createPortal(
+      {lightboxOpen && current && createPortal(
         <div
           role="dialog"
           aria-modal="true"

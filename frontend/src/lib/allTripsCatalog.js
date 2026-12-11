@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    allTripsCatalog.js
    ----
@@ -117,7 +118,7 @@ export const ALL_TRIPS = [
   mk({ routeId: "tourAtlasDesierto56", region: "sur", pace: "equilibrado", nights: 5, image: IMG.kasbahArch,
     title: i18n("Atlas → Desierto · 5 noches", "Atlas → Desert · 5 nights", "Atlas → Désert · 5 nuits"),
     summary: i18n("Ruta de las kasbahs, Dadès y dos noches en las dunas.", "Kasbah route, Dadès and two nights in the dunes.", "Route des kasbahs, Dadès et deux nuits dans les dunes.") }),
-  mk({ routeId: "tourAtlasDesierto67", region: "sur", pace: "intenso", nights: 6, image: IMG.atlasMisty,
+  mk({ routeId: "tourAtlasDesierto67", region: "sur", pace: "intenso", nights: 6, image: MOROCCO_PHOTOS.dades,
     title: i18n("Atlas → Desierto · 6 noches", "Atlas → Desert · 6 nights", "Atlas → Désert · 6 nuits"),
     summary: i18n("Versión extendida con Skoura y Todra.", "Extended with Skoura and Todra.", "Version étendue avec Skoura et Todra.") }),
   mk({ routeId: "tourDesiertoAtlas45", region: "sur", pace: "equilibrado", nights: 4, image: IMG.camelCaravan,
@@ -232,7 +233,7 @@ export const ALL_TRIPS = [
   mk({ routeId: "tourEscapadaFez34", region: "escapadas", pace: "calmo", nights: 3, image: IMG.riadInterior,
     title: i18n("Fez · 3 noches", "Fez · 3 nights", "Fès · 3 nuits"),
     summary: i18n("Cuatro días con un día completo de artesanos.", "Four days with a full artisans day.", "Quatre jours avec une journée artisans.") }),
-  mk({ routeId: "tourEscapadaAtlas34", region: "escapadas", pace: "calmo", nights: 3, image: IMG.atlasMisty,
+  mk({ routeId: "tourEscapadaAtlas34", region: "escapadas", pace: "calmo", nights: 3, image: MOROCCO_PHOTOS.imlil,
     title: i18n("Alto Atlas · 3 noches", "High Atlas · 3 nights", "Haut Atlas · 3 nuits"),
     summary: i18n("Tres días entre kasbahs y aldeas bereberes.", "Three days among kasbahs and Berber villages.", "Trois jours parmi kasbahs et villages berbères.") }),
   mk({ routeId: "tourEscapadaDesierto34", region: "escapadas", pace: "calmo", nights: 3, image: IMG.dunes,

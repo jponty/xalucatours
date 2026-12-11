@@ -75,6 +75,35 @@ test('admin, public day and chronology share the gallery; saves stay on the new 
   }
 });
 
+test('public day gallery omits fillers and duplicate overrides without trimming the saved list', async () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const container = document.createElement('div');
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const day = { id: 'check-unique', image: 'https://images.test/first.jpg', title: { es: 'Etapa' } };
+  const key = `${mockShort}.day.9.${day.id}`;
+  const one = { url: 'https://images.unsplash.com/photo-example?w=500', alt: 'Descripción del editor' };
+  const two = { url: 'https://images.test/second.jpg', alt: 'Segunda imagen' };
+  const saved = [one, { url: 'https://images.unsplash.com/photo-example?w=1200' }, two];
+  const next = () => container.querySelector('[data-testid="day-gallery-next-check-unique"]');
+  try {
+    await act(async () => root.render(<DayImageGallery day={day} dayIndex={9} dayNum="09" dayLabel="Día" />));
+    expect(next()).toBeNull();
+    expect(container.querySelectorAll('[data-thumb-idx]')).toHaveLength(0);
+    await act(async () => setDayGalleryLocal(key, saved));
+    expect(container.querySelectorAll('[data-thumb-idx]')).toHaveLength(2);
+    expect(container.querySelector('[alt="Descripción del editor"]').getAttribute('src')).toBe(one.url);
+    await act(async () => next().click());
+    expect(container.querySelector('[alt="Segunda imagen"]').getAttribute('src')).toBe(two.url);
+    expect(getDayGallery(key)).toEqual(saved);
+  } finally {
+    await act(async () => root.unmount());
+    setDayGalleryLocal(key, null);
+    container.remove();
+    delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
+
 test('Fin de Año preserves the legacy photo, supports keyboard navigation and shares editable photos with the chronology', async () => {
   const day = FIN_DE_ANO_ITINERARY[0];
   const key = `findeano2026.day.1.${day.id}`;

@@ -308,7 +308,7 @@ export default function ItineraryHubPage({ hub }) {
           cta_primary: <L k="community.cta_primary" />,
         }}
         lang={lang}
-        image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85"
+        image={hub.hero.image}
         testid={`hub-community-${hub.id}`}
       />
 

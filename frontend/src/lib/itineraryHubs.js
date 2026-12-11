@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Hub configurations for the 3 new Sur itinerary hubs.
 // Each hub renders intro + list of duration options.
 // The individual programme detail pages are not built yet — option CTAs land on the contact form.
@@ -15,7 +16,7 @@ const COMMON_NIGHTS = {
 export const HUB_ATLAS_DESIERTO = {
   id: "atlas-desierto",
   hero: {
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85",
+    image: MOROCCO_PHOTOS.dades,
     eyebrow: { es: "Viajes por el Sur de Marruecos", en: "Southern Morocco journeys", fr: "Voyages au Sud du Maroc" },
     place: { es: "Ouarzazate · Alto Atlas · Erg Chebbi · Errachidia", en: "Ouarzazate · High Atlas · Erg Chebbi · Errachidia", fr: "Ouarzazate · Haut Atlas · Erg Chebbi · Errachidia" },
     title: { es: "Atlas – Desierto.", en: "Atlas – Desert.", fr: "Atlas – Désert." },
@@ -42,7 +43,7 @@ export const HUB_ATLAS_DESIERTO = {
     group_b: { es: "Desierto + Atlas", en: "Desert + Atlas", fr: "Désert + Atlas" },
   },
   programs: [
-    { id: "ad-4-5", direction: "a", nights: "4n5d", accent: "#C16542", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    { id: "ad-4-5", direction: "a", nights: "4n5d", accent: "#C16542", image: MOROCCO_PHOTOS.todra,
       link: "tourAtlasDesierto45",
       blurb: { es: "Viaje de 4 noches y 5 días por la cordillera del Atlas marroquí y el desierto de dunas del Erg Chebbi en el desierto del Sahara en Marruecos.",
                en: "4-night/5-day journey through the Atlas range and the Erg Chebbi dunes in the Sahara desert.",
@@ -233,7 +234,7 @@ export const HUB_MARRAKECH_ERG = {
                en: "5-night/6-day journey from Marrakech to the Erg Chebbi desert.",
                fr: "Voyage de 5 nuits et 6 jours de Marrakech au désert de l'Erg Chebbi." } },
     { id: "me-6-7", direction: "a", nights: "6n7d", accent: "#A07042",
-      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+      image: MOROCCO_PHOTOS.ergChebbi,
       link: "tourMarrakechErg67",
       blurb: { es: "Viaje de 6 noches y 7 días desde Marrakech hasta el desierto del Erg Chebbi.",
                en: "6-night/7-day journey from Marrakech to the Erg Chebbi desert.",
@@ -251,7 +252,7 @@ export const HUB_MARRAKECH_ERG = {
                en: "4-night/5-day journey from Errachidia to Marrakech.",
                fr: "Voyage de 4 nuits et 5 jours d'Errachidia à Marrakech." } },
     { id: "em-5-6", direction: "b", nights: "5n6d", accent: "#7C8B5C",
-      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+      image: MOROCCO_PHOTOS.ziz,
       link: "tourErgMarrakech56",
       blurb: { es: "Viaje de 5 noches y 6 días desde Errachidia hasta Marrakech.",
                en: "5-night/6-day journey from Errachidia to Marrakech.",
@@ -350,7 +351,7 @@ export const HUB_ERGCHEBBI_MARRAKECH = {
                en: "4-night/5-day journey from Errachidia to Marrakech.",
                fr: "Voyage de 4 nuits et 5 jours d'Errachidia à Marrakech." } },
     { id: "em-5-6", nights: "5n6d", accent: "#7C8B5C",
-      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+      image: MOROCCO_PHOTOS.ziz,
       link: "tourErgMarrakech56",
       blurb: { es: "Viaje de 5 noches y 6 días desde Errachidia hasta Marrakech.",
                en: "5-night/6-day journey from Errachidia to Marrakech.",
@@ -447,7 +448,7 @@ export const HUB_MARRAKECH_LOOP = {
                en: "Full 5-night/6-day circuit with two nights in Marrakech, guided Medina tour and Erg Chebbi bivouac.",
                fr: "Circuit complet de 5 nuits et 6 jours avec deux nuits à Marrakech, visite guidée de la Médina et bivouac à l'Erg Chebbi." } },
     { id: "mem-6-7", direction: "a", nights: "6n7d", accent: "#D97742",
-      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+      image: MOROCCO_PHOTOS.bivouac,
       link: "tourMarrakechLoop67",
       blurb: { es: "Viaje de 6 noches y 7 días desde Marrakech hasta el desierto del Erg Chebbi y de vuelta a Marrakech.",
                en: "6-night/7-day journey from Marrakech to the Erg Chebbi desert and back to Marrakech.",
@@ -673,7 +674,7 @@ export const HUB_GRANSUR_FEZ_RAK = {
     { id: "fr-8-9",  direction: "a", nights: "8n9d",  accent: "#A07042", image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1800&q=85", link: "tourFezRak89",  blurb: BLURB_FR(8,9)("Fez","Marrakech") },
     { id: "fr-9-10", direction: "a", nights: "9n10d", accent: "#D4A373", image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1800&q=85", link: "tourFezRak910", blurb: BLURB_FR(9,10)("Fez","Marrakech") },
     { id: "rf-6-7",  direction: "b", nights: "6n7d",  accent: "#5A6B4F", image: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez67",  blurb: BLURB_FR(6,7)("Marrakech","Fez") },
-    { id: "rf-7-8",  direction: "b", nights: "7n8d",  accent: "#7C8B5C", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez78",  blurb: BLURB_FR(7,8)("Marrakech","Fez") },
+    { id: "rf-7-8",  direction: "b", nights: "7n8d",  accent: "#7C8B5C", image: MOROCCO_PHOTOS.dades, link: "tourMarrakechFez78",  blurb: BLURB_FR(7,8)("Marrakech","Fez") },
     { id: "rf-8-9",  direction: "b", nights: "8n9d",  accent: "#A07042", image: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez89",  blurb: BLURB_FR(8,9)("Marrakech","Fez") },
     { id: "rf-9-10", direction: "b", nights: "9n10d", accent: "#3A4A5F", image: "https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez910", blurb: BLURB_FR(9,10)("Marrakech","Fez") },
   ],
@@ -726,10 +727,10 @@ export const HUB_GRANSUR_FEZ_SIDIALI_RAK = {
   },
   programs: [
     { id: "fsm-7-8",  direction: "a", nights: "7n8d",  accent: "#5A6B4F", image: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiRak78",  blurb: BLURB_SIDI(7,8)("Fez","Marrakech") },
-    { id: "fsm-8-9",  direction: "a", nights: "8n9d",  accent: "#7C8B5C", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiRak89",  blurb: BLURB_SIDI(8,9)("Fez","Marrakech") },
+    { id: "fsm-8-9",  direction: "a", nights: "8n9d",  accent: "#7C8B5C", image: MOROCCO_PHOTOS.sidiAli, link: "tourFezSidialiRak89",  blurb: BLURB_SIDI(8,9)("Fez","Marrakech") },
     { id: "fsm-9-10", direction: "a", nights: "9n10d", accent: "#A07042", image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiRak910", blurb: BLURB_SIDI(9,10)("Fez","Marrakech") },
     { id: "msf-7-8",  direction: "b", nights: "7n8d",  accent: "#C16542", image: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechSidialiFez78",  blurb: BLURB_SIDI(7,8)("Marrakech","Fez") },
-    { id: "msf-8-9",  direction: "b", nights: "8n9d",  accent: "#D97742", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechSidialiFez89",  blurb: BLURB_SIDI(8,9)("Marrakech","Fez") },
+    { id: "msf-8-9",  direction: "b", nights: "8n9d",  accent: "#D97742", image: MOROCCO_PHOTOS.sidiAli, link: "tourMarrakechSidialiFez89",  blurb: BLURB_SIDI(8,9)("Marrakech","Fez") },
     { id: "msf-9-10", direction: "b", nights: "9n10d", accent: "#3A4A5F", image: "https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechSidialiFez910", blurb: BLURB_SIDI(9,10)("Marrakech","Fez") },
   ],
 };
@@ -780,11 +781,11 @@ export const HUB_GRANSUR_OUARZA_FEZ = {
     group_b: T("Fez → Sidi Ali → Ouarzazate", "Fez → Sidi Ali → Ouarzazate", "Fès → Sidi Ali → Ouarzazate"),
   },
   programs: [
-    { id: "of-5-6", direction: "a", nights: "5n6d", accent: "#A07042", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85", link: "tourOzzSidialiFez56", blurb: BLURB_SIDI(5,6)("Ouarzazate","Fez") },
+    { id: "of-5-6", direction: "a", nights: "5n6d", accent: "#A07042", image: MOROCCO_PHOTOS.sidiAli, link: "tourOzzSidialiFez56", blurb: BLURB_SIDI(5,6)("Ouarzazate","Fez") },
     { id: "of-6-7", direction: "a", nights: "6n7d", accent: "#D97742", image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1800&q=85", link: "tourOzzSidialiFez67", blurb: BLURB_SIDI(6,7)("Ouarzazate","Fez") },
     { id: "of-7-8", direction: "a", nights: "7n8d", accent: "#C16542", image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1800&q=85", link: "tourOzzSidialiFez78", blurb: BLURB_SIDI(7,8)("Ouarzazate","Fez") },
     { id: "fo-5-6", direction: "b", nights: "5n6d", accent: "#5A6B4F", image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiOzz56", blurb: BLURB_SIDI(5,6)("Fez","Ouarzazate") },
-    { id: "fo-6-7", direction: "b", nights: "6n7d", accent: "#7C8B5C", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiOzz67", blurb: BLURB_SIDI(6,7)("Fez","Ouarzazate") },
+    { id: "fo-6-7", direction: "b", nights: "6n7d", accent: "#7C8B5C", image: MOROCCO_PHOTOS.sidiAli, link: "tourFezSidialiOzz67", blurb: BLURB_SIDI(6,7)("Fez","Ouarzazate") },
     { id: "fo-7-8", direction: "b", nights: "7n8d", accent: "#3A4A5F", image: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiOuarzazate78", blurb: BLURB_SIDI(7,8)("Fez","Ouarzazate") },
   ],
 };
@@ -1032,7 +1033,7 @@ export const HUB_GRANSUR_RAK_FEZ = {
   },
   programs: [
     { id: "mf-6-7",  direction: "a", nights: "6n7d",  accent: "#C16542", image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez67",  blurb: BLURB_RF(6, 7) },
-    { id: "mf-7-8",  direction: "a", nights: "7n8d",  accent: "#D97742", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez78",  blurb: BLURB_RF(7, 8) },
+    { id: "mf-7-8",  direction: "a", nights: "7n8d",  accent: "#D97742", image: MOROCCO_PHOTOS.dades, link: "tourMarrakechFez78",  blurb: BLURB_RF(7, 8) },
     { id: "mf-8-9",  direction: "a", nights: "8n9d",  accent: "#A07042", image: "https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez89",  blurb: BLURB_RF(8, 9) },
     { id: "mf-9-10", direction: "a", nights: "9n10d", accent: "#5A6B4F", image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1800&q=85", link: "tourMarrakechFez910", blurb: BLURB_RF(9, 10) },
   ],
@@ -1100,7 +1101,7 @@ export const HUB_ATLAS_DESIERTO_FEZ = {
     { id: "of-7-8", direction: "a", nights: "7n8d", accent: "#A07042", image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=1800&q=85", link: "tourOzzSidialiFez78", blurb: BLURB_AF(7, 8, "Ouarzazate", "Fez") },
     { id: "fo-5-6", direction: "b", nights: "5n6d", accent: "#5A6B4F", image: "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiOzz56", blurb: BLURB_AF(5, 6, "Fez", "Ouarzazate") },
     { id: "fo-6-7", direction: "b", nights: "6n7d", accent: "#7C8B5C", image: "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiOzz67", blurb: BLURB_AF(6, 7, "Fez", "Ouarzazate") },
-    { id: "fo-7-8", direction: "b", nights: "7n8d", accent: "#3A4A5F", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85", link: "tourFezSidialiOuarzazate78", blurb: BLURB_AF(7, 8, "Fez", "Ouarzazate") },
+    { id: "fo-7-8", direction: "b", nights: "7n8d", accent: "#3A4A5F", image: MOROCCO_PHOTOS.sidiAli, link: "tourFezSidialiOuarzazate78", blurb: BLURB_AF(7, 8, "Fez", "Ouarzazate") },
   ],
 };
 

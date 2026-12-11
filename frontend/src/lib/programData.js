@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Shared "day" building blocks for the Erg Chebbi + Atlas circuits.
 // Re-used across the 7d/6d/5d programmes to keep content consistent.
 
@@ -241,7 +242,7 @@ export const DAY_TODRA_DADES = {
 export const DAY_ATLAS_MGOUN = {
   route_id: "atlas-mgoun",
   id: "dia-atlas-mgoun",
-  image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+  image: MOROCCO_PHOTOS.boutaghrar,
   accent: "#7C8B5C",
   title: { es: "Alto Atlas Central – Boutaghrar – M'Goun", en: "Central High Atlas – Boutaghrar – M'Goun", fr: "Haut Atlas central – Boutaghrar – M'Goun" },
   body: {
@@ -2594,7 +2595,7 @@ export const PROGRAM_MEM_34 = {
 export const DAY_MEM45_ATLAS_CENTRAL = {
   route_id: "mem45-atlas-central",
   id: "dia-2",
-  image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+  image: MOROCCO_PHOTOS.dades,
   accent: "#7C8B5C",
   title: { es: "Alto Atlas Central · Dadès · Todra · Erfoud", en: "Central High Atlas · Dadès · Todra · Erfoud", fr: "Haut Atlas Central · Dadès · Todra · Erfoud" },
   body: {
@@ -4167,7 +4168,7 @@ export const DAY_FAE_FEZ_SIDIALI = {
 export const DAY_FAE_SIDIALI_ERFOUD = {
   route_id: "fae-sidiali-erfoud",
   id: "dia-3",
-  image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+  image: MOROCCO_PHOTOS.sidiAli,
   accent: "#A07042",
   title: { es: "Aguelmame Sidi Ali · Valle del Ziz · Erfoud", en: "Aguelmame Sidi Ali · Ziz Valley · Erfoud", fr: "Aguelmame Sidi Ali · Vallée du Ziz · Erfoud" },
   chronologySummary: {

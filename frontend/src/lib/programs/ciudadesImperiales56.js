@@ -5,13 +5,15 @@ import {
   DAY_CI_MEKNES_FEZ,
   DAY_CI_FEZ_MEDINA,
 } from "@/lib/programs/ciudadesImperiales45";
+import { MOROCCO_PHOTOS as M } from "@/lib/moroccoPhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
 
 const DAY_RABAT_CHEFCHAOUEN = {
   route_id: "ci56-rabat-chefchaouen",
   id: "ci56-d2",
-  image: "https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?auto=format&fit=crop&w=2000&q=85",
+  image: M.chefchaouen,
+  gallery: [M.rabat, M.akchour],
   accent: "#5A7F9C",
   title: T("Rabat · Akchour · Chefchaouen", "Rabat · Akchour · Chefchaouen", "Rabat · Akchour · Chefchaouen"),
   chronologySummary: T(
@@ -30,7 +32,8 @@ const DAY_RABAT_CHEFCHAOUEN = {
 const DAY_CHEFCHAOUEN_MEKNES = {
   route_id: "ci56-chefchaouen-meknes",
   id: "ci56-d3",
-  image: "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=2000&q=85",
+  image: M.volubilis,
+  gallery: [M.chefchaouen, M.meknes],
   accent: "#5A6B4F",
   title: T("Chefchaouen · Volubilis · Moulay Idriss · Meknes", "Chefchaouen · Volubilis · Moulay Idriss · Meknes", "Chefchaouen · Volubilis · Moulay Idriss · Meknès"),
   chronologySummary: T(
@@ -49,7 +52,7 @@ const DAY_CHEFCHAOUEN_MEKNES = {
 const DAY_RETURN = {
   route_id: "ci56-return",
   id: "ci56-d6",
-  image: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=2000&q=85",
+  image: M.fez,
   accent: "#5C5248",
   title: T("Regreso desde Fez", "Return from Fez", "Retour depuis Fès"),
   chronologySummary: T("Traslado al aeropuerto de Fez para el vuelo de regreso.", "Transfer to Fez airport for the return flight.", "Transfert à l'aéroport de Fès pour le vol retour."),
@@ -110,7 +113,14 @@ export const PROGRAM_CI_56 = {
     { day: 4, lat: 34.0651, lng: -4.9760, type: "city", name: T("Fez", "Fez", "Fès") },
     { day: 6, lat: 33.9273, lng: -4.9779, type: "airport", name: T("Fez · regreso", "Fez · return", "Fès · retour") },
   ],
-  days: [DAY_CI_CASA_RABAT, DAY_RABAT_CHEFCHAOUEN, DAY_CHEFCHAOUEN_MEKNES, DAY_CI_MEKNES_FEZ, DAY_CI_FEZ_MEDINA, DAY_RETURN],
+  days: [
+    { ...DAY_CI_CASA_RABAT, image: M.hassanII, gallery: [M.rabat] },
+    DAY_RABAT_CHEFCHAOUEN,
+    DAY_CHEFCHAOUEN_MEKNES,
+    { ...DAY_CI_MEKNES_FEZ, image: M.meknes, gallery: [M.fez] },
+    { ...DAY_CI_FEZ_MEDINA, image: M.chouara, gallery: [M.fez] },
+    DAY_RETURN,
+  ],
   details: {
     includes: {
       es: ["Una noche en Rabat en riad u hotel 4★ · media pensión", "Una noche en Chefchaouen en riad u hotel 4★ · media pensión", "Una noche en Meknes en riad u hotel 4★ · media pensión", "Dos noches en Fez en riad u hotel 4★ · media pensión", "Vehículo con chófer del día 1 al 5", "Visitas guiadas de Rabat, Chefchaouen, Volubilis, Meknes y Fez según programa", "Traslados de aeropuerto", "Seguro de asistencia en viaje y cancelación según condiciones"],

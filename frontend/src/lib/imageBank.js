@@ -18,6 +18,8 @@
    curl HEAD check (200) and add a comment with what it shows.
 ============================================================ */
 
+import { MOROCCO_PHOTOS, moroccoPhotoCaption } from "./moroccoPhotos";
+
 const U = (id, w = 1200, q = 85) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=${q}`;
 
@@ -32,7 +34,6 @@ export const IMG = {
   desertWoman:     U("photo-1488161628813-04466f872be2"), // woman + camels (Sahara)
 
   /* --- Atlas · mountains · valleys ----------------------- */
-  atlasMisty:      U("photo-1469474968028-56623f02e42e"), // misty Atlas range
   atlasSnowy:      U("photo-1597212618440-806262de4f6b"), // Koutoubia + snow Atlas
   atlasValley:     U("photo-1568241360857-e23e825c4e08"), // aerial valley + houses
   atlasVillage:    U("photo-1489749798305-4fea3ae63d43"), // Berber adobe houses
@@ -69,7 +70,6 @@ const PHOTO_ALT = {
   camelCaravan: ["Caravana de dromedarios entre las dunas", "Camel caravan among the dunes", "Caravane de dromadaires dans les dunes"],
   camelDunes: ["Dromedarios en las dunas", "Camels in the dunes", "Dromadaires dans les dunes"],
   desertWoman: ["Una mujer junto a dromedarios en el desierto", "A woman beside camels in the desert", "Une femme près de dromadaires dans le désert"],
-  atlasMisty: ["Montañas del Atlas entre la niebla", "Atlas Mountains in the mist", "Montagnes de l’Atlas dans la brume"],
   atlasSnowy: ["Minarete de la Kutubía con el Atlas nevado al fondo", "Koutoubia minaret with the snow-covered Atlas behind it", "Minaret de la Koutoubia devant l’Atlas enneigé"],
   atlasValley: ["Vista aérea de un valle con casas", "Aerial view of a valley with houses", "Vue aérienne d’une vallée avec des maisons"],
   atlasVillage: ["Casas de adobe en un pueblo bereber", "Adobe houses in a Berber village", "Maisons en terre dans un village berbère"],
@@ -92,7 +92,7 @@ const photoAltByPath = new Map(
 );
 
 export function imageBankAlt(url, lang) {
-  return photoAltByPath.get(photoPath(url))?.[{ es: 0, en: 1, fr: 2 }[lang] ?? 0];
+  return moroccoPhotoCaption(url, lang) || photoAltByPath.get(photoPath(url))?.[{ es: 0, en: 1, fr: 2 }[lang] ?? 0];
 }
 
 /* Convenience: variable-width helper for hero banners. */
@@ -108,7 +108,7 @@ export const COLLECTIONS = {
   sur:        [IMG.dunes, IMG.camelCaravan, IMG.kasbahArch, IMG.atlasSnowy],
   norte:      [IMG.chefBlueCity, IMG.chefAlley, IMG.essaouiraPort, IMG.riadFountain],
   escapadas:  [IMG.koutoubia, IMG.medinaPeople, IMG.marketBaskets, IMG.riadInterior],
-  aventura:   [IMG.atlasMisty, IMG.atlasValley, IMG.dunesRocky, IMG.kasbahGate],
+  aventura:   [MOROCCO_PHOTOS.tizi, IMG.atlasValley, IMG.dunesRocky, IMG.kasbahGate],
   marruecos:  [IMG.atlasSnowy, IMG.koutoubia, IMG.dunes, IMG.chefBlueCity],
 };
 

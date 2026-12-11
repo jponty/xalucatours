@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -226,7 +227,7 @@ const OPTION_IMAGES = {
     "charming-stays": ROUTE_IMAGES.tourEscapadaFez23,
     "luxury-hotels": IMG.kasbahGate,
     "desert-camps": ROUTE_IMAGES.tourEscapadaDesierto34,
-    landscapes: IMG.atlasMisty,
+    landscapes: MOROCCO_PHOTOS.tizi,
     gastronomy: IMG.marketBaskets,
     "local-culture": ROUTE_IMAGES.tourMarrakechLoop34,
     activities: ROUTE_IMAGES.tourEscapadaRakAgafay34,

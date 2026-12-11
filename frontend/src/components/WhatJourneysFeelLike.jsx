@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Tent, BedDouble, HandHeart } from "lucide-react";
@@ -13,7 +14,7 @@ const CARDS = [
     slug: "experiences",
     icon: Tent,
     accent: "#C16542",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=85",
+    image: MOROCCO_PHOTOS.bivouac,
     k_title: "feel_c1_t",
     k_body: "feel_c1_b",
   },

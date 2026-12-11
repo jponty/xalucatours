@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Short escapes for /viajes/escapadas. Each escape is paired with a
 // preceding editorial block that sets cultural / scenic context.
 
@@ -189,7 +190,7 @@ export const ESCAPADAS_ITEMS = [
 export const ESCAPADAS_EDITORIAL = [
   {
     id: "intro-desierto",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2200&q=85",
+    image: MOROCCO_PHOTOS.ergChebbi,
     eyebrow: { es: "Xaluca Tours · Tu aventura a medida", en: "Xaluca Tours · Tailor-made", fr: "Xaluca Tours · Sur mesure" },
     title: { es: "Tu aventura 100% personalizada", en: "Your adventure, 100% tailor-made", fr: "Votre aventure 100% sur mesure" },
     body: {

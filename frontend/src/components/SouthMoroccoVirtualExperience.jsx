@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CircleMarker, MapContainer, Polyline, Tooltip, useMap } from "react-leaflet";
@@ -98,9 +99,9 @@ const STAGES = [
     intro: T("La Ruta de las Mil Kasbahs atraviesa oasis y formaciones rocosas hasta las paredes monumentales de las gargantas.", "The Road of a Thousand Kasbahs crosses oases and rock formations towards the monumental gorge walls.", "La route des Mille Kasbahs traverse oasis et formations rocheuses jusqu’aux parois monumentales des gorges."),
     interests: [T("Gargantas del Dadès", "Dadès Gorges", "Gorges du Dadès"), T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra"), T("Valle de las Rosas", "Valley of Roses", "Vallée des Roses")],
     fact: T("Las paredes del Todra alcanzan hasta 300 metros y forman uno de los paisajes más verticales del sur.", "Todra’s walls rise to 300 metres, creating one of the south’s most dramatic vertical landscapes.", "Les parois du Todra atteignent 300 mètres et composent l’un des paysages les plus verticaux du sud."),
-    images: [IMG.atlasMisty, IMG.atlasValley, IMG.desertWoman],
+    images: [MOROCCO_PHOTOS.tizi, IMG.atlasValley, IMG.desertWoman],
     relatedTrips: [
-      { route: "tourAtlasDesierto56", image: IMG.atlasMisty, duration: T("5 noches · 6 días", "5 nights · 6 days", "5 nuits · 6 jours"), title: T("Atlas, gargantas y desierto", "Atlas, gorges and desert", "Atlas, gorges et désert") },
+      { route: "tourAtlasDesierto56", image: MOROCCO_PHOTOS.dades, duration: T("5 noches · 6 días", "5 nights · 6 days", "5 nuits · 6 jours"), title: T("Atlas, gargantas y desierto", "Atlas, gorges and desert", "Atlas, gorges et désert") },
       { route: "tourDesiertoAtlas56", image: IMG.desertWoman, duration: T("5 noches · 6 días", "5 nights · 6 days", "5 nuits · 6 jours"), title: T("Del Sáhara al Alto Atlas", "From the Sahara to the High Atlas", "Du Sahara au Haut Atlas") },
     ],
   },

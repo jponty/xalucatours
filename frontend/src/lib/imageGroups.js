@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    Image Groups — single source of truth for every editable
    image (or set of images) on the site.
@@ -55,7 +56,7 @@ export const HOME_INTRO_SLIDES = [
     caption: T("Arfoud — la puerta del desierto.", "Arfoud — the gateway to the desert.", "Arfoud — la porte du désert."),
   },
   {
-    fallback: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=85",
+    fallback: MOROCCO_PHOTOS.ergChebbi,
     caption: T("Erg Chebbi — el mar de dunas.", "Erg Chebbi — the sea of dunes.", "Erg Chebbi — la mer de dunes."),
   },
   {

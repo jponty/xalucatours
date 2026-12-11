@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    programMeta.js
    ----
@@ -111,7 +112,7 @@ export const VARIANT_COPY = {
       eyebrow_prefix: "Morocco short escapes · Desert",
       place: "Errachidia · Erfoud · Erg Chebbi · Khamlia · Rissani",
       subtitle: "An unforgettable adventure in the heart of the Moroccan Sahara, sleeping under a sky full of stars.",
-      hero_image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85",
+      hero_image: MOROCCO_PHOTOS.ergChebbi,
       airports: "In and out Errachidia",
       quick_airports: "Errachidia",
       quick_places: "Errachidia · Erfoud · Erg Chebbi · Merdani · Khamlia · Rissani · Ziz Valley",

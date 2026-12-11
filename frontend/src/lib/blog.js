@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    Blog posts · Xaluca Tours · enfocados en el sur de Marruecos
    y experiencias del desierto. SEO-friendly: cada post incluye
@@ -357,7 +358,7 @@ export const POSTS = [
     id: "4x4-pistas-sur",
     slug: "rutas-4x4-anti-atlas-draa",
     category: "aventura",
-    cover: IMG.atlasMisty,
+    cover: MOROCCO_PHOTOS.antiAtlas,
     readingTime: 8,
     publishedAt: "2026-01-20",
     author: "Equipo Xaluca",

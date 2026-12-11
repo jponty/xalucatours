@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect } from "react";
 import { BestMonthButton } from "@/components/BestMonthFab";
 import { Link } from "react-router-dom";
@@ -33,7 +34,7 @@ const PROGRAMS = [
   },
   {
     id: "ad-5-6", routeId: "tourAtlasDesierto56", direction: "ad", nights: "5n / 6d",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.dades,
     accent: "#7C8B5C",
     stages: ["Ouarzazate", "Alto Atlas", "Gargantas Dades", "Tinghir", "Erg Chebbi", "Errachidia"],
     blurb: {
@@ -81,7 +82,7 @@ const PROGRAMS = [
   },
   {
     id: "da-6-7", routeId: "tourDesiertoAtlas67", direction: "da", nights: "6n / 7d",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.ziz,
     accent: "#D4A373",
     stages: ["Errachidia", "Erg Chebbi", "Tinghir", "Gargantas Dades", "Alto Atlas", "Aït Benhaddou", "Ouarzazate"],
     blurb: {

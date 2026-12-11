@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect, useMemo, useState } from "react";
 import EditableImage from "@/components/EditableImage";
 import { Link } from "react-router-dom";
@@ -630,7 +631,7 @@ export default function ProximasSalidasPage() {
       <CommunityCta
         t={t.community}
         lang={lang}
-        image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85"
+        image={MOROCCO_PHOTOS.ergChebbi}
         testid="upcoming-community"
       />
 

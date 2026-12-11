@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Itineraries for the /viajes/marruecos gateway page.
 // Each itinerary is a self-contained editorial block with a hero image,
 // route stages (chips), a narrative body, a primary hub link, optional
@@ -115,7 +116,7 @@ export const MARRUECOS_ITINERARIES = [
     eyebrow: T("Viajes por todo Marruecos", "Journeys across Morocco", "Voyages à travers le Maroc"),
     title:   T("Alto Atlas · Desierto · Fez", "High Atlas · Desert · Fez", "Haut Atlas · Désert · Fès"),
     duration: T("9 días / 8 noches", "9 days / 8 nights", "9 jours / 8 nuits"),
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2200&q=85",
+    image: MOROCCO_PHOTOS.tizi,
     accent: "#A07042",
     hubLink: "tourGransurOuarzaFez",
     relatedHubs: [

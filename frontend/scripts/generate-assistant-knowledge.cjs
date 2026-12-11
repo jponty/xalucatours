@@ -16,7 +16,7 @@ const RETIRED_ROUTES = new Set(["tourEnduroAventura67"]);
 const LANGS = ["es", "en", "fr"];
 const MODULES = new Set([
   "routes.js", "tripPrograms.js", "programData.js", "programMeta.js",
-  "allTripsCatalog.js", "imageBank.js", "tripPackingNotes.js",
+  "allTripsCatalog.js", "imageBank.js", "moroccoPhotos.js", "tripPackingNotes.js",
 ]);
 
 // Execute only the project's committed data modules (including their small

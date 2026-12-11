@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Master data for Xaluca Tours — trilingual content (EN/FR/ES).
 import { UPCOMING_DEPARTURES } from "./upcomingDepartures";
 
@@ -10,9 +11,9 @@ export const TRAVEL_CATEGORIES = [
     routeId: "tourSouth",
     number: "01",
     accent: "#C16542",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+    image: MOROCCO_PHOTOS.dades,
     images: [
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+      MOROCCO_PHOTOS.aitBenHaddou,
       "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=2000&q=85",
       "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2000&q=85",
       "https://images.unsplash.com/photo-1565689157206-0fddef7589a2?auto=format&fit=crop&w=2000&q=85",
@@ -40,7 +41,7 @@ export const TRAVEL_CATEGORIES = [
     images: [
       "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=2000&q=85",
       "https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=2000&q=85",
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+      MOROCCO_PHOTOS.rif,
       "https://images.unsplash.com/photo-1538485399081-7c8970d27d56?auto=format&fit=crop&w=2000&q=85",
     ],
     title: {
@@ -117,7 +118,7 @@ export const TRAVEL_CATEGORIES = [
     image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=2000&q=85",
     images: [
       "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=2000&q=85",
-      "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+      MOROCCO_PHOTOS.ergChebbi,
       "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2000&q=85",
       "https://images.unsplash.com/photo-1565689157206-0fddef7589a2?auto=format&fit=crop&w=2000&q=85",
     ],

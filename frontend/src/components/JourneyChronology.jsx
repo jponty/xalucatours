@@ -4,6 +4,7 @@ import { pick } from "@/contexts/LanguageContext";
 import { useSlotId } from "@/components/slotScope";
 import { useImageSlotValue } from "@/components/EditableImage";
 import { Img } from "@/components/Img";
+import { imageBankAlt } from "@/lib/imageBank";
 import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
 import {
   dayGallerySegment,
@@ -183,18 +184,16 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
   const saved = useImageSlotValue(isNewYear ? newYearPhotoSlot(day.id) : `${legacyBase}.image`);
   const gallery = isNewYear ? managedGallery ?? newYearDefaultGallery(day, saved) : managedGallery;
   const featured = gallery?.find((image) => image?.url);
-  const selectedImage = isNewYear ? resolveGalleryUrl(featured?.url)
-    : resolveGalleryUrl(managedGallery?.[0]?.url)
-      || (!saved?.cleared && saved?.url)
-      || (Array.isArray(day.gallery) ? day.gallery[0] : null)
-      || day.image;
-  const authoredAlt = featured?.alt;
-  const title = pick(day.title, lang);
+  const fromSlot = !isNewYear && !featured && saved?.url && !saved.cleared;
+  const selectedImage = resolveGalleryUrl(featured?.url || (fromSlot && saved.url)
+    || (!isNewYear && ((!saved?.cleared && day.image) || day.gallery?.[0])));
+  const authoredAlt = featured?.alt || (fromSlot && saved.alt_i18n?.[lang]);
   const description = isNewYear
     ? newYearPhotoCaption(selectedImage || null, lang)
       || (typeof authoredAlt === "string" && !/\.(avif|gif|heic|jpe?g|png|tiff?|webp)$/i.test(authoredAlt) ? authoredAlt : "")
-    : title;
+    : authoredAlt || imageBankAlt(selectedImage || null, lang);
   const dayNumber = String(index + 1).padStart(2, "0");
+  const title = pick(day.title, lang);
   const summary = day.chronologySummary
     ? pick(day.chronologySummary, lang)
     : completeSummary(pick(day.body, lang));

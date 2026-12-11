@@ -1,10 +1,11 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Desert Escape · 3 nights / 4 days · Errachidia → Erfoud → Erg Chebbi → Errachidia
 const T = (es, en, fr) => ({ es, en, fr });
 
 const DAY_01 = {
   route_id: "desierto34-arrival-erfoud",
   id: "desierto34-d1",
-  image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+  image: MOROCCO_PHOTOS.ziz,
   accent: "#C16542",
   title: T(
     "Llegada a Errachidia · traslado a Erfoud",

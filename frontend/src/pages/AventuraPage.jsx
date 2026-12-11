@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect } from "react";
 import { BestMonthButton } from "@/components/BestMonthFab";
 import EditableImage from "@/components/EditableImage";
@@ -357,7 +358,7 @@ export default function AventuraPage() {
   return (
     <div data-testid="aventura-page">
       <JourneyHero
-        image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85"
+        image={MOROCCO_PHOTOS.merzougaQuad}
         eyebrow={t.hero.eyebrow}
         place={t.hero.place}
         title={t.hero.title}
@@ -458,7 +459,7 @@ export default function AventuraPage() {
       <CatalogTeaser
         t={t.catalog}
         lang={lang}
-        image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85"
+        image={MOROCCO_PHOTOS.enduro}
         testid="aventura-catalog"
       />
 

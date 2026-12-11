@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Sun, Globe2, Mountain, Wind, MountainSnow, Scissors, CalendarDays } from "lucide-react";
@@ -103,7 +104,7 @@ const TRIPS = [
     routeId: "tourAdventure",
     accent: "#5A6B4F",
     icon: "mountain-snow",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=85",
+    image: MOROCCO_PHOTOS.merzougaQuad,
     category: T("Activos", "Active", "Actifs"),
     title: T("Viajes de aventura", "Adventure travel", "Voyages d'aventure"),
     desc:  T("Trekking, 4x4, motos y rutas por montaña y desierto.",

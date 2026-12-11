@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import SectionNav from "@/components/SectionNav";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -322,7 +323,7 @@ const SECTIONS = [
       {
         id: "dades-todra",
         cat: { es: "Gargantas · ríos", en: "Gorges · rivers", fr: "Gorges · rivières" },
-        image: IMG.atlasMisty,
+        image: MOROCCO_PHOTOS.dades,
         name: { es: "Dadès y Todra", en: "Dadès & Todra", fr: "Dadès & Todra" },
         blurb: {
           es: "Las dos gargantas más espectaculares del Atlas: paredes verticales de 300 m, palmerales escondidos y la curva infinita de la 'cola de mono' del Dadès.",
@@ -486,7 +487,7 @@ const SECTIONS = [
       {
         id: "sidiali",
         cat: { es: "Medio Atlas · lago", en: "Middle Atlas · lake", fr: "Moyen Atlas · lac" },
-        image: IMG.atlasMisty,
+        image: MOROCCO_PHOTOS.sidiAli,
         name: { es: "Aguelmane Sidi Ali", en: "Aguelmane Sidi Ali", fr: "Aguelmane Sidi Ali" },
         blurb: {
           es: "Lago volcánico del Medio Atlas a 2 100 m. Macacos berberiscos en el cedral, nieblas matinales sobre el agua negra, pastores transhumantes.",

@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect } from "react";
 import { BestMonthButton } from "@/components/BestMonthFab";
 import EditableImage from "@/components/EditableImage";
@@ -31,7 +32,7 @@ const TRIP_TYPES = [
     id: "aventura",
     icon: "Compass",
     accent: "#C16542",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.merzougaQuad,
     title: { es: "Viaje de aventura", en: "Adventure trip", fr: "Voyage d'aventure" },
     body: {
       es: "Si eres un explorador, este es tu viaje. Descubre nómadas que todavía viven en cuevas en el Alto Atlas, poblados perdidos entre las dunas del Erg Chebbi, canteras de fósiles, gargantas inmensas y mercados ancestrales. Una experiencia diseñada para quienes buscan aventura, autenticidad y paisajes extremos.",
@@ -43,7 +44,7 @@ const TRIP_TYPES = [
     id: "pareja",
     icon: "Heart",
     accent: "#D4A373",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.bivouac,
     title: { es: "Viaje en pareja", en: "Couples journey", fr: "Voyage en couple" },
     body: {
       es: "Una cena romántica bajo un cielo lleno de estrellas. Un hammam en pareja para relajarse, un té a la menta mientras contempláis la puesta de sol y cientos de momentos mágicos que convertirán vuestro viaje en una experiencia inolvidable.",
@@ -566,7 +567,7 @@ export default function ViajesAMedidaPage() {
   return (
     <div data-testid="bespoke-page">
       <JourneyHero
-        image="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85"
+        image={MOROCCO_PHOTOS.aitBenHaddou}
         eyebrow={t.hero.eyebrow}
         place={t.hero.place}
         title={t.hero.title}

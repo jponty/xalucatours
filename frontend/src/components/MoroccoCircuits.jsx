@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -59,7 +60,7 @@ const DETAILS = {
              es: "Cuatro noches de Marrakech a un vivac en el desierto — Marruecos esencial." },
   },
   adventure: {
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.antiAtlas,
     blurb: { en: "4x4 expeditions, summit pushes on Toubkal, and lost trails of the Anti-Atlas.",
              fr: "Expéditions 4x4, ascensions du Toubkal et sentiers perdus de l'Anti-Atlas.",
              es: "Expediciones en 4x4, ascensiones al Toubkal y senderos perdidos del Antiatlas." },

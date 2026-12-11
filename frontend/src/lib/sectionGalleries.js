@@ -1,8 +1,10 @@
 // Editorial gallery image sets per regional/landing page section.
 // Each set contains curated images themed to the surrounding EditorialBlock.
 import { NORTH_HUB_IMAGES } from "./northHubImages";
+import { MOROCCO_PHOTOS } from "./moroccoPhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
+const MINT_TEA = T("Té a la menta marroquí", "Moroccan mint tea", "Thé à la menthe marocain");
 const U = (id, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 
@@ -24,7 +26,7 @@ export const SUR_GALLERIES = [
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Aït Benhaddou al amanecer", "Aït Benhaddou at dawn", "Aït Benhaddou à l'aube") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Adobe del Valle del Drâa", "Drâa Valley adobe", "Pisé de la vallée du Drâa") },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Kasbah de Taourirt · Ouarzazate", "Taourirt Kasbah · Ouarzazate", "Kasbah Taourirt · Ouarzazate") },
-      { src: U("photo-1469474968028-56623f02e42e"), caption: T("Palmeral del sur", "Southern palm grove", "Palmeraie du sud") },
+      { src: MOROCCO_PHOTOS.ziz, caption: T("Palmeral del sur", "Southern palm grove", "Palmeraie du sud") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Mujer imazighen tejiendo", "Imazighen woman weaving", "Femme imazighen tissant") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Gargantas del Dades", "Dades Gorges", "Gorges du Dadès") },
     ],
@@ -43,7 +45,7 @@ export const SUR_GALLERIES = [
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Camino entre dunas del Erg Chebbi", "Path through the Erg Chebbi dunes", "Sentier entre les dunes de l'Erg Chebbi") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Bivouac al atardecer", "Bivouac at sunset", "Bivouac au crépuscule") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Caravana de dromedarios", "Camel caravan", "Caravane de dromadaires") },
-      { src: U("photo-1469474968028-56623f02e42e"), caption: T("Té a la menta en el desierto", "Mint tea in the desert", "Thé à la menthe dans le désert") },
+      { src: MOROCCO_PHOTOS.tea, caption: MINT_TEA },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Khamlia · pueblo gnaoua", "Khamlia · Gnawa village", "Khamlia · village gnaoua") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Atardecer sobre el Sáhara", "Sunset over the Sahara", "Crépuscule sur le Sahara") },
     ],
@@ -60,7 +62,7 @@ export const SUR_GALLERIES = [
     accent: "#D97742",
     images: [
       { src: U("photo-1547234935-80c7145ec969"), caption: T("Marrakech · ciudad roja", "Marrakech · the red city", "Marrakech · la ville rouge") },
-      { src: U("photo-1469474968028-56623f02e42e"), caption: T("Alto Atlas · pueblos imazighen", "High Atlas · Imazighen villages", "Haut Atlas · villages imazighen") },
+      { src: MOROCCO_PHOTOS.imlil, caption: T("Valle del Alto Atlas", "High Atlas valley", "Vallée du Haut Atlas") },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra") },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Dunas del Sáhara", "Sahara dunes", "Dunes du Sahara") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Oasis de Skoura", "Skoura oasis", "Oasis de Skoura") },
@@ -78,7 +80,7 @@ export const SUR_GALLERIES = [
     ),
     accent: "#5A7F9C",
     images: [
-      { src: U("photo-1469474968028-56623f02e42e"), caption: T("Jemaa el-Fna al atardecer", "Jemaa el-Fna at sunset", "Jemaa el-Fna au coucher du soleil") },
+      { src: MOROCCO_PHOTOS.jemaa, caption: T("Plaza Jemaa el-Fna, Marrakech", "Jemaa el-Fna square, Marrakech", "Place Jemaa el-Fna, Marrakech") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Essaouira · murallas portuguesas", "Essaouira · Portuguese ramparts", "Essaouira · remparts portugais") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Especias en el zoco de Marrakech", "Spices in the Marrakech souk", "Épices dans le souk de Marrakech") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Palmeral de Marrakech", "Marrakech palm grove", "Palmeraie de Marrakech") },
@@ -107,7 +109,7 @@ export const MARRUECOS_GALLERIES = [
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Cedros gigantes del Medio Atlas", "Giant cedars of the Middle Atlas", "Cèdres géants du Moyen Atlas") },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Erg Chebbi · mar de dunas", "Erg Chebbi · sea of dunes", "Erg Chebbi · mer de dunes") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Aït Benhaddou · UNESCO", "Aït Benhaddou · UNESCO", "Aït Benhaddou · UNESCO") },
-      { src: U("photo-1469474968028-56623f02e42e"), caption: T("Tizi n'Tichka · paso del Alto Atlas", "Tizi n'Tichka · High Atlas pass", "Tizi n'Tichka · col du Haut Atlas") },
+      { src: MOROCCO_PHOTOS.tizi, caption: T("Tizi n'Tichka · paso del Alto Atlas", "Tizi n'Tichka · High Atlas pass", "Tizi n'Tichka · col du Haut Atlas") },
       { src: U("photo-1547234935-80c7145ec969"), caption: T("Marrakech · ciudad roja", "Marrakech · the red city", "Marrakech · la ville rouge") },
     ],
   },
@@ -176,7 +178,7 @@ export const ESCAPADAS_GALLERIES = [
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Bivouac bajo las estrellas", "Bivouac under the stars", "Bivouac sous les étoiles") },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Caravana de dromedarios", "Camel caravan", "Caravane de dromadaires") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Khamlia · ritmos gnaoua", "Khamlia · Gnawa rhythms", "Khamlia · rythmes gnaoua") },
-      { src: U("photo-1469474968028-56623f02e42e"), caption: T("Té a la menta entre dunas", "Mint tea among the dunes", "Thé à la menthe au cœur des dunes") },
+      { src: MOROCCO_PHOTOS.tea, caption: MINT_TEA },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Atardecer sahariano", "Saharan sunset", "Crépuscule saharien") },
     ],
   },
@@ -191,7 +193,7 @@ export const ESCAPADAS_GALLERIES = [
     ),
     accent: "#5A6B4F",
     images: [
-      { src: U("photo-1469474968028-56623f02e42e"), caption: T("Alto Atlas · panorámica", "High Atlas · panoramic view", "Haut Atlas · panoramique") },
+      { src: MOROCCO_PHOTOS.imlil, caption: T("Alto Atlas · panorámica", "High Atlas · panoramic view", "Haut Atlas · panoramique") },
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Pueblos bereberes", "Berber villages", "Villages berbères") },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Mercado de montaña", "Mountain market", "Marché de montagne") },
@@ -253,7 +255,7 @@ export const ESCAPADAS_GALLERIES = [
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Tetuán · medina andalusí", "Tetouan · Andalusian medina", "Tétouan · médina andalouse") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Costa atlántica", "Atlantic coast", "Côte atlantique") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Grutas de Hércules", "Caves of Hercules", "Grottes d'Hercule") },
-      { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Té a la menta sobre el estrecho", "Mint tea over the strait", "Thé à la menthe sur le détroit") },
+      { src: MOROCCO_PHOTOS.tea, caption: MINT_TEA },
     ],
   },
 ];

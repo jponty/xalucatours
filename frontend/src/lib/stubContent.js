@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Trilingual placeholder copy for menu destinations using the StubPage template.
 
 export const STUB_CONTENT = {
@@ -64,7 +65,7 @@ export const STUB_CONTENT = {
                 fr: "Découvrez des villes bleues et blanches, des médinas historiques, des fortifications et des paysages méditerranéens." },
   },
   tourAdventure: {
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+    image: MOROCCO_PHOTOS.merzougaQuad,
     overline: { es: "Aventura", en: "Adventure", fr: "Aventure" },
     title:    { es: "Viajes de aventura por Marruecos.",
                 en: "Adventure tours across Morocco.",
@@ -125,7 +126,7 @@ export const STUB_CONTENT = {
                 fr: "Montagnes légendaires, déserts infinis, cités impériales, médinas anciennes, côtes atlantiques et oasis de palmiers. Nous vous aidons à choisir ce qui est essentiel pour vous." },
   },
   events: {
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=85",
+    image: MOROCCO_PHOTOS.bivouac,
     overline: { es: "Incentivos", en: "Incentives", fr: "Incentives" },
     title:    { es: "Eventos corporativos & viajes de incentivo.",
                 en: "Corporate events & incentive trips.",

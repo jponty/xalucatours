@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Per-landmark editorial story cards displayed in a carousel below the
 // daily interactive map when the user selects a landmark (either on the map
 // or on the side list).
@@ -11,7 +12,7 @@ const T = (es, en, fr) => ({ es, en, fr });
 
 const IMG = {
   atlas:    "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1200&q=85",
-  dunes:    "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=85",
+  dunes:    MOROCCO_PHOTOS.ergChebbi,
   desert:   "https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=1200&q=85",
   hotel:    "https://images.unsplash.com/photo-1559925523-10de9e23cf90?auto=format&fit=crop&w=1200&q=85",
   rose:     "https://images.unsplash.com/photo-1519594445471-0e5f86b3fb09?auto=format&fit=crop&w=1200&q=85",

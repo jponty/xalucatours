@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Curated trip lists for the homepage category carousels.
 // Each trip card includes everything needed to render: image, title,
 // duration, route, summary, tag and destination route id.
@@ -11,7 +12,7 @@ export const SOUTH_TRIPS = [
   {
     id: "atlas-desierto-6n",
     routeId: "tourAtlasDesierto67",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=85",
+    image: MOROCCO_PHOTOS.dades,
     duration: T("6 noches · 7 días", "6 nights · 7 days", "6 nuits · 7 jours"),
     title: T("Ouarzazate · Atlas · Erg Chebbi",
              "Ouarzazate · Atlas · Erg Chebbi",

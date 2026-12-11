@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Lightweight intro pages for each /viajes/escapadas/* destination.
 // Editorial: hero image · eyebrow · cinematic title · regional description ·
 // quick info card · contact CTA. Designed to be enriched with day-by-day
@@ -8,7 +9,7 @@ const T = (es, en, fr) => ({ es, en, fr });
 export const ESCAPADA_DESIERTO_34 = {
   routeId: "tourEscapadaDesierto34",
   hero: {
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85",
+    image: MOROCCO_PHOTOS.ergChebbi,
     eyebrow: T("Escapadas por Marruecos", "Morocco short escapes", "Escapades au Maroc"),
     title: T(
       "Escápate al desierto de Marruecos.",

@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 // Adventure experiences + editorial + brand pillars for /viajes/aventura.
 // Focus: enduro, trekking, 4x4, bivouacs, oasis, nomad life, Dakar experience.
 
@@ -9,7 +10,7 @@ export const AVENTURA_EXPERIENCES = [
     level: { es: "Intenso · piloto experimentado", en: "Intense · experienced rider", fr: "Intense · pilote expérimenté" },
     duration: { es: "5 – 8 días", en: "5 – 8 days", fr: "5 – 8 jours" },
     type: { es: "Moto enduro", en: "Enduro motorcycle", fr: "Moto enduro" },
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.enduro,
     title: { es: "Enduro por el desierto",        en: "Desert enduro",            fr: "Enduro dans le désert" },
     blurb: {
       es: "Pilotar una enduro entre dunas y pistas infinitas del Sahara — velocidad, silencio e inmensidad.",
@@ -99,7 +100,7 @@ export const AVENTURA_EXPERIENCES = [
     level: { es: "Premium · confort en el desierto", en: "Premium · desert comfort", fr: "Premium · confort au désert" },
     duration: { es: "1 – 3 noches", en: "1 – 3 nights", fr: "1 – 3 nuits" },
     type: { es: "Glamping desierto", en: "Desert glamping", fr: "Glamping désert" },
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.bivouac,
     title: { es: "Campamentos en dunas", en: "Dune camps", fr: "Campements sur dunes" },
     blurb: {
       es: "Tiendas privadas con cama king, baño completo y cena cinco estrellas en el corazón de Erg Chigaga.",
@@ -114,7 +115,7 @@ export const AVENTURA_EXPERIENCES = [
     level: { es: "Extremo · piloto avanzado", en: "Extreme · advanced rider", fr: "Extrême · pilote avancé" },
     duration: { es: "7 – 10 días", en: "7 – 10 days", fr: "7 – 10 jours" },
     type: { es: "Rally raid", en: "Rally raid", fr: "Rallye raid" },
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1800&q=85",
+    image: MOROCCO_PHOTOS.rally,
     title: { es: "Aventura Dakar Experience", en: "Dakar Experience adventure", fr: "Aventure Dakar Experience" },
     blurb: {
       es: "Réplica de tramos míticos del Dakar marroquí: navegación con roadbook, asistencia mecánica y bivouac.",
@@ -150,7 +151,7 @@ export const AVENTURA_EDITORIAL = [
   },
   {
     id: "enduro-marruecos",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2200&q=85",
+    image: MOROCCO_PHOTOS.enduro,
     eyebrow: { es: "Viajes de aventura por Marruecos", en: "Adventure journeys in Morocco", fr: "Voyages d'aventure au Maroc" },
     title: { es: "Enduro por Marruecos", en: "Enduro across Morocco", fr: "Enduro à travers le Maroc" },
     body: {

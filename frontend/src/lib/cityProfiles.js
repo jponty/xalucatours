@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    cityProfiles.js
    ----
@@ -43,7 +44,7 @@ const IMG = {
   tetuan:        BANK.medinaPeople,     // UNESCO medina street life
   rabat:         BANK.kasbahGate,       // Udayas-style gate
   casablanca:    BANK.atlasSnowy,       // Hassan II mosque-like silhouette
-  akchour:       BANK.atlasMisty,       // Rif mountains
+  akchour:       MOROCCO_PHOTOS.akchour,       // Rif mountains
   // Imperial cities — fez tannery, meknes ramparts, volubilis ruins
   fez:           BANK.medinaPeople,     // labyrinthine medina
   fezTannery:    BANK.marketBaskets,    // craft workshops vibe
@@ -57,7 +58,7 @@ const IMG = {
   essaouira:     BANK.essaouiraPort,    // fishing boats sunset
   // Atlas
   atlas:         BANK.atlasSnowy,       // snowy peaks + city
-  ifrane:        BANK.atlasMisty,       // mountain town
+  ifrane:        MOROCCO_PHOTOS.ifrane,       // mountain town
   sidiali:       BANK.atlasValley,      // high-altitude valley
   imlil:         BANK.atlasVillage,     // Berber village
   mgoun:         BANK.desertWoman,      // remote massif feel
@@ -66,11 +67,11 @@ const IMG = {
   aitben:        BANK.kasbahGate,       // ksar adobe gate
   skoura:        BANK.atlasValley,      // palmeral aerial
   dades:         BANK.dunesRocky,       // red gorge rock
-  todra:         BANK.atlasMisty,       // canyon walls
+  todra:         MOROCCO_PHOTOS.todra,       // canyon walls
   draa:          BANK.riadInterior,     // palm grove + adobe
   // Sahara axis
   erfoud:        BANK.kasbahArch,       // desert kasbah hotel
-  errachidia:    BANK.atlasMisty,       // Ziz oasis aerial
+  errachidia:    MOROCCO_PHOTOS.ziz,       // Ziz oasis aerial
   rissani:       BANK.marketBaskets,    // caravan market
   khamlia:       BANK.desertWoman,      // Saharan village life
   dunes:         BANK.dunes,            // golden Erg Chebbi

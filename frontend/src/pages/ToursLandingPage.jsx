@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import SectionNav from "@/components/SectionNav";
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -45,7 +46,7 @@ const Hero = ({ t }) => (
   >
     <EditableImage
       slot="viajes.hero.bg"
-      fallback="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85"
+      fallback={MOROCCO_PHOTOS.aitBenHaddou}
       alt=""
       priority
       aspectRatio="16/9"

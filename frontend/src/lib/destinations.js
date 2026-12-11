@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    destinations.js — data catalogue for "Qué ver en Marruecos"
    ----
@@ -172,7 +173,7 @@ export const DESTINATIONS = [
     id: "todra",
     name: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra"),
     category: "naturaleza",
-    image: BANK.atlasMisty,
+    image: MOROCCO_PHOTOS.todra,
     description: T(
       "Paredes calizas de 300 m que se cierran sobre un río cristalino: el cañón más espectacular del sur, paraíso de escaladores y bereberes.",
       "300-metre limestone walls closing over a crystal stream: the south's most spectacular canyon, paradise for climbers and Berbers.",
@@ -271,7 +272,7 @@ export const DESTINATIONS = [
     id: "tafraoute",
     name: T("Tafraoute", "Tafraoute", "Tafraoute"),
     category: "montana",
-    image: BANK.atlasMisty,
+    image: MOROCCO_PHOTOS.tafraoute,
     description: T(
       "Corazón del Anti-Atlas bereber: rocas pintadas de azul por el artista Verame, palmerales y senderos entre las almendras en flor.",
       "Heart of the Berber Anti-Atlas: rocks painted blue by the artist Verame, palm groves and trails through almond blossom.",
@@ -299,7 +300,7 @@ export const DESTINATIONS = [
     id: "ouzoud",
     name: T("Cascadas de Ouzoud", "Ouzoud waterfalls", "Cascades d'Ouzoud"),
     category: "naturaleza",
-    image: BANK.atlasMisty,
+    image: MOROCCO_PHOTOS.ouzoud,
     description: T(
       "Tres saltos de 110 m envueltos en arco iris perpetuo y monos macacos saltando entre olivos: la escapada verde del Atlas.",
       "Three 110-metre falls wrapped in perpetual rainbow and Barbary macaques leaping between olive trees: the Atlas's green escape.",

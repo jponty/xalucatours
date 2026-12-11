@@ -31,22 +31,20 @@ export const tripImages = (routeId, program, catalogue, manifest, options = {}) 
   const namespace = namespaceForRouteId(routeId);
   const isNewYear = routeId === NEW_YEAR_ROUTE_ID;
   const days = isNewYear ? FIN_DE_ANO_ITINERARY : (program?.days || []);
-  const slotUrl = (key) => slots.get(key)?.url || null;
-  const imageIdentity = (url) => isNewYear ? galleryPhotoIdentity(url) : url;
+  const slotUrl = (key) => slots.get(key)?.cleared ? null : slots.get(key)?.url || null;
   const images = [];
   const seen = new Set();
   const add = (value) => {
     const raw = typeof value === "string" ? value : value?.url;
     const url = resolveGalleryUrl(raw);
-    const identity = imageIdentity(url);
+    const identity = galleryPhotoIdentity(url);
     if (!identity || seen.has(identity)) return;
     seen.add(identity);
     images.push(url);
   };
 
   const savedHero = resolveImageSlot(isNewYear ? "findeano.hero.bg" : tripHeroSlot(routeId), key => slots.get(key));
-  add(((!isNewYear || !savedHero?.cleared) && savedHero?.url)
-    || (isNewYear ? NEW_YEAR_COVER : tripHeroImage(routeId) || catalogue?.image));
+  add((!savedHero?.cleared && savedHero?.url) || (isNewYear ? NEW_YEAR_COVER : tripHeroImage(routeId) || catalogue?.image));
 
   const candidatesByDay = days.map((day, dayIndex) => {
     const legacyBase = `${namespace}.day.${day.id}`;
@@ -68,7 +66,7 @@ export const tripImages = (routeId, program, catalogue, manifest, options = {}) 
     // carousel before later days have had a chance to appear.
     candidatesByDay.forEach((candidates) => {
       const representative = candidates.find((candidate) => {
-        const identity = imageIdentity(resolveGalleryUrl(candidate));
+        const identity = galleryPhotoIdentity(resolveGalleryUrl(candidate));
         return identity && !seen.has(identity);
       }) || candidates[0];
       add(representative);

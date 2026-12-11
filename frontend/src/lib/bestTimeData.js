@@ -1,3 +1,4 @@
+import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 /* ============================================================
    bestTimeData.js
    ----
@@ -125,7 +126,7 @@ export const SEASONS = [
       en: "7 days — Marrakech, Imlil, Essaouira and the Atlantic.",
       fr: "7 jours — Marrakech, Imlil, Essaouira et l'Atlantique.",
     },
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2400&q=85",
+    image: MOROCCO_PHOTOS.tizi,
   },
   {
     id: "autumn",
@@ -135,7 +136,7 @@ export const SEASONS = [
     recommended: [
       { route: "tourFezRak78", image: IMG.kasbahArch, duration: { es: "7 noches · 8 días", en: "7 nights · 8 days", fr: "7 nuits · 8 jours" }, region: { es: "Gran Sur", en: "Grand South", fr: "Grand Sud" }, label: { es: "Gran ruta Fez – Marrakech", en: "Grand route Fez – Marrakech", fr: "Grande route Fès – Marrakech" }, desc: { es: "La gran travesía de norte a sur con la mejor luz del año.", en: "The great north-to-south crossing with the year's best light.", fr: "La grande traversée nord-sud avec la plus belle lumière de l'année." } },
       { route: "tourMarrakechErg67", image: IMG.dunes, duration: { es: "6 noches · 7 días", en: "6 nights · 7 days", fr: "6 nuits · 7 jours" }, region: { es: "Sur · Sáhara", en: "South · Sahara", fr: "Sud · Sahara" }, label: { es: "Marrakech – Erg Chebbi", en: "Marrakech – Erg Chebbi", fr: "Marrakech – Erg Chebbi" }, desc: { es: "Dunas doradas y noches estrelladas en plena temporada del Sáhara.", en: "Golden dunes and starry nights in the peak Sahara season.", fr: "Dunes dorées et nuits étoilées en pleine saison du Sahara." } },
-      { route: "tourAtlasDesierto67", image: IMG.atlasMisty, duration: { es: "6 noches · 7 días", en: "6 nights · 7 days", fr: "6 nuits · 7 jours" }, region: { es: "Atlas y desierto", en: "Atlas & desert", fr: "Atlas & désert" }, label: { es: "Atlas y desierto", en: "Atlas & desert", fr: "Atlas & désert" }, desc: { es: "Montañas del Atlas y dunas en una sola ruta otoñal.", en: "Atlas mountains and dunes in a single autumn route.", fr: "Montagnes de l'Atlas et dunes sur un seul itinéraire d'automne." } },
+      { route: "tourAtlasDesierto67", image: MOROCCO_PHOTOS.dades, duration: { es: "6 noches · 7 días", en: "6 nights · 7 days", fr: "6 nuits · 7 jours" }, region: { es: "Atlas y desierto", en: "Atlas & desert", fr: "Atlas & désert" }, label: { es: "Atlas y desierto", en: "Atlas & desert", fr: "Atlas & désert" }, desc: { es: "Montañas del Atlas y dunas en una sola ruta otoñal.", en: "Atlas mountains and dunes in a single autumn route.", fr: "Montagnes de l'Atlas et dunes sur un seul itinéraire d'automne." } },
     ],
     title: { es: "Otoño. La temporada dorada del Sáhara.", en: "Autumn. The Sahara's golden season.", fr: "Automne. La saison dorée du Sahara." },
     weather: {
