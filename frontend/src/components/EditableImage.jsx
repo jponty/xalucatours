@@ -155,11 +155,12 @@ const ratioLabel = (ratio) => {
 };
 
 /* Empty / failed state — warm neutral box, never black. */
-const EmptyState = ({ className, aspectRatio, alt, slot }) => (
+const EmptyState = ({ className, aspectRatio, alt, slot, decorative }) => (
   <div
     className={`${className} flex items-center justify-center bg-[#EDE5D5]`}
     style={aspectRatio ? { aspectRatio: parseRatio(aspectRatio) } : undefined}
-    aria-label={alt || "Imagen sin definir"}
+    aria-hidden={decorative || undefined}
+    aria-label={decorative ? undefined : (alt || "Imagen sin definir")}
     data-cms-image-slot={slot || undefined}
     data-cms-alt={alt || undefined}
   >
@@ -183,7 +184,7 @@ const EmptyState = ({ className, aspectRatio, alt, slot }) => (
      lib/imageUrl for Unsplash / Pexels / our /api/files proxy.
    • Falls back to the code default ONLY if the real image errors.
 ------------------------------------------------------------ */
-const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgProps, aspectRatio, slot, priority, sizes, ready }) => {
+const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgProps, aspectRatio, slot, priority, sizes, ready, decorative }) => {
   const resolved = resolveUrl(url);
   const resolvedFallback = resolveUrl(fallback);
 
@@ -237,7 +238,8 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
         className={`${className} cms-skeleton`}
         style={ratioStyle}
         aria-busy="true"
-        aria-label={alt || "Cargando imagen"}
+        aria-hidden={decorative || undefined}
+        aria-label={decorative ? undefined : (alt || "Cargando imagen")}
         data-cms-image-slot={slot || undefined}
         data-cms-alt={alt || undefined}
       />
@@ -246,7 +248,7 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
 
   // 2) Ready but no image to show (cleared / no fallback) or every src failed.
   if (!currentSrc || failed) {
-    return <EmptyState className={className} aspectRatio={aspectRatio} alt={alt} slot={slot} />;
+    return <EmptyState className={className} aspectRatio={aspectRatio} alt={alt} slot={slot} decorative={decorative} />;
   }
 
   const handleLoad = () => {
@@ -288,7 +290,7 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
       src={finalSrc}
       srcSet={finalSrcSet}
       sizes={finalSizes}
-      alt={imageAlt}
+      alt={decorative ? "" : imageAlt}
       className={`${className} cms-img-fade${skeletonClass}`}
       style={{ ...ratioStyle, ...blurStyle }}
       onLoad={handleLoad}
@@ -314,6 +316,7 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
  *   fallback      optional default URL when slot has no saved image
  *   supersedes    specific retired sources that should use the current fallback
  *   alt           default alt text
+ *   decorative    expose an empty alt without changing the saved editor alt
  *   className     forwarded to <img>
  *   imgProps      extra <img> attributes
  *   aspectRatio   target ratio for the cropper (e.g. "16/9", "4/5", 1, 1.77)
@@ -337,6 +340,7 @@ export const EditableImage = ({
   fallback: defaultFallback,
   supersedes: supersededSources,
   alt = "",
+  decorative = false,
   describeSource,
   className = "",
   imgProps = {},
@@ -509,6 +513,7 @@ export const EditableImage = ({
           ? (src) => (galleryPhotoIdentity(src) === galleryPhotoIdentity(reviewed.src) ? pick(reviewed.alt, lang) : describeSource?.(src, lang))
           : describeSource}
         lang={lang}
+        decorative={decorative}
         className={className}
         imgProps={imgProps}
         aspectRatio={aspectRatio}

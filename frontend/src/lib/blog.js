@@ -6,6 +6,16 @@ import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
    estructurado en bloques (h2, p, list, quote, callout).
 ============================================================ */
 import { IMG } from "./imageBank";
+import { BLOG_RALLY_COVER, BLOG_SAHARA_CTA_PHOTO } from "./blogPhotos";
+
+const SAHARA_COVER = {
+  src: "https://vcznwmkvphvkpkucciyw.supabase.co/storage/v1/object/public/xaluca/xaluca/library/pexels_37441710_9c6b3110.jpg",
+  alt: {
+    es: "Dunas onduladas bajo un cielo con nubes",
+    en: "Rolling sand dunes beneath scattered clouds",
+    fr: "Dunes ondulantes sous un ciel parsemé de nuages",
+  },
+};
 
 export const CATEGORIES = [
   { id: "all",         label: { es: "Todos",          en: "All",            fr: "Tous" } },
@@ -27,13 +37,15 @@ export const POSTS = [
     id: "sahara-desde-marrakech",
     slug: "viajes-desierto-sahara-desde-marrakech",
     category: "desierto",
-    cover: "https://vcznwmkvphvkpkucciyw.supabase.co/storage/v1/object/public/xaluca/xaluca/library/pexels_37441710_9c6b3110.jpg",
+    cover: SAHARA_COVER.src,
+    coverPhoto: SAHARA_COVER,
     readingTime: 12,
     publishedAt: "2026-11-18",
     author: "Equipo Xaluca",
     keywords: ["viaje al desierto del Sahara desde Marrakech", "Merzouga desde Marrakech", "Zagora desde Marrakech", "Agafay", "Erg Chebbi"],
     cta: {
       route: "tourMarrakechErgHub",
+      background: BLOG_SAHARA_CTA_PHOTO,
       eyebrow: { es: "Planifica tu ruta", en: "Plan your route", fr: "Planifiez votre itinéraire" },
       title: { es: "De Marrakech a Erg Chebbi", en: "From Marrakech to Erg Chebbi", fr: "De Marrakech à Erg Chebbi" },
       body: { es: "Explora los programas reales y elige el ritmo que encaja con tus días.", en: "Explore the available itineraries and find the pace that suits your trip.", fr: "Découvrez les itinéraires disponibles et choisissez votre rythme." },
@@ -228,7 +240,8 @@ export const POSTS = [
     id: "titan-desert-marruecos",
     slug: "titan-desert-bikepacking-marruecos",
     category: "eventos",
-    cover: IMG.dunesRocky,
+    cover: BLOG_RALLY_COVER.src,
+    coverPhoto: BLOG_RALLY_COVER,
     readingTime: 6,
     publishedAt: "2026-02-04",
     author: "Equipo Xaluca",

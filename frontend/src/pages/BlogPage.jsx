@@ -8,12 +8,14 @@ import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { pathFor } from "@/lib/routes";
 import { POSTS, CATEGORIES, getPostBySlug, getPostsByCategory } from "@/lib/blog";
 import { banner } from "@/lib/imageBank";
-import EditableImage from "@/components/EditableImage";
-import { SlotScope } from "@/components/slotScope";
+import EditableImage, { useImageSlotValue } from "@/components/EditableImage";
+import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import SeoHead from "@/components/SeoHead";
 import SaharaMarrakechArticle from "@/pages/SaharaMarrakechArticle";
 import SafeArticleHtml from "@/components/SafeArticleHtml";
 import { fetchRankspotPost, fetchRankspotPosts } from "@/lib/rankspotBlog";
+import { blogCoverSlot, describeBlogCover, isBlogCoverActive } from "@/lib/blogPhotos";
+import { canonicalUrl } from "@/lib/siteConfig";
 
 const COPY = {
   breadcrumb: { es: "Inicio",  en: "Home",  fr: "Accueil" },
@@ -79,7 +81,7 @@ const Hero = ({ lang, postTitle }) => (
     <EditableImage
       slot="blog.hero"
       fallback={banner("camelCaravan", 2400)}
-      alt=""
+      decorative
       aspectRatio="auto"
       imgProps={{ loading: "eager" }}
       className="ken-burns absolute inset-0 w-full h-full object-cover opacity-40"
@@ -110,23 +112,47 @@ const Hero = ({ lang, postTitle }) => (
   </section>
 );
 
+const BlogCoverImage = ({ post, className, decorative = false }) => {
+  const slot = blogCoverSlot(post.slug);
+  const photo = post.coverPhoto;
+  const saved = useImageSlotValue(photo?.focusClass ? slot : null);
+  const focusClass = isBlogCoverActive(photo, saved) ? photo.focusClass : null;
+  return <EditableImage
+    slot={slot}
+    fallback={post.cover}
+    decorative={decorative}
+    describeSource={decorative ? undefined : (src, lang) => describeBlogCover(post, src, lang)}
+    aspectRatio="auto"
+    imgProps={{ loading: decorative ? "lazy" : "eager" }}
+    className={`${className}${focusClass ? ` ${focusClass}` : ""}`}
+  />;
+};
+
+const BlogCoverCredit = ({ post, lang }) => {
+  const photo = post.coverPhoto;
+  const saved = useImageSlotValue(photo?.credit ? blogCoverSlot(post.slug) : null);
+  if (!photo?.credit || !isBlogCoverActive(photo, saved)) return null;
+  return (
+    <p className="mt-5 text-xs text-[#FDFBF7]/80" data-testid="blog-cover-credit">
+      {pick(photo.caption, lang)}
+      <VerifiedPlacePhotoCredit credit={photo.credit} lang={lang} />
+    </p>
+  );
+};
+
 const PostCard = ({ post, lang, featured = false }) => {
   const cat = CATEGORIES.find((c) => c.id === post.category);
   const categoryName = cat ? pick(cat.label, lang) : post.categoryLabel;
   return (
-    <SlotScope id={post.slug}>
       <Link
         to={pathFor(lang, "blog") + "/" + post.slug}
         data-testid={`blog-card-${post.slug}`}
         className={`group flex flex-col bg-[#FDFBF7] border border-[#2C2621]/10 hover:border-[#2C2621]/30 transition-colors duration-300 overflow-hidden ${featured ? "md:col-span-2 md:flex-row" : ""}`}
       >
         <div className={`relative overflow-hidden bg-[#1A1513] ${featured ? "md:w-1/2 aspect-[4/3] md:aspect-auto" : "aspect-[4/3]"}`}>
-          <EditableImage
-            name="cover"
-            fallback={post.cover}
-            alt={pick(post.title, lang)}
-            aspectRatio="auto"
-            imgProps={{ loading: "lazy" }}
+          <BlogCoverImage
+            post={post}
+            decorative
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A1513]/40 to-transparent pointer-events-none" />
@@ -156,7 +182,6 @@ const PostCard = ({ post, lang, featured = false }) => {
           </span>
         </div>
       </Link>
-    </SlotScope>
   );
 };
 
@@ -382,7 +407,7 @@ export function BlogPostPage() {
   }
 
   const cat = CATEGORIES.find((c) => c.id === post.category);
-  const related = POSTS.filter((p) => p.id !== post.id && p.category === post.category).slice(0, 2);
+  const related = POSTS.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 2);
 
   // ---------- SEO ----------
   const origin = typeof window !== "undefined" ? window.location.origin : "";
@@ -395,7 +420,7 @@ export function BlogPostPage() {
     "@type": "Article",
     headline: pick(post.title, lang),
     description: seoDesc,
-    image: [post.cover],
+    image: [post.cover.startsWith("/") ? canonicalUrl(post.cover) : post.cover],
     inLanguage: lang,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
@@ -426,7 +451,7 @@ export function BlogPostPage() {
   };
 
   return (
-    <div data-testid={`blog-post-${post.slug}`} className="bg-[#FDFBF7]">
+    <div key={post.slug} data-testid={`blog-post-${post.slug}`} className="bg-[#FDFBF7]">
       <SeoHead
         title={seoTitle}
         description={seoDesc}
@@ -438,16 +463,8 @@ export function BlogPostPage() {
       />
       {/* Hero */}
       <section className="relative w-full bg-[#1A1513] overflow-hidden pt-[112px] md:pt-[132px]">
-        {/* Page namespace already resolves to `blog.<slug>`, so no SlotScope
-            wrapper is needed here — that would duplicate the slug segment.
-            Sharing slot id with the listing card means the cover is edited
-            in one place and used in both the index and the article. */}
-        <EditableImage
-          name="cover"
-          fallback={post.cover}
-          alt={pick(post.title, lang)}
-          aspectRatio="auto"
-          imgProps={{ loading: "eager" }}
+        <BlogCoverImage
+          post={post}
           className="ken-burns absolute inset-0 w-full h-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1A1513] via-[#1A1513]/75 to-[#1A1513]/40 pointer-events-none" />
@@ -470,6 +487,7 @@ export function BlogPostPage() {
           <p className="fade-up fade-up-delay-1 mt-6 text-base md:text-lg text-[#FDFBF7]/85 leading-relaxed max-w-2xl">
             {pick(post.excerpt, lang)}
           </p>
+          <BlogCoverCredit post={post} lang={lang} />
         </div>
       </section>
 
@@ -502,8 +520,8 @@ export function BlogPostPage() {
         >
           <EditableImage
             slot={`blog.${post.slug}.cta-bg`}
-            fallback={post.cover}
-            alt=""
+            fallback={post.cta.background || post.cover}
+            decorative
             aspectRatio="auto"
             imgProps={{ loading: "lazy" }}
             className="absolute inset-0 w-full h-full object-cover opacity-25"

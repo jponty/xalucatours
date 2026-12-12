@@ -1,21 +1,36 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { pathFor } from "@/lib/routes";
+import { pick } from "@/contexts/LanguageContext";
 
 const PEXELS = {
-  ergChebbi: "https://vcznwmkvphvkpkucciyw.supabase.co/storage/v1/object/public/xaluca/xaluca/library/pexels_37441710_9c6b3110.jpg",
   agafay: "https://vcznwmkvphvkpkucciyw.supabase.co/storage/v1/object/public/xaluca/xaluca/library/pexels_28076410_074efc20.jpg",
   atlas: "https://vcznwmkvphvkpkucciyw.supabase.co/storage/v1/object/public/xaluca/xaluca/library/pexels_37700545_6baae84d.jpg",
   aitBenHaddou: "https://vcznwmkvphvkpkucciyw.supabase.co/storage/v1/object/public/xaluca/xaluca/library/pexels_29976840_62f4b546.jpg",
 };
 
+const FIGURES = {
+  agafay: {
+    alt: { es: "Un grupo de quads recorre el terreno pedregoso de Agafay", en: "A group of quad bikes crosses Agafay’s stony terrain", fr: "Un groupe de quads traverse le terrain caillouteux d’Agafay" },
+    caption: { es: "Agafay, cerca de Marrakech", en: "Agafay, near Marrakech", fr: "Agafay, près de Marrakech" },
+  },
+  atlas: {
+    alt: { es: "Carretera entre las montañas del Alto Atlas", en: "Road through the High Atlas mountains", fr: "Route entre les montagnes du Haut Atlas" },
+    caption: { es: "Camino por el Atlas", en: "On the road through the Atlas", fr: "En route dans l’Atlas" },
+  },
+  aitBenHaddou: {
+    alt: { es: "Arquitectura de tierra del ksar de Ait Ben Haddou", en: "Earthen architecture of the Ait Ben Haddou ksar", fr: "Architecture en terre du ksar d’Aït Ben Haddou" },
+    caption: "Ait Ben Haddou",
+  },
+};
+
 const H2 = ({ children }) => <h2 className="font-serif-x text-3xl md:text-[36px] leading-[1.12] text-[#2C2621] mt-12 md:mt-16">{children}</h2>;
 const H3 = ({ children }) => <h3 className="font-serif-x text-2xl md:text-[28px] leading-tight text-[#2C2621] mt-9">{children}</h3>;
 const P = ({ children }) => <p className="mt-5 text-base md:text-lg text-[#3F352E] leading-[1.75]">{children}</p>;
-const Figure = ({ src, alt, caption }) => (
+const Figure = ({ photo, lang }) => (
   <figure className="mt-8 overflow-hidden bg-[#F2EBE1]">
-    <img src={src} alt={alt} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover" />
-    {caption && <figcaption className="px-4 py-3 text-xs text-[#5C5248]">{caption}</figcaption>}
+    <img src={PEXELS[photo]} alt={pick(FIGURES[photo].alt, lang)} loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover" />
+    <figcaption className="px-4 py-3 text-xs text-[#5C5248]">{pick(FIGURES[photo].caption, lang)} · Pexels</figcaption>
   </figure>
 );
 const Table = ({ headers, rows }) => (
@@ -38,7 +53,6 @@ export default function SaharaMarrakechArticle({ lang }) {
 
       <H2>¿Qué desierto elegir desde Marrakech?</H2>
       <P>El nombre «desierto de Marrakech» puede referirse a lugares muy distintos. Agafay queda cerca y tiene suelo pedregoso. Una escapada a Zagora te lleva al sur marroquí; Merzouga, a las dunas de Erg Chebbi. Para llegar a las dunas más apartadas de Erg Chigaga hay que continuar desde M’Hamid en 4×4.</P>
-      <Figure src={PEXELS.ergChebbi} alt="Dunas de Erg Chebbi junto a Merzouga" caption="Erg Chebbi, cerca de Merzouga · fotografía de Pexels" />
       <Table headers={["Destino", "Tiempo mínimo desde Marrakech", "Paisaje y experiencia", "Mejor para"]} rows={[
         ["Agafay", "Un día o una noche", "Colinas áridas y campamentos; no son las dunas del Sáhara", "Quien tiene poco tiempo y quiere una cena o noche fuera de la ciudad"],
         ["Zagora", "Dos días", "Palmerales del valle del Draa y campamento en un entorno desértico; dunas menores que Erg Chebbi", "Quien quiere una primera escapada al sur sin sumar más jornadas"],
@@ -60,7 +74,7 @@ export default function SaharaMarrakechArticle({ lang }) {
 
       <H2>Rutas desde Marrakech según los días que tengas</H2>
       <H3>Un día: Agafay, sin prometer una excursión al Sáhara</H3>
-      <Figure src={PEXELS.agafay} alt="Paisaje pedregoso del desierto de Agafay cerca de Marrakech" caption="Agafay, cerca de Marrakech · fotografía de Pexels" />
+      <Figure photo="agafay" lang={lang} />
       <P>En Agafay puedes cambiar el ruido de la medina por una tarde en un campamento, entre lomas de tierra y piedra. Hay planes para comer, cenar o pasar la noche. Para quien solo dispone de un día, es una salida posible; Merzouga requiere varios días.</P>
       <H3>Dos días: Marrakech, Ait Ben Haddou y Zagora</H3>
       <P>La primera jornada cruza el Alto Atlas y deja tiempo para visitar el <strong>ksar de Ait Ben Haddou</strong>. Después, la ruta pasa por Ouarzazate y el valle del Draa hasta Zagora. Al día siguiente regresas a Marrakech, así que pasarás muchas horas en carretera.</P>
@@ -73,13 +87,13 @@ export default function SaharaMarrakechArticle({ lang }) {
       <P>Ese día extra viene bien si viajas en familia, quieres sentarte a contemplar el atardecer en el campamento o te gusta fotografiar las dunas. Antes de salir, conviene tener claro dónde dormirás cada noche.</P>
 
       <H2>Lo que encontrarás entre Marrakech y las dunas</H2>
-      <Figure src={PEXELS.atlas} alt="Carretera entre las montañas del Alto Atlas" caption="Camino por el Atlas · fotografía de Pexels" />
+      <Figure photo="atlas" lang={lang} />
       <P>Desde Marrakech la carretera sube al Alto Atlas. Luego aparecen construcciones de tierra, valles y oasis. <a href="https://whc.unesco.org/en/list/444/" target="_blank" rel="noopener noreferrer" className="text-[#A8533A] underline underline-offset-2"><strong>Ait Ben Haddou</strong></a>, reconocido como Patrimonio Mundial, merece una parada para recorrer su arquitectura de tierra. Ouarzazate suele quedar de paso; si vas a Merzouga, puedes caminar por el valle del Dades y las gargantas del Todra entre tramos de carretera.</P>
       <blockquote className="mt-8 border-l-2 border-[#C16542] pl-5 text-xl italic text-[#2C2621] leading-relaxed">
         «El ksar de Ait Ben Haddou es una síntesis perfecta de la arquitectura de tierra de las regiones presaharianas de Marruecos».
         <cite className="mt-3 block text-xs not-italic text-[#5C5248]">— <a href="https://whc.unesco.org/en/list/444/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Centro del Patrimonio Mundial de la UNESCO</a></cite>
       </blockquote>
-      <Figure src={PEXELS.aitBenHaddou} alt="Arquitectura de tierra del ksar de Ait Ben Haddou" caption="Ait Ben Haddou · fotografía de Pexels" />
+      <Figure photo="aitBenHaddou" lang={lang} />
       <P>En Zagora recorrerás los palmerales del valle del Draa. Al llegar a Merzouga, podrás esperar el cambio de luz sobre Erg Chebbi. Dedica tiempo a pasear por los pueblos: una parada de pocos minutos apenas deja verlos desde la ventanilla.</P>
       <H3>Campamento, dromedarios y actividades</H3>
       <P>Si duermes en jaima, podrás salir a las dunas antes de que el sol caliente la arena. Puedes llegar al campamento en dromedario o en vehículo, según el programa. Algunas rutas también ofrecen caminatas, sandboard o salidas en 4×4; son actividades que pueden contratarse por separado. Para viajar con menores o llegar caminando, pide una opción adaptada a tu grupo.</P>
