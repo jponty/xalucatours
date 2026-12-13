@@ -2,7 +2,6 @@ import { galleryPhotoIdentity } from "./galleryPhotoIdentity";
 
 const root = "viajes.marrakech_essaouira.programa_6n_7d.day.";
 const koutoubia = "/api/files/xaluca/library/unsplash_bzFHhYKdIa0_87f2f7d1.jpg";
-const transferAlt = "Marrakech → Essaouira";
 
 const koutoubiaCopy = {
   caption: { es: "La Kutubía, Marrakech", en: "The Koutoubia, Marrakech", fr: "La Koutoubia, Marrakech" },
@@ -12,6 +11,32 @@ const koutoubiaCopy = {
     fr: "Minaret de la Koutoubia avec une calèche au premier plan",
   },
 };
+
+// Keep the editor's two distinct coastal images; describe what each shows
+// instead of repeating the Spanish itinerary title in every language.
+const retainedPhotos = new Map([
+  [`${root}3.dia-3`, { src: koutoubia, retiredAlt: "Marrakech → Essaouira", ...koutoubiaCopy }],
+  [`${root}5.dia-4`, {
+    src: "/api/files/xaluca/library/pexels_12494695_c03030e9.jpg",
+    retiredAlt: "Día libre en Essaouira",
+    caption: { es: "La fortificación del puerto de Essaouira", en: "Essaouira’s harbour fortifications", fr: "Les fortifications du port d’Essaouira" },
+    alt: {
+      es: "Barcas azules amarradas junto a la torre del puerto de Essaouira",
+      en: "Blue fishing boats moored beside Essaouira’s harbour tower",
+      fr: "Barques de pêche bleues amarrées près de la tour du port d’Essaouira",
+    },
+  }],
+  [`${root}6.dia-6`, {
+    src: "/api/files/xaluca/library/unsplash_ibisQEDxODo_8b72929d.jpg",
+    retiredAlt: "Segundo día libre en Essaouira",
+    caption: { es: "Paseo entre las murallas de Essaouira", en: "A walk along Essaouira’s ramparts", fr: "Promenade le long des remparts d’Essaouira" },
+    alt: {
+      es: "Cestos de mimbre junto a las arcadas de piedra de un paseo de Essaouira",
+      en: "Wicker baskets beside stone arches along a walkway in Essaouira",
+      fr: "Paniers en osier devant les arcades en pierre d’une promenade à Essaouira",
+    },
+  }],
+]);
 
 export const ESSAOUIRA_PORT_PHOTO = {
   src: "/gallery-photos/essaouira-fishing-port.jpg",
@@ -36,11 +61,13 @@ export function marrakechEssaouiraReplacement(key, src) {
 }
 
 export function marrakechEssaouiraPhotoCopy(key, src) {
-  if (key === `${root}3.dia-3` && matches(src, koutoubia)) return koutoubiaCopy;
+  const photo = retainedPhotos.get(key);
+  if (photo && matches(src, photo.src)) return photo;
   if (key === `${root}4.dia-3` && matches(src, ESSAOUIRA_PORT_PHOTO.src)) return ESSAOUIRA_PORT_PHOTO;
   return null;
 }
 
 export function isRetiredMarrakechEssaouiraAlt(key, src, alt) {
-  return key === `${root}3.dia-3` && matches(src, koutoubia) && alt === transferAlt;
+  const photo = retainedPhotos.get(key);
+  return Boolean(photo && alt === photo.retiredAlt && matches(src, photo.src));
 }
