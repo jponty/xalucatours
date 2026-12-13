@@ -3,19 +3,27 @@ import { renderToStaticMarkup } from "react-dom/server";
 import fs from "fs";
 import path from "path";
 import TripPostcards from "./TripPostcards";
+import SectionGallery from "./SectionGallery";
 import IMG from "@/lib/imageBank";
 import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import { getTripPostcards } from "@/lib/programPostcards";
 import { PROGRAM_ESCAPADA_RAK_AGAFAY_34 } from "@/lib/programs/escapadaRakAgafay34";
 import { buildRouteGalleryCells } from "@/lib/routeLandmarks";
 import { ESCAPADAS_POSTCARD_PHOTOS, VERIFIED_EDITOR_PHOTO_COPY, VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
+import { ESCAPADAS_GALLERIES, SUR_GALLERIES } from "@/lib/sectionGalleries";
 
 let mockLanguage = "es";
-jest.mock("./EditableImage", () => ({ useImageSlotValue: () => undefined }));
+const mockSlots = new Map();
+jest.mock("./EditableImage", () => ({
+  __esModule: true,
+  default: ({ fallback, slot, alt }) => <img src={mockSlots.get(slot)?.url || fallback} alt={mockSlots.get(slot)?.alt_i18n?.[mockLanguage] || alt} />,
+  useImageSlotValue: (slot) => mockSlots.get(slot),
+}));
 jest.mock("@/contexts/LanguageContext", () => ({
   pick: (value, lang) => value?.[lang] || value?.es,
   useLanguage: () => ({ lang: mockLanguage }),
 }));
+jest.mock("./ImageContactBubble", () => () => null);
 
 const photos = ESCAPADAS_POSTCARD_PHOTOS;
 const reviewed = [
@@ -47,6 +55,40 @@ test("untargeted postcards keep their original images", () => {
   expect(getTripPostcards("tourEscapadaRakAgafay34")[1].stamp).toBe(IMG.medinaPeople);
   expect(getTripPostcards("tourEscapadaAtlas34")[0].stamp).toBe(MOROCCO_PHOTOS.imlil);
   expect(getTripPostcards("tourEscapadaMarrakech23")[2].stamp).toBe(IMG.riadFountain);
+});
+
+test.each(["es", "en", "fr"])("regional gallery captions in %s describe only the reviewed photos", (lang) => {
+  mockLanguage = lang;
+  const galleries = [
+    ["escapadas-gallery-alto-atlas", ESCAPADAS_GALLERIES[1], 5],
+    ["escapadas-gallery-desierto", ESCAPADAS_GALLERIES[0], 1],
+    ["sur-gallery-kasbahs", SUR_GALLERIES[0], 4],
+  ];
+  const tile = (id, gallery, index) => {
+    const root = document.createElement("div");
+    root.innerHTML = renderToStaticMarkup(<SectionGallery {...gallery} testid={id} />);
+    return root.querySelector(`[data-testid="${id}-image-${index}"]`);
+  };
+  try {
+    for (const [id, gallery, index] of galleries) {
+      const { reviewedCopy: copy } = gallery.images[index];
+      const slot = `${id}.image.${index}`;
+      const url = copy.editorSource.replace("https://xalucatours-media.b-cdn.net", "/api/files");
+      mockSlots.set(slot, { url });
+      expect(tile(id, gallery, index).textContent).toContain(copy.caption[lang]);
+      expect(tile(id, gallery, index).querySelector("img").getAttribute("alt")).toBe(copy.alt[lang]);
+      expect(tile(id, gallery, index).querySelector("img").getAttribute("src")).toBe(url);
+
+      const next = { url: "/api/files/xaluca/library/future-editor-photo.jpg", alt_i18n: { [lang]: "Editor photo" } };
+      mockSlots.set(slot, next);
+      const updated = tile(id, gallery, index);
+      expect(updated.textContent).not.toContain(copy.caption[lang]);
+      expect(updated.querySelector("img").getAttribute("src")).toBe(next.url);
+      expect(updated.querySelector("img").getAttribute("alt")).toBe(next.alt_i18n[lang]);
+    }
+  } finally {
+    mockSlots.clear();
+  }
 });
 
 test.each(["es", "en", "fr"])("Agafay map and itinerary share the same two verified fallbacks in %s", (lang) => {

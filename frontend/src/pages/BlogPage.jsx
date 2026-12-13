@@ -524,7 +524,7 @@ export function BlogPostPage() {
             decorative
             aspectRatio="auto"
             imgProps={{ loading: "lazy" }}
-            className="absolute inset-0 w-full h-full object-cover opacity-25"
+            className={`absolute inset-0 w-full h-full object-cover opacity-25 ${post.cta.backgroundFocus || ""}`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A1513] via-[#1A1513]/85 to-[#1A1513]/60 pointer-events-none" />
           <div className="absolute inset-0 berber-bg-diamond opacity-20 pointer-events-none" aria-hidden="true" />

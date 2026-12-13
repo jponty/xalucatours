@@ -7,7 +7,7 @@
    (`<page-namespace>.day.<dayId>`). The admin can push local updates
    so the editor preview reflects changes instantly.
 ============================================================ */
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { loadSupabaseImages, updateManifestGallery } from "@/lib/supabaseImages";
 import { galleryReadKeys, resolveManagedGallery } from "@/lib/galleryCompatibility";
 
@@ -46,6 +46,7 @@ export const ensureDayGalleries = () => {
 };
 
 export const getDayGallery = (key) => resolveManagedGallery(key, candidate => store.map.get(candidate))?.images ?? null;
+export const areDayGalleriesReady = () => store.ready;
 
 /* Canonical key segment for a per-day managed gallery. Uses the day's
    1-based POSITION within the programme so each day is INDEPENDENT even
@@ -76,14 +77,10 @@ export const subscribeDayGallery = (key, cb) => {
 /* React hook: returns the ordered image list for a day, or null if the
    day has no dynamic gallery (caller falls back to legacy slots). */
 export const useDayGallery = (key, { includeEmpty = false } = {}) => {
-  const [images, setImages] = useState(() => getDayGallery(key));
-  useEffect(() => {
-    let alive = true;
-    setImages(getDayGallery(key));
-    const unsub = subscribeDayGallery(key, (imgs) => { if (alive) setImages(imgs); });
-    ensureDayGalleries().then(() => { if (alive) setImages(getDayGallery(key)); });
-    return () => { alive = false; unsub(); };
-  }, [key]);
+  const subscribe = useCallback((cb) => subscribeDayGallery(key, cb), [key]);
+  const snapshot = useCallback(() => getDayGallery(key), [key]);
+  const images = useSyncExternalStore(subscribe, snapshot, () => null);
+  useEffect(() => { ensureDayGalleries(); }, []);
   return images && (includeEmpty || images.length) ? images : null;
 };
 

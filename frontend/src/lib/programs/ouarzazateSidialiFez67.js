@@ -55,7 +55,7 @@ export const PROGRAM_OZF_67 = {
     DAY_OZF_DADES_TODRA_ERFOUD,
     DAY_03_ERFOUD_ERG_BIVOUAC,
     DAY_04_AMANECER_KHAMLIA_RISSANI_RELAX,
-    DAY_OZF_ZIZ_SIDIALI,
+    { ...DAY_OZF_ZIZ_SIDIALI, image: "/gallery-photos/sidiali-lake-shore.jpg" },
     DAY_OZF_SIDIALI_IFRANE_FEZ,
     DAY_OZF_FEZ_MEDINA_RETURN,
   ],

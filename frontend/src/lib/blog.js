@@ -73,6 +73,9 @@ export const POSTS = [
     keywords: ["erg chebbi", "dormir en el desierto marruecos", "bivouac merzouga", "noche dunas sahara"],
     cta: {
       route: "tourMarrakechErgHub",
+      // birkaybolushikayesi, Pexels 41247282, photographed in Merzouga.
+      background: "/gallery-photos/merzouga-camp-night.jpg",
+      backgroundFocus: "object-bottom",
       eyebrow: { es: "¿Listo para vivirlo?", en: "Ready to live it?", fr: "Prêt à le vivre ?" },
       title:   { es: "Marrakech → Erg Chebbi · 6 noches", en: "Marrakech → Erg Chebbi · 6 nights", fr: "Marrakech → Erg Chebbi · 6 nuits" },
       body:    { es: "Bivouac premium incluido y conductor local. Diseñado por quienes escribieron este artículo.",

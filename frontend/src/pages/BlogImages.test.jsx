@@ -125,3 +125,12 @@ test("the sports article uses the documented Merzouga Rally photo", async () => 
   expect(cover(RALLY).alt).toContain("Two rally motorcyclists");
   expect(container.querySelector('[data-testid="blog-cover-credit"]').textContent).toContain("2014 Merzouga Rally");
 });
+
+test("Night in Erg Chebbi uses a different, decorative camp photo for its closing block", async () => {
+  const slug = "noche-en-erg-chebbi";
+  await open(slug);
+  const background = container.querySelector(`[data-testid="blog-cta-${slug}"] img`);
+  expect(background.src).toContain("merzouga-camp-night.jpg");
+  expect(background.src).not.toBe(cover(slug).src);
+  expect(background.alt).toBe("");
+});

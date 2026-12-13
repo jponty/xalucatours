@@ -108,6 +108,7 @@ export const getSlotUrl = (slotId) => {
   return v && !v.cleared ? (v.url || null) : null;
 };
 export const ensureSlotsLoaded = ensureImgLoaded;
+export const areImageSlotsReady = () => imgCache.ready;
 export const subscribeImageSlot = subscribeImg;
 export const getImageSlot = (slot) => resolveImageSlot(slot, key => imgCache.values.get(key));
 export function useImageSlotValue(slot) {

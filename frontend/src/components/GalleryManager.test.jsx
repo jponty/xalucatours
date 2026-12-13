@@ -8,7 +8,11 @@ import { PROGRAM_ENDURO_34 } from '@/lib/programs/enduroAventura34';
 import { PROGRAM_ENDURO_45 } from '@/lib/programs/enduroAventura45';
 import { ENDURO_RETURN_GALLERY_KEY, enduroDayPhotoCopy } from '@/lib/adventurePhotos';
 import { FIN_DE_ANO_ITINERARY } from '@/lib/programs/finDeAno2026';
-import { NORTHERN_PHOTOS } from '@/lib/verifiedPlacePhotos';
+import { NORTHERN_PHOTOS, SIDIALI_LAKE_PHOTOS, VERIFIED_PLACE_PHOTOS } from '@/lib/verifiedPlacePhotos';
+import { ESSAOUIRA_PORT_PHOTO } from '@/lib/marrakechEssaouiraDayPhotos';
+import { PROGRAM_OZF_67 } from '@/lib/programs/ouarzazateSidialiFez67';
+import { PROGRAM_ME_78, PROGRAM_MES_67 } from '@/lib/programData';
+import { atlasDayPhotoCopy } from '@/lib/atlasDayPhotos';
 import { getDayGallery, setDayGalleryLocal } from '@/lib/dayGalleryStore';
 import { toast } from 'sonner';
 
@@ -32,7 +36,7 @@ jest.mock('@/contexts/EditableGroupContext', () => ({EditableGroup:({children}) 
 jest.mock('@/components/EditableImage', () => ({
   __esModule:true, default: () => null, getSlotUrl: () => null, getImageSlot: () => undefined,
   subscribeImageSlot: () => () => {}, useImageSlotValue: slot => slot === mockLegacyFin.slot_id ? mockLegacyFin : undefined,
-  ensureSlotsLoaded: () => Promise.resolve(),
+  areImageSlotsReady: () => true, ensureSlotsLoaded: () => Promise.resolve(),
 }));
 jest.mock('@/components/Img', () => ({Img:({src,alt}) => <img src={src} alt={alt || ''} />}));
 jest.mock('@/components/ImageLibraryPicker', () => () => null);
@@ -105,6 +109,152 @@ test('public day gallery omits fillers and duplicate overrides without trimming 
     setDayGalleryLocal(key, null);
     container.remove();
     delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});
+
+test('the Essaouira transfer gallery replaces only the audited duplicate and leaves future editor selections intact', async () => {
+  const previous = global.IS_REACT_ACT_ENVIRONMENT;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const namespace = 'viajes.marrakech_essaouira.programa_6n_7d';
+  const key = `${namespace}.day.4.dia-3`;
+  mockPageNamespace = namespace;
+  mockLang = 'fr';
+  const day = PROGRAM_MES_67.days[3];
+  const duplicate = { url: '/api/files/xaluca/library/unsplash_bzFHhYKdIa0_87f2f7d1.jpg', alt: 'Marrakech → Essaouira' };
+  const extra = { url: 'https://images.test/medina.jpg', alt: 'La médina' };
+  const container = document.createElement('div');
+  const root = createRoot(container);
+  const photo = () => container.querySelector('[data-testid="day-gallery-viewer-dia-3"] img');
+  try {
+    await act(async () => {
+      setDayGalleryLocal(key, [duplicate, extra]);
+      root.render(<DayImageGallery day={day} dayIndex={4} dayNum="04" dayLabel="Jour" />);
+    });
+    expect(photo().getAttribute('src')).toBe(ESSAOUIRA_PORT_PHOTO.src);
+    expect(photo().getAttribute('alt')).toBe(ESSAOUIRA_PORT_PHOTO.alt.fr);
+    expect(container.querySelector('[data-testid="day-gallery-caption-dia-3"]').textContent).toBe(ESSAOUIRA_PORT_PHOTO.caption.fr);
+    expect(getDayGallery(key)).toEqual([duplicate, extra]);
+    await act(async () => container.querySelector('[data-testid="day-gallery-next-dia-3"]').click());
+    expect(photo().getAttribute('src')).toBe(extra.url);
+    await act(async () => setDayGalleryLocal(key, [extra]));
+    expect(photo().getAttribute('src')).toBe(extra.url);
+    expect(photo().getAttribute('alt')).toBe(extra.alt);
+  } finally {
+    await act(async () => root.unmount());
+    setDayGalleryLocal(key, null);
+    mockPageNamespace = mockShort;
+    mockLang = 'es';
+    global.IS_REACT_ACT_ENVIRONMENT = previous;
+  }
+});
+
+const atlasNamespace = 'viajes.marrakech_ergchebbi.programa_7n_8d';
+const media = 'https://xalucatours-media.b-cdn.net/xaluca/';
+const copiedKhamlia = [
+  'slots/landmark.khamlia-gnawa.gallery.0/d2db667652e048acb67137312faece33.webp',
+  'slots/landmark.khamlia-gnawa.gallery.1/a539a1ee5647446aa9eec36c512fe257.webp',
+  'slots/landmark.khamlia-gnawa.gallery.2/8f15dd2b891b4c40ae083ca6cd473f07.webp',
+  'slots/landmark.khamlia-gnawa.gallery.1/a67192a4cd86400395f4f522bf8515a6.webp',
+  'slots/poi.kasbah-tombouctou.gallery.0/5b59d766057147429f647577be21971a.webp',
+  'slots/sur-gallery-kasbahs.image.3/f7279c630350497c8df127c208014bc0.webp',
+  'slots/poi.kasbah-xaluca-erfoud.gallery.1/7d10f82ccc5441dfaeb609d1d515ad01.webp',
+  'slots/landmark.kasbah-xaluca.gallery.1/5aa07813e7a14470ae90af16a253fd64.webp',
+  'slots/poi.kasbah-xaluca-erfoud.gallery.1/3ba8e97f9f464cf699d8074ab681694b.webp',
+  'slots/landmark.kasbah-xaluca.gallery.0/3a1802acbcb7473ca7d219db02b7d519.webp',
+].map(path => ({ url: media + path, alt: PROGRAM_ME_78.days[6].title.es }));
+const duplicatedZiz = { url: media + 'library/pexels_36430916_81fc2607.jpg', alt: 'Pexels · Taha Bensalmia.jpg' };
+const atlasKey = index => `${atlasNamespace}.day.${index}.${PROGRAM_ME_78.days[index - 1].id}`;
+const editedStage = { url: 'https://images.test/atlas-by-the-editor.jpg', alt: 'Description de l’éditeur' };
+
+test.each(['es', 'en', 'fr'])('the Atlas fixes keep the correct Khamlia and Ziz photos and localize captions in %s', async (lang) => {
+  const previous = global.IS_REACT_ACT_ENVIRONMENT;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  mockPageNamespace = atlasNamespace;
+  mockLang = lang;
+  const rootNode = document.createElement('div');
+  const root = createRoot(rootNode);
+  const days = PROGRAM_ME_78.days;
+  const key4 = atlasKey(4);
+  const galleries = [4, 5, 7, 8].map(index => ({
+    key: atlasKey(index),
+    images: index === 4 || index === 7 ? copiedKhamlia : [duplicatedZiz, editedStage],
+  }));
+  const query = id => rootNode.querySelector(`[data-testid="${id}"]`);
+  const mgoun = VERIFIED_PLACE_PHOTOS['poi.gargantas-mgoun.gallery.0'];
+  const boutaghrar = VERIFIED_PLACE_PHOTOS['poi.boutaghrar.gallery.1'];
+  const expected = [[4, mgoun.src], [5, '/gallery-photos/todra-gorge-road.jpg'], [7, copiedKhamlia[0].url], [8, duplicatedZiz.url]];
+  const actualMain = () => query('day-gallery-viewer-dia-4').querySelector('img');
+  try {
+    await act(async () => {
+      galleries.forEach(({ key, images }) => setDayGalleryLocal(key, images));
+      root.render(<>
+        <DayImageGallery day={days[3]} dayIndex={4} dayNum="04" dayLabel="Atlas" />
+        <JourneyChronology days={days} lang={lang} variant="me" />
+      </>);
+    });
+    for (const [index, src] of expected) {
+      const copy = atlasDayPhotoCopy(atlasKey(index), src);
+      expect(query(`journey-chronology-day-${index}`).querySelector('img').getAttribute('src')).toBe(src);
+      expect(query(`journey-chronology-day-${index}`).querySelector('img').getAttribute('alt')).toBe(copy.alt[lang]);
+      expect(query(`journey-chronology-caption-${index}`).textContent).toBe(copy.caption[lang]);
+    }
+    expect(rootNode.querySelectorAll('[data-thumb-idx]')).toHaveLength(2);
+    expect(actualMain().getAttribute('src')).toBe(mgoun.src);
+    expect(query('day-gallery-caption-dia-4').textContent).toBe(mgoun.caption[lang]);
+    expect(actualMain().getAttribute('alt')).toBe(mgoun.alt[lang]);
+    await act(async () => query('day-gallery-next-dia-4').click());
+    expect(actualMain().getAttribute('src')).toBe(boutaghrar.src);
+    expect(getDayGallery(key4)).toBe(copiedKhamlia);
+    expect(getDayGallery(atlasKey(7))).toBe(copiedKhamlia);
+
+    await act(async () => setDayGalleryLocal(key4, [editedStage]));
+    expect(actualMain().getAttribute('src')).toBe(editedStage.url);
+    expect(actualMain().getAttribute('alt')).toBe(editedStage.alt);
+    expect(query('journey-chronology-day-4').querySelector('img').getAttribute('src')).toBe(editedStage.url);
+
+  } finally {
+    await act(async () => root.unmount());
+    galleries.forEach(({ key }) => setDayGalleryLocal(key, null));
+    mockPageNamespace = mockShort;
+    mockLang = 'es';
+    global.IS_REACT_ACT_ENVIRONMENT = previous;
+  }
+});
+
+test.each(['es', 'en', 'fr'])('the Gran Sur stage uses the credited lake photo in both views in %s', async (lang) => {
+  const previous = global.IS_REACT_ACT_ENVIRONMENT;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  mockPageNamespace = 'viajes.gransur.ozz_sidiali_fez.programa_6n_7d';
+  mockLang = lang;
+  const days = PROGRAM_OZF_67.days;
+  const day = days[4];
+  const key = `${mockPageNamespace}.day.5.${day.id}`;
+  const saved = [copiedKhamlia[4], editedStage];
+  const container = document.createElement('div');
+  const root = createRoot(container);
+  const lake = SIDIALI_LAKE_PHOTOS[1];
+  const query = id => container.querySelector(`[data-testid="${id}"]`);
+  try {
+    await act(async () => {
+      setDayGalleryLocal(key, saved);
+      root.render(<>
+        <DayImageGallery day={day} dayIndex={5} dayNum="05" dayLabel="Atlas" />
+        <JourneyChronology days={days} lang={lang} variant="ozf" />
+      </>);
+    });
+    for (const image of [query('journey-chronology-day-5').querySelector('img'), query(`day-gallery-viewer-${day.id}`).querySelector('img')]) {
+      expect(image.getAttribute('src')).toBe(lake.src);
+      expect(image.getAttribute('alt')).toBe(lake.alt[lang]);
+    }
+    expect(query('journey-chronology-caption-5').textContent).toBe(lake.caption[lang]);
+    expect(query(`day-gallery-caption-${day.id}`).textContent).toBe(lake.caption[lang]);
+    expect(getDayGallery(key)).toBe(saved);
+  } finally {
+    await act(async () => root.unmount());
+    setDayGalleryLocal(key, null);
+    mockPageNamespace = mockShort;
+    mockLang = 'es';
+    global.IS_REACT_ACT_ENVIRONMENT = previous;
   }
 });
 

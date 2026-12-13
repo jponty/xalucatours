@@ -1,16 +1,22 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowRight, History, MapPin } from "lucide-react";
 import { pick } from "@/contexts/LanguageContext";
 import { useSlotId } from "@/components/slotScope";
-import { useImageSlotValue } from "@/components/EditableImage";
+import { areImageSlotsReady, ensureSlotsLoaded, useImageSlotValue } from "@/components/EditableImage";
 import { Img } from "@/components/Img";
 import { imageBankAlt } from "@/lib/imageBank";
 import { northDayPhotoCopy, northDayPhotoReplacement } from "@/lib/northDayPhotos";
+import { granSurDayPhotoCopy } from "@/lib/granSurDayPhotos";
+import { isRetiredMarrakechEssaouiraAlt, marrakechEssaouiraPhotoCopy, marrakechEssaouiraReplacement } from "@/lib/marrakechEssaouiraDayPhotos";
+import { galleryAuthoredAlt } from "@/lib/galleryPhotoAlt";
+import { atlasDayPhotoCopy, atlasDayPhotoReplacement } from "@/lib/atlasDayPhotos";
 import { correctEnduroDayGallery, enduroAuthoredAlt, enduroDayPhotoCopy, isEnduroDayGallery } from "@/lib/adventurePhotos";
 import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
 import {
+  areDayGalleriesReady,
   dayGallerySegment,
+  ensureDayGalleries,
   resolveGalleryUrl,
   useDayGallery,
 } from "@/lib/dayGalleryStore";
@@ -177,7 +183,7 @@ const jumpToChronology = () => {
   target.focus({ preventScroll: true });
 };
 
-const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
+const ChronologyDayCard = ({ day, index, lang, t, isNewYear, imagesReady }) => {
   // Use the same page-scoped keys and precedence as DayImageGallery. This
   // keeps the chronology tied to the actual gallery curated for this exact
   // day instead of relying on a generic programme image.
@@ -189,18 +195,25 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
   const displayedGallery = gallery && correctEnduroDayGallery(indexedKey, gallery, (image) => image?.url);
   const featured = displayedGallery?.find((image) => image?.url);
   const fromSlot = !isNewYear && !featured && saved?.url && !saved.cleared;
-  const rawImage = resolveGalleryUrl(featured?.url || (fromSlot && saved.url)
-    || (!isNewYear && ((!saved?.cleared && day.image) || day.gallery?.[0])));
-  const replacement = northDayPhotoReplacement(indexedKey, rawImage);
+  const rawImage = imagesReady ? resolveGalleryUrl(featured?.url || (fromSlot && saved.url)
+    || (!isNewYear && !saved?.cleared && (day.image || day.gallery?.[0]))) : null;
+  const replacement = northDayPhotoReplacement(indexedKey, rawImage) || marrakechEssaouiraReplacement(indexedKey, rawImage)
+    || atlasDayPhotoReplacement(indexedKey, rawImage);
   const selectedImage = replacement?.src || rawImage;
   const enduroPhoto = enduroDayPhotoCopy(indexedKey, selectedImage);
-  const reviewedPhoto = replacement || enduroPhoto || northDayPhotoCopy(indexedKey, selectedImage);
-  const rawAlt = replacement ? "" : featured?.alt || (fromSlot && saved.alt_i18n?.[lang]);
-  const authoredAlt = isEnduroDayGallery(indexedKey) ? enduroAuthoredAlt(rawAlt) : rawAlt;
+  const reviewedPhoto = replacement || enduroPhoto || northDayPhotoCopy(indexedKey, selectedImage)
+    || granSurDayPhotoCopy(indexedKey, selectedImage) || marrakechEssaouiraPhotoCopy(indexedKey, selectedImage)
+    || atlasDayPhotoCopy(indexedKey, selectedImage);
+  const rawAlt = replacement ? "" : featured
+    ? (featured.alt_i18n?.[lang] || featured.alt) : (fromSlot && saved.alt_i18n?.[lang]);
+  const cleanAlt = galleryAuthoredAlt(rawAlt);
+  const authoredAlt = isEnduroDayGallery(indexedKey) ? enduroAuthoredAlt(cleanAlt) : cleanAlt;
+  const usableAlt = !isRetiredMarrakechEssaouiraAlt(indexedKey, selectedImage, authoredAlt)
+    && (!reviewedPhoto || !Object.values(day.title || {}).includes(authoredAlt)) ? authoredAlt : "";
   const description = isNewYear
     ? newYearPhotoCaption(selectedImage || null, lang)
-      || (typeof authoredAlt === "string" && !/\.(avif|gif|heic|jpe?g|png|tiff?|webp)$/i.test(authoredAlt) ? authoredAlt : "")
-    : authoredAlt || (reviewedPhoto && pick(reviewedPhoto.alt, lang)) || imageBankAlt(selectedImage || null, lang);
+      || usableAlt
+    : usableAlt || (reviewedPhoto && pick(reviewedPhoto.alt, lang)) || imageBankAlt(selectedImage || null, lang);
   const dayNumber = String(index + 1).padStart(2, "0");
   const title = pick(day.title, lang);
   const summary = day.chronologySummary
@@ -225,6 +238,7 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear }) => {
         aria-label={`${t.day} ${index + 1}: ${title}`}
       >
         <div className="relative aspect-[4/3] overflow-hidden bg-[#161210]">
+          {!imagesReady && <div aria-hidden="true" className="absolute inset-0 motion-safe:animate-pulse bg-white/10" />}
           {selectedImage && <Img
             src={selectedImage}
             alt={description || ""}
@@ -287,6 +301,16 @@ export function ChronologyButton({ lang = "es", compact = false }) {
 }
 
 export default function JourneyChronology({ days, lang = "es", variant = "ad" }) {
+  const [imagesReady, setImagesReady] = useState(() => areDayGalleriesReady() && areImageSlotsReady());
+  useEffect(() => {
+    if (imagesReady || !days?.length) return;
+    let active = true;
+    // Both caches hydrate from the same manifest. A missing entry is only
+    // meaningful after both have checked it, not on the first paint.
+    Promise.all([ensureDayGalleries(), ensureSlotsLoaded()])
+      .then(() => { if (active) setImagesReady(true); });
+    return () => { active = false; };
+  }, [days, imagesReady]);
   const t = COPY[lang] || COPY.es;
   if (!Array.isArray(days) || days.length === 0) return null;
   const title = chronologyTitle(lang, days.length);
@@ -339,6 +363,7 @@ export default function JourneyChronology({ days, lang = "es", variant = "ad" })
                   lang={lang}
                   t={t}
                   isNewYear={variant === "newYear"}
+                  imagesReady={imagesReady}
                 />
               ))}
             </div>

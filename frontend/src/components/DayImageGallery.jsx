@@ -20,6 +20,9 @@ import { imageBankAlt } from "@/lib/imageBank";
 import { distinctGalleryPhotos } from "@/lib/galleryPhotoIdentity";
 import { granSurDayPhotoCopy, granSurDayPhotoIdentity } from "@/lib/granSurDayPhotos";
 import { northDayPhotoCopy, northDayPhotoReplacement } from "@/lib/northDayPhotos";
+import { isRetiredMarrakechEssaouiraAlt, marrakechEssaouiraPhotoCopy, marrakechEssaouiraReplacement } from "@/lib/marrakechEssaouiraDayPhotos";
+import { galleryAuthoredAlt } from "@/lib/galleryPhotoAlt";
+import { atlasClonedGalleryReplacement, atlasDayPhotoCopy, atlasDayPhotoReplacement } from "@/lib/atlasDayPhotos";
 import { correctEnduroDayGallery, enduroAuthoredAlt, enduroDayPhotoCopy, isEnduroDayGallery } from "@/lib/adventurePhotos";
 import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
@@ -57,12 +60,6 @@ const GALLERY_CONTROLS = {
 const slideSource = (slide) => {
   const entry = slide.slot ? getImageSlot(slide.slot) : null;
   return entry?.cleared ? null : resolveGalleryUrl(slide.url || entry?.url || slide.fallback);
-};
-
-const authoredAlt = (value) => {
-  const text = typeof value === "string" ? value.trim() : "";
-  // The gallery editor used uploaded filenames as the default description.
-  return /\.(?:avif|gif|heic|heif|jpe?g|png|tiff?|webp)$/i.test(text) ? "" : text;
 };
 
 const buildImages = (base, day) => {
@@ -129,16 +126,21 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   const handleSaved = (key, images) => { setDayGalleryLocal(key, images); };
 
   const slides = useMemo(() => {
-    const candidates = dynamic?.length
-      ? dynamic.map((im, i) => ({
+    const restored = atlasClonedGalleryReplacement(galleryKey, dynamic);
+    const photos = restored ? restored.map(({ src }) => ({ url: src })) : dynamic;
+    const candidates = photos?.length
+      ? photos.map((im, i) => ({
         id: `dyn-${i}`,
         url: resolveGalleryUrl(im.url),
-        alt: authoredAlt(im.alt),
+        alt: im.alt,
+        altI18n: im.alt_i18n,
         ratio: i === 0 ? "5/6" : "1/1",
       }))
       : legacySlides;
     const reviewedSlides = candidates.map((slide) => {
-      const photo = northDayPhotoReplacement(galleryKey, slideSource(slide));
+      const src = slideSource(slide);
+      const photo = northDayPhotoReplacement(galleryKey, src) || marrakechEssaouiraReplacement(galleryKey, src)
+        || atlasDayPhotoReplacement(galleryKey, src);
       // The retired slot/alt must not override the different photo now shown.
       return photo ? { id: slide.id, ratio: slide.ratio, url: photo.src } : slide;
     });
@@ -156,15 +158,17 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   const safeActive = active < total ? active : 0;
   const current = slides[safeActive] || slides[0];
   const photoCopy = (src) => enduroDayPhotoCopy(galleryKey, src)
-    || northDayPhotoCopy(galleryKey, src) || granSurDayPhotoCopy(galleryKey, src);
+    || northDayPhotoCopy(galleryKey, src) || granSurDayPhotoCopy(galleryKey, src)
+    || marrakechEssaouiraPhotoCopy(galleryKey, src) || atlasDayPhotoCopy(galleryKey, src);
   const photoAlt = (slide, src = slideSource(slide)) => {
-    const rawAlt = slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : slide.alt;
-    const authored = isEnduroDayGallery(galleryKey) ? enduroAuthoredAlt(rawAlt) : authoredAlt(rawAlt);
+    const rawAlt = slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : (slide.altI18n?.[lang] || slide.alt);
+    const cleanAlt = galleryAuthoredAlt(rawAlt);
+    const authored = isEnduroDayGallery(galleryKey) ? enduroAuthoredAlt(cleanAlt) : cleanAlt;
     const reviewed = photoCopy(src);
     // Keep an explicit image description; an itinerary title copied into
     // the field isn't a description of a specific image.
     const sameAsDay = Object.values(day.title || {}).includes(authored);
-    return (authored && (!reviewed || !sameAsDay) ? authored : null)
+    return (authored && (!reviewed || !sameAsDay) && !isRetiredMarrakechEssaouiraAlt(galleryKey, src, authored) ? authored : null)
       || (reviewed && pick(reviewed.alt, lang))
       || imageBankAlt(src, lang);
   };

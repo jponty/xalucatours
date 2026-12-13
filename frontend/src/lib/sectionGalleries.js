@@ -8,6 +8,15 @@ const MINT_TEA = T("Té a la menta marroquí", "Moroccan mint tea", "Thé à la 
 const U = (id, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 const MEDIA = (path) => `https://xalucatours-media.b-cdn.net/xaluca/${path}`;
+const reviewedMosaicPhoto = (path, context, caption, alt) => {
+  const src = MEDIA(path);
+  return {
+    src,
+    caption: context,
+    alt: T("", "", ""),
+    reviewedCopy: { editorSource: src, caption, alt },
+  };
+};
 // The bundled offline manifest still has these shared placeholders in a few
 // slots. Only retire them where they conflict with the reviewed photo.
 const OLD_MOSAIC_1 = MEDIA("library/migrated_19e52ca3efba4563a981d0c9005eae34.webp");
@@ -36,7 +45,16 @@ export const SUR_GALLERIES = [
       },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Kasbah de Taourirt · Ouarzazate", "Taourirt Kasbah · Ouarzazate", "Kasbah Taourirt · Ouarzazate") },
       { src: MOROCCO_PHOTOS.ziz, caption: T("Palmeral del sur", "Southern palm grove", "Palmeraie du sud") },
-      { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Mujer imazighen tejiendo", "Imazighen woman weaving", "Femme imazighen tissant") },
+      reviewedMosaicPhoto(
+        "slots/sur-gallery-kasbahs.image.4/a53d7d5b26564b448dab4fa42e65f256.webp",
+        T("Artesanía textil", "Textile crafts", "Artisanat textile"),
+        T("Hilado tradicional de lana", "Traditional wool spinning", "Filage traditionnel de la laine"),
+        T(
+          "Artesana que hila lana con un huso delante de un telar",
+          "Artisan spinning wool with a spindle in front of a loom",
+          "Artisane filant la laine au fuseau devant un métier à tisser",
+        ),
+      ),
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Gargantas del Dades", "Dades Gorges", "Gorges du Dadès") },
     ],
   },
@@ -197,7 +215,16 @@ export const ESCAPADAS_GALLERIES = [
     accent: "#C16542",
     images: [
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Erg Chebbi · al amanecer", "Erg Chebbi · at dawn", "Erg Chebbi · à l'aube") },
-      { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Bivouac bajo las estrellas", "Bivouac under the stars", "Bivouac sous les étoiles") },
+      reviewedMosaicPhoto(
+        "slots/landmark.bivouac-luxe.gallery.1/4c2b86582abc4568884a565f4ef24842.webp",
+        T("Escapada al desierto", "Desert escape", "Escapade dans le désert"),
+        T("Campamento en el desierto al atardecer", "Desert camp at sunset", "Campement dans le désert au coucher du soleil"),
+        T(
+          "Tiendas del campamento y alfombras bajo la luz del atardecer",
+          "Camp tents and rugs in the evening light",
+          "Tentes du campement et tapis dans la lumière du soir",
+        ),
+      ),
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Caravana de dromedarios", "Camel caravan", "Caravane de dromadaires") },
       { src: U("photo-1570133435536-7ececf000ef6"), caption: T("Khamlia · ritmos gnaoua", "Khamlia · Gnawa rhythms", "Khamlia · rythmes gnaoua") },
       { src: MOROCCO_PHOTOS.tea, caption: MINT_TEA },
@@ -230,7 +257,20 @@ export const ESCAPADAS_GALLERIES = [
         caption: T("Carretera de montaña en el Atlas", "Mountain road in the Atlas", "Route de montagne dans l’Atlas"),
         alt: T("Carretera asfaltada entre laderas rocosas del Atlas", "Paved road between rocky slopes in the Atlas Mountains", "Route goudronnée entre les versants rocheux de l’Atlas"),
       },
-      { src: U("photo-1597212618440-806262de4f6b"), caption: T("Pan en tannour", "Bread in the tannour", "Pain au tannour") },
+      {
+        src: MEDIA("library/pexels_34938525_5fbc4397.webp"),
+        caption: T("Escapada al Alto Atlas", "High Atlas escape", "Escapade dans le Haut Atlas"),
+        alt: T("", "", ""),
+        reviewedCopy: {
+          editorSource: MEDIA("library/pexels_34938525_5fbc4397.webp"),
+          caption: T("Pan sobre una plancha", "Flatbread on a griddle", "Pain plat sur une plaque de cuisson"),
+          alt: T(
+            "Tres panes planos redondos sobre una plancha metálica",
+            "Three round flatbreads on a metal griddle",
+            "Trois pains plats ronds sur une plaque de cuisson métallique",
+          ),
+        },
+      },
     ],
   },
   // 2 · Fez

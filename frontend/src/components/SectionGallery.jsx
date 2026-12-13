@@ -1,10 +1,11 @@
 import React from "react";
-import EditableImage from "@/components/EditableImage";
+import EditableImage, { useImageSlotValue } from "@/components/EditableImage";
 import { Camera } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import xMonogram from "@/assets/monograma-x-white.png";
 import ImageContactBubble from "@/components/ImageContactBubble";
+import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
 
 /* ============================================================
    SectionGallery — Editorial mosaic gallery used inside the
@@ -25,6 +26,13 @@ const pickLang = (val, lang) => {
   if (typeof val === "string") return val;
   return val[lang] || val.es || val.en || "";
 };
+
+function SectionGalleryPhotoCopy({ image, slot, children }) {
+  const saved = useImageSlotValue(image.reviewedCopy ? slot : null);
+  const active = image.reviewedCopy && !saved?.cleared
+    && galleryPhotoIdentity(saved?.url || image.src) === galleryPhotoIdentity(image.reviewedCopy.editorSource);
+  return children(active ? image.reviewedCopy : image);
+}
 
 export default function SectionGallery({
   id,
@@ -86,8 +94,9 @@ export default function SectionGallery({
 
         <div className="grid grid-cols-12 gap-3 md:gap-4">
           {images.map((img, i) => (
+            <SectionGalleryPhotoCopy key={`${testid}-img-${i}`} image={img} slot={`${testid}.image.${i}`}>
+              {(copy) => (
             <figure
-              key={`${testid}-img-${i}`}
               data-testid={`${testid}-image-${i}`}
               className={`group relative overflow-hidden bg-[#1A1513] ${SPAN_CLASSES[i % SPAN_CLASSES.length]}`}
             >
@@ -95,7 +104,7 @@ export default function SectionGallery({
                 slot={`${testid}.image.${i}`}
                 fallback={img.src}
                 supersedes={img.supersedes}
-                alt={pickLang(img.alt || img.caption, lang)}
+                alt={pickLang(copy.alt || copy.caption, lang)}
                 aspectRatio="4/3"
                 imgProps={{ loading: "lazy" }}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -123,7 +132,7 @@ export default function SectionGallery({
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="block font-serif-x text-[#FDFBF7] text-base md:text-lg leading-snug mt-1 line-clamp-2">
-                  {pickLang(img.caption, lang)}
+                  {pickLang(copy.caption, lang)}
                 </span>
               </span>
 
@@ -146,6 +155,8 @@ export default function SectionGallery({
                 );
               })()}
             </figure>
+              )}
+            </SectionGalleryPhotoCopy>
           ))}
         </div>
       </div>

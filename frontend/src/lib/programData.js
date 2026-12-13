@@ -1067,7 +1067,8 @@ export const PROGRAM_ME_67 = {
 export const DAY_ME78_BOUTAGHRAR_MGOUN = {
   route_id: "me78-boutaghrar-mgoun",
   id: "dia-4",
-  image: "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=2000&q=85",
+  image: "/gallery-photos/mgoun-canyon.jpg",
+  gallery: ["/gallery-photos/boutaghrar-village.jpg"],
   accent: "#A07042",
   title: { es: "Boutaghrar · Amskar · Gargantas del M'Goun", en: "Boutaghrar · Amskar · M'Goun Gorges", fr: "Boutaghrar · Amskar · Gorges du M'Goun" },
   body: {
@@ -1111,7 +1112,7 @@ export const DAY_ME78_BOUTAGHRAR_MGOUN = {
 export const DAY_ME78_DADES_TODRA = {
   route_id: "me78-dades-todra",
   id: "dia-5",
-  image: "https://images.unsplash.com/photo-1570133435536-7ececf000ef6?auto=format&fit=crop&w=2000&q=85",
+  image: "/gallery-photos/todra-gorge-road.jpg",
   accent: "#D97742",
   title: { es: "Valle del Dadès · Todra · Erfoud", en: "Dadès Valley · Todra · Erfoud", fr: "Vallée du Dadès · Todra · Erfoud" },
   body: {
@@ -1161,7 +1162,7 @@ export const PROGRAM_ME_78 = {
     DAY_ME78_DADES_TODRA,
     DAY_ME67_DESIERTO_TOTAL,
     DAY_ME_KHAMLIA_RISSANI,
-    DAY_ME_ZIZ_ERRACHIDIA,
+    { ...DAY_ME_ZIZ_ERRACHIDIA, image: MOROCCO_PHOTOS.ziz },
   ],
 };
 
@@ -3852,7 +3853,6 @@ export const DAY_MES67_FREE_MARRAKECH = {
 export const DAY_MES67_ESSAOUIRA_FREE_2 = {
   route_id: "mes67-essaouira-free-2",
   id: "dia-6",
-  image: "https://images.unsplash.com/photo-1542401886-65d6c61db217?auto=format&fit=crop&w=2000&q=85",
   accent: "#3A4A5F",
   title: { es: "Segundo día libre en Essaouira", en: "Second free day in Essaouira", fr: "Deuxième journée libre à Essaouira" },
   chronologySummary: {
@@ -3936,8 +3936,10 @@ export const PROGRAM_MES_67 = {
     DAY_MEM56_ARRIVAL_MARRAKECH,
     DAY_MEM56_MARRAKECH_VISIT,
     DAY_MES67_FREE_MARRAKECH,
-    DAY_MES_MARRAKECH_ESSAOUIRA,
-    DAY_MES_ESSAOUIRA_FREE,
+    { ...DAY_MES_MARRAKECH_ESSAOUIRA, image: "/gallery-photos/essaouira-fishing-port.jpg" },
+    // There is no verified bundled photo for this stage. Use its saved
+    // coastal gallery rather than falling back to a photo of Sahara dunes.
+    { ...DAY_MES_ESSAOUIRA_FREE, image: null },
     DAY_MES67_ESSAOUIRA_FREE_2,
     DAY_EM78_DEPARTURE,
   ],
