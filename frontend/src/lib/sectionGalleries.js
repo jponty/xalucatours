@@ -2,26 +2,28 @@
 // Each set contains curated images themed to the surrounding EditorialBlock.
 import { NORTH_HUB_IMAGES } from "./northHubImages";
 import { MOROCCO_PHOTOS } from "./moroccoPhotos";
+import { ESCAPADAS_MOSAIC_PHOTOS, VERIFIED_PLACE_PHOTOS } from "./verifiedPlacePhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
 const MINT_TEA = T("Té a la menta marroquí", "Moroccan mint tea", "Thé à la menthe marocain");
 const U = (id, w = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 const MEDIA = (path) => `https://xalucatours-media.b-cdn.net/xaluca/${path}`;
-const reviewedMosaicPhoto = (path, context, caption, alt) => {
-  const src = MEDIA(path);
-  return {
-    src,
-    caption: context,
-    alt: T("", "", ""),
-    reviewedCopy: { editorSource: src, caption, alt },
-  };
-};
+const withReviewedCopy = (image, context) => ({
+  ...image,
+  caption: context,
+  alt: T("", "", ""),
+  reviewedCopy: { editorSource: image.src, caption: image.caption, alt: image.alt },
+});
+const reviewedMosaicPhoto = (path, context, caption, alt) =>
+  withReviewedCopy({ src: MEDIA(path), caption, alt }, context);
 // The bundled offline manifest still has these shared placeholders in a few
 // slots. Only retire them where they conflict with the reviewed photo.
 const OLD_MOSAIC_1 = MEDIA("library/migrated_19e52ca3efba4563a981d0c9005eae34.webp");
 const OLD_MOSAIC_2 = MEDIA("library/migrated_af39b14dee9d4ce4a67758e953ffd77e.webp");
 const AIT_BEN_HADDOU_PANORAMA = MEDIA("slots/sur-gallery-atlas-sahara.image.4/dfbec50f1cef4f2b83251a7969bf7a39.webp");
+const OLD_ESCAPADAS_MOSAIC = MEDIA("library/migrated_8bb47b4a8ae54208a9d1c442467d438b.webp");
+const IMLIL_MOSAIC_PHOTO = VERIFIED_PLACE_PHOTOS["que-ver-en-Marruecos.destinations.atlas.imlil.image"];
 
 /* =====================================================================
    /viajes/surdemarruecos
@@ -218,7 +220,15 @@ export const NORTE_GALLERIES = [
     images: [
       { src: NORTH_HUB_IMAGES.galleryRif[0], caption: T("Chefchaouen · pueblo azul", "Chefchaouen · blue town", "Chefchaouen · village bleu") },
       { src: NORTH_HUB_IMAGES.galleryRif[1], caption: T("Tetuán · medina andalusí", "Tetouan · Andalusian medina", "Tétouan · médina andalouse") },
-      { src: NORTH_HUB_IMAGES.galleryRif[2], caption: T("Cascadas de Akchour", "Akchour waterfalls", "Cascades d'Akchour") },
+      withReviewedCopy({
+        src: NORTH_HUB_IMAGES.galleryRif[2],
+        caption: T("Un pequeño dique en Akchour", "A small weir in Akchour", "Un petit seuil à Akchour"),
+        alt: T(
+          "Agua que cae sobre un dique bajo entre dos bloques de hormigón en Akchour",
+          "Water spilling over a low weir between two concrete blocks in Akchour",
+          "Eau qui s’écoule par-dessus un seuil entre deux blocs de béton à Akchour",
+        ),
+      }, T("Paisajes del Rif", "Landscapes of the Rif", "Paysages du Rif")),
       { src: NORTH_HUB_IMAGES.galleryRif[3], caption: T("Tánger · Cabo Espartel", "Tangier · Cape Spartel", "Tanger · Cap Spartel") },
       { src: NORTH_HUB_IMAGES.galleryRif[4], caption: T("Asilah · murallas portuguesas", "Asilah · Portuguese ramparts", "Asilah · remparts portugais") },
       { src: NORTH_HUB_IMAGES.galleryRif[5], caption: T("Mediterráneo del Rif", "Rif Mediterranean", "Méditerranée du Rif") },
@@ -269,7 +279,19 @@ export const ESCAPADAS_GALLERIES = [
     ),
     accent: "#5A6B4F",
     images: [
-      { src: MOROCCO_PHOTOS.imlil, caption: T("Alto Atlas · panorámica", "High Atlas · panoramic view", "Haut Atlas · panoramique") },
+      withReviewedCopy({
+        ...IMLIL_MOSAIC_PHOTO,
+        supersedes: [
+          MEDIA("library/pexels_7346526_219f2708.webp"),
+          MEDIA("library/migrated_eaf61f9bedff4737be616a9619f2b74b.webp"),
+        ],
+        caption: T("El valle de Imlil, en el Alto Atlas", "The Imlil Valley in the High Atlas", "La vallée d’Imlil dans le Haut Atlas"),
+        alt: T(
+          "Casas en una ladera del valle de Imlil, sobre terrazas de cultivo y rodeadas de montañas",
+          "Houses on a slope in the Imlil Valley, above terraced fields and surrounded by mountains",
+          "Maisons à flanc de montagne dans la vallée d’Imlil, au-dessus des cultures en terrasses",
+        ),
+      }, T("Paisajes del Alto Atlas", "High Atlas landscapes", "Paysages du Haut Atlas")),
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra") },
       {
         src: MEDIA("library/pexels_9038209_46ff67ac.webp"),
@@ -277,7 +299,10 @@ export const ESCAPADAS_GALLERIES = [
         caption: T("Retrato con tocado tradicional", "Portrait with a traditional headdress", "Portrait avec une coiffe traditionnelle"),
         alt: T("Mujer con un tocado adornado de colores", "Woman wearing a colourful decorated headdress", "Femme portant une coiffe aux ornements colorés"),
       },
-      { src: U("photo-1547234935-80c7145ec969"),    caption: T("Mercado de montaña", "Mountain market", "Marché de montagne") },
+      withReviewedCopy({
+        ...ESCAPADAS_MOSAIC_PHOTOS.asniMarket,
+        supersedes: [MEDIA("library/pexels_30227666_c3b1631a.webp"), OLD_ESCAPADAS_MOSAIC],
+      }, T("Vida local en el Alto Atlas", "Local life in the High Atlas", "La vie locale dans le Haut Atlas")),
       {
         src: MEDIA("library/pexels_37700545_c213fe92.webp"),
         supersedes: [MEDIA("library/migrated_81c17041174f4e468c4d77acd45a2126.webp")],
@@ -335,7 +360,16 @@ export const ESCAPADAS_GALLERIES = [
     ),
     accent: "#D97742",
     images: [
-      { src: U("photo-1547234935-80c7145ec969"), caption: T("Jemaa el-Fna", "Jemaa el-Fna", "Jemaa el-Fna") },
+      withReviewedCopy({
+        src: MEDIA("library/pexels_17649841_3e1004fa.webp"),
+        supersedes: [OLD_ESCAPADAS_MOSAIC],
+        caption: T("Los tejados de Marrakech y la Kutubía", "Marrakech rooftops and the Koutoubia", "Les toits de Marrakech et la Koutoubia"),
+        alt: T(
+          "Minarete de la Kutubía al fondo, sobre los tejados ocres de la medina",
+          "Koutoubia minaret rising above the ochre rooftops of the medina",
+          "Minaret de la Koutoubia au loin, au-dessus des toits ocre de la médina",
+        ),
+      }, T("Marrakech", "Marrakech", "Marrakech")),
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Especias del zoco", "Souk spices", "Épices du souk") },
       {
         src: MEDIA("library/pexels_15360707_382e0dfb.webp"),
@@ -345,7 +379,10 @@ export const ESCAPADAS_GALLERIES = [
       },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Jardines Majorelle", "Majorelle Gardens", "Jardins Majorelle") },
       { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Koutoubia al atardecer", "Koutoubia at sunset", "Koutoubia au coucher du soleil") },
-      { src: U("photo-1547234935-80c7145ec969"),    caption: T("Madraza Ben Youssef", "Ben Youssef Madrasa", "Médersa Ben Youssef") },
+      withReviewedCopy({
+        ...ESCAPADAS_MOSAIC_PHOTOS.benYoussef,
+        supersedes: [MEDIA("library/pexels_30818253_3822f87e.webp"), OLD_ESCAPADAS_MOSAIC],
+      }, T("Arquitectura de Marrakech", "Architecture of Marrakech", "Architecture de Marrakech")),
     ],
   },
   // 4 · Tánger

@@ -31,10 +31,12 @@ const pickLang = (val, lang) => {
 function SectionGalleryPhotoCopy({ image, slot, children }) {
   const saved = useImageSlotValue(image.reviewedCopy || image.credit ? slot : null);
   const savedSource = galleryPhotoIdentity(saved?.url);
+  const fallbackSource = galleryPhotoIdentity(image.src);
+  const retired = savedSource && image.supersedes?.some((src) => galleryPhotoIdentity(src) === savedSource);
+  const effectiveSource = !savedSource || retired ? fallbackSource : savedSource;
   const active = image.reviewedCopy && !saved?.cleared
-    && (savedSource || galleryPhotoIdentity(image.src)) === galleryPhotoIdentity(image.reviewedCopy.editorSource);
-  const credited = image.credit && !saved?.cleared
-    && (!savedSource || [image.src, ...(image.supersedes || [])].some((src) => galleryPhotoIdentity(src) === savedSource));
+    && effectiveSource === galleryPhotoIdentity(image.reviewedCopy.editorSource);
+  const credited = image.credit && !saved?.cleared && effectiveSource === fallbackSource;
   return children(active ? image.reviewedCopy : image, credited ? image.credit : null);
 }
 

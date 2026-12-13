@@ -86,6 +86,19 @@ export const ESCAPADAS_POSTCARD_PHOTOS = Object.freeze({
   ),
 });
 
+export const ESCAPADAS_MOSAIC_PHOTOS = Object.freeze({
+  asniMarket: P("asni-weekly-market", null,
+    C("Asni, Morocco (8141945828).jpg", "yeowatzup", "CC BY 2.0"),
+    T("El zoco semanal de Asni", "The weekly souk in Asni", "Le souk hebdomadaire d’Asni"),
+    T("Vendedores entre cajas de uvas y verduras en el mercado de Asni", "Vendors among crates of grapes and vegetables at Asni market", "Vendeurs parmi des caisses de raisins et de légumes au marché d’Asni"),
+  ),
+  benYoussef: P("ben-youssef-madrasa-courtyard", null,
+    C("Ben Youssef Madrasa DSCF5986.jpg", "R Prazeres"),
+    T("Patio de la madraza Ben Youssef", "Courtyard of the Ben Youssef Madrasa", "Cour de la médersa Ben Youssef"),
+    T("Estanque rectangular frente a un arco tallado y muros de azulejos en la madraza Ben Youssef", "Rectangular pool in front of a carved arch and tiled walls at the Ben Youssef Madrasa", "Bassin rectangulaire devant une arche sculptée et des murs ornés de zelliges à la médersa Ben Youssef"),
+  ),
+});
+
 export const NORTHERN_PHOTOS = Object.freeze({
   volubilis: {
     src: NORTH_HUB_IMAGES.galleryImperial[2],
