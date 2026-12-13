@@ -11,8 +11,12 @@ import { FIN_DE_ANO_ITINERARY } from '@/lib/programs/finDeAno2026';
 import { NORTHERN_PHOTOS, SIDIALI_LAKE_PHOTOS, VERIFIED_PLACE_PHOTOS } from '@/lib/verifiedPlacePhotos';
 import { ESSAOUIRA_PORT_PHOTO } from '@/lib/marrakechEssaouiraDayPhotos';
 import { PROGRAM_OZF_67 } from '@/lib/programs/ouarzazateSidialiFez67';
-import { PROGRAM_ME_78, PROGRAM_MES_67 } from '@/lib/programData';
+import { PROGRAM_EM_67, PROGRAM_ME_67, PROGRAM_ME_78, PROGRAM_MEM_67, PROGRAM_MES_67 } from '@/lib/programData';
 import { atlasDayPhotoCopy } from '@/lib/atlasDayPhotos';
+import { northDayPhotoCopy } from '@/lib/northDayPhotos';
+import { galleryPhotoIdentity } from '@/lib/galleryPhotoIdentity';
+import { PROGRAM_CI_RIF_78 } from '@/lib/programs/ciudadesImperialesRif78';
+import { correctSixNightDayGallery, sixNightDayPhotoCopy, SIX_NIGHT_DAY_KEYS as sixNightKeys } from '@/lib/sixNightDayPhotos';
 import { getDayGallery, setDayGalleryLocal } from '@/lib/dayGalleryStore';
 import { toast } from 'sonner';
 
@@ -142,6 +146,102 @@ test('the Essaouira transfer gallery replaces only the audited duplicate and lea
   } finally {
     await act(async () => root.unmount());
     setDayGalleryLocal(key, null);
+    mockPageNamespace = mockShort;
+    mockLang = 'es';
+    global.IS_REACT_ACT_ENVIRONMENT = previous;
+  }
+});
+
+test('all eight Imperial Cities and Rif lead photos have localized alt in the gallery and timeline', async () => {
+  const previous = global.IS_REACT_ACT_ENVIRONMENT;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const namespace = 'viajes.norte.ciudadesimperiales_rif.programa_7n_8d';
+  const azrou = VERIFIED_PLACE_PHOTOS['poi.cedros-atlas.gallery.1'];
+  const { days } = PROGRAM_CI_RIF_78;
+  const saved = require('../../public/supabase-images.json').galleries.filter(({ key }) => key.startsWith(`${namespace}.day.`));
+  expect(saved).toHaveLength(8);
+  mockPageNamespace = namespace;
+  const container = document.createElement('div');
+  const root = createRoot(container);
+  const viewer = (day) => container.querySelector(`[data-testid="day-gallery-viewer-${day.id}"] img`);
+  const card = (i) => container.querySelector(`[data-testid="journey-chronology-day-${i + 1}"] img`);
+  try {
+    await act(async () => saved.forEach(({ key, images }) => setDayGalleryLocal(key, images)));
+    for (const lang of ['es', 'en', 'fr']) {
+      mockLang = lang;
+      await act(async () => root.render(<>
+        {days.map((day, i) => <DayImageGallery key={day.id} day={day} dayIndex={i + 1} dayNum={`0${i + 1}`} />)}
+        <JourneyChronology days={days} lang={lang} variant="cirf" />
+      </>));
+      days.forEach((day, i) => {
+        const key = `${namespace}.day.${i + 1}.${day.id}`;
+        const original = saved.find((record) => record.key === key).images;
+        const src = i === 5 ? azrou.src : original[0].url;
+        const alt = northDayPhotoCopy(key, src).alt[lang];
+        expect(alt).not.toBe(day.title.es);
+        for (const image of [viewer(day), card(i)]) {
+          expect(image.alt).toBe(alt);
+          expect(galleryPhotoIdentity(image.getAttribute('src'))).toBe(galleryPhotoIdentity(src));
+        }
+        expect(getDayGallery(key)).toEqual(original);
+      });
+    }
+    const day6record = saved.find(({ key }) => key.endsWith('.6.cirf-d-fmrk'));
+    const newPhoto = { url: 'https://images.test/new-day-6.jpg', alt_i18n: { fr: 'Photo ajoutée par la rédaction' } };
+    await act(async () => setDayGalleryLocal(day6record.key, [newPhoto, ...day6record.images.slice(1)]));
+    expect(viewer(days[5]).getAttribute('src')).toBe(newPhoto.url);
+    expect(card(5).alt).toBe(newPhoto.alt_i18n.fr);
+    const day2record = saved.find(({ key }) => key.endsWith('.2.cirf-d2'));
+    await act(async () => setDayGalleryLocal(day2record.key, [{ ...day2record.images[0], alt_i18n: { fr: 'Description rédigée' } }]));
+    expect(viewer(days[1]).alt).toBe('Description rédigée');
+    expect(card(1).alt).toBe('Description rédigée');
+  } finally {
+    await act(async () => root.unmount());
+    saved.forEach(({ key }) => setDayGalleryLocal(key, null));
+    mockPageNamespace = mockShort;
+    mockLang = 'es';
+    global.IS_REACT_ACT_ENVIRONMENT = previous;
+  }
+});
+
+test('the six-night corrections agree between the public daily viewer and the chronology in every language', async () => {
+  const previous = global.IS_REACT_ACT_ENVIRONMENT;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const view = document.createElement('div');
+  const root = createRoot(view);
+  const cases = [
+    [PROGRAM_ME_67, 4, sixNightKeys.atlas], [PROGRAM_ME_67, 6, sixNightKeys.erg],
+    [PROGRAM_EM_67, 4, sixNightKeys.todra], [PROGRAM_EM_67, 5, sixNightKeys.mgoun],
+    [PROGRAM_MEM_67, 1, sixNightKeys.arrival], [PROGRAM_MEM_67, 3, sixNightKeys.crossing],
+  ];
+  const manifest = require('../../public/supabase-images.json');
+  const matches = (src) => galleryPhotoIdentity(src);
+  try {
+    await act(async () => cases.forEach(([, , key]) => setDayGalleryLocal(key, manifest.galleries.find((g) => g.key === key).images)));
+    for (const [program, dayIndex, key] of cases) {
+      mockPageNamespace = key.split('.day.')[0];
+      const day = program.days[dayIndex - 1];
+      const source = getDayGallery(key);
+      const corrected = correctSixNightDayGallery(key, source);
+      for (const lang of ['es', 'en', 'fr']) {
+        mockLang = lang;
+        await act(async () => root.render(<React.Fragment key={key}>
+          <DayImageGallery day={day} dayIndex={dayIndex} dayNum={`0${dayIndex}`} />
+          <JourneyChronology days={program.days} lang={lang} />
+        </React.Fragment>));
+        const viewer = view.querySelector(`[data-testid="day-gallery-viewer-${day.id}"] img`);
+        const timeline = view.querySelector(`[data-testid="journey-chronology-day-${dayIndex}"] img`);
+        for (const image of [viewer, timeline]) {
+          expect(matches(image.getAttribute('src'))).toBe(matches(corrected[0].url));
+          expect(image.alt).toBe(sixNightDayPhotoCopy(key, corrected[0].url).alt[lang]);
+        }
+        expect(view.querySelectorAll('[data-thumb-idx]')).toHaveLength(corrected.length);
+      }
+      expect(getDayGallery(key)).toBe(source);
+    }
+  } finally {
+    await act(async () => root.unmount());
+    cases.forEach(([, , key]) => setDayGalleryLocal(key, null));
     mockPageNamespace = mockShort;
     mockLang = 'es';
     global.IS_REACT_ACT_ENVIRONMENT = previous;

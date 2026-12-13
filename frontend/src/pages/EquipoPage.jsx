@@ -18,6 +18,7 @@ import { SlotScope } from "@/components/slotScope";
 import { E, EImg } from "@/components/EditableSection";
 import { TEAM_MEMBERS as TEAM } from "@/lib/teamMembers";
 import FounderContactModal from "@/components/FounderContactModal";
+import { TEAM_CARD_PHOTOS, editorialCardPhotoProps } from "@/lib/editorialCardPhotos";
 
 const DOC_TITLES = {
   es: "Equipo · Conoce Xaluca Tours",
@@ -559,6 +560,8 @@ const XalucaEcosystem = ({ lang }) => (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#2C2621]/10 border border-[#2C2621]/10">
             {COPY.ecosystem.areas.map((a, i) => {
               const Icon = ICON_MAP[a.icon] || Sparkles;
+              const photo = TEAM_CARD_PHOTOS[a.id];
+              const { fallback = a.image, ...photoProps } = editorialCardPhotoProps(photo, a.image);
               return (
                 <article
                   key={a.id}
@@ -568,11 +571,12 @@ const XalucaEcosystem = ({ lang }) => (
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#EDE4D6]">
                     <EImg
                       name={`${a.id}.image`}
-                      src={a.image}
+                      src={fallback}
                       alt={pick(a.title, lang)}
+                      {...photoProps}
                       aspectRatio="16/10"
                       imgProps={{ loading: "lazy" }}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${photo?.position || ""}`}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1513]/55 via-transparent to-transparent" aria-hidden="true" />
                     <span className="absolute bottom-4 left-4 font-serif-x text-3xl text-white tabular-nums drop-shadow-sm">

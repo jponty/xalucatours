@@ -21,6 +21,7 @@ const reviewedMosaicPhoto = (path, context, caption, alt) => {
 // slots. Only retire them where they conflict with the reviewed photo.
 const OLD_MOSAIC_1 = MEDIA("library/migrated_19e52ca3efba4563a981d0c9005eae34.webp");
 const OLD_MOSAIC_2 = MEDIA("library/migrated_af39b14dee9d4ce4a67758e953ffd77e.webp");
+const AIT_BEN_HADDOU_PANORAMA = MEDIA("slots/sur-gallery-atlas-sahara.image.4/dfbec50f1cef4f2b83251a7969bf7a39.webp");
 
 /* =====================================================================
    /viajes/surdemarruecos
@@ -56,6 +57,17 @@ export const SUR_GALLERIES = [
         ),
       ),
       { src: U("photo-1597212618440-806262de4f6b"), caption: T("Gargantas del Dades", "Dades Gorges", "Gorges du Dadès") },
+      {
+        // Keep the editor's panorama and its original file; only move its public placement.
+        src: AIT_BEN_HADDOU_PANORAMA,
+        caption: T("Ksar de Aït Ben Haddou", "Ksar of Aït Ben Haddou", "Ksar d’Aït Ben Haddou"),
+        alt: T(
+          "Pueblo fortificado de adobe en una colina, con un granero en la cima y árboles junto al río",
+          "Fortified earthen village on a hill, with a granary on top and trees by the river",
+          "Village fortifié en terre sur une colline, avec un grenier au sommet et des arbres au bord de la rivière",
+        ),
+        wide: true,
+      },
     ],
   },
   // 2 · Puerta del desierto · Merzouga y el Erg Chebbi
@@ -96,7 +108,22 @@ export const SUR_GALLERIES = [
       },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra") },
       { src: U("photo-1542401886-65d6c61db217"), caption: T("Dunas del Sáhara", "Sahara dunes", "Dunes du Sahara") },
-      { src: U("photo-1539020140153-e479b8c22e70"), caption: T("Oasis de Skoura", "Skoura oasis", "Oasis de Skoura") },
+      {
+        src: "/gallery-photos/skoura-amridil-palm-grove.jpg",
+        supersedes: [AIT_BEN_HADDOU_PANORAMA],
+        caption: T("La kasbah Amridil en el oasis de Skoura", "Amridil Kasbah in the Skoura oasis", "La kasbah Amridil dans l’oasis de Skoura"),
+        alt: T(
+          "Torres de adobe de la kasbah Amridil entre las palmeras de Skoura",
+          "Earthen towers of Amridil Kasbah among the palm trees of Skoura",
+          "Tours en terre de la kasbah Amridil parmi les palmiers de Skoura",
+        ),
+        credit: {
+          author: "Maureen",
+          source: "https://commons.wikimedia.org/wiki/File:Amerhidil_Qasbah_04_-_amerune.jpg",
+          license: "CC BY 2.0",
+          licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+        },
+      },
       { src: U("photo-1547234935-80c7145ec969"),    caption: T("Mercado bereber del Atlas", "Atlas Berber market", "Marché berbère de l'Atlas") },
     ],
   },

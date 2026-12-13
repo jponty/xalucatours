@@ -11,7 +11,7 @@ const sidiAliKey = "viajes.gransur.ozz_sidiali_fez.programa_6n_7d.day.5.ozf67-d5
 const mgoun = VERIFIED_PLACE_PHOTOS["poi.gargantas-mgoun.gallery.0"];
 const boutaghrar = VERIFIED_PLACE_PHOTOS["poi.boutaghrar.gallery.1"];
 const sidiAli = SIDIALI_LAKE_PHOTOS[1];
-const todra = {
+export const ATLAS_TODRA_PHOTO = {
   src: "/gallery-photos/todra-gorge-road.jpg",
   caption: T("Gargantas del Todra", "Todra Gorges", "Gorges du Todra"),
   alt: T(
@@ -51,7 +51,7 @@ const identity = galleryPhotoIdentity;
 const matches = (src, expected) => Boolean(src) && identity(src) === identity(expected);
 const replacements = new Map([
   [mgounKey, [khamlia.src, mgoun]],
-  [todraKey, [ziz.src, todra]],
+  [todraKey, [ziz.src, ATLAS_TODRA_PHOTO]],
   [sidiAliKey, [caravan, sidiAli]],
 ]);
 

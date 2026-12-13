@@ -17,6 +17,7 @@ import EditableImage from "@/components/EditableImage";
 import HeroMonogram from "@/components/HeroMonogram";
 import { SlotScope } from "@/components/slotScope";
 import Img from "@/components/Img";
+import { MOROCCO_EXPERIENCE_PHOTOS, editorialCardPhotoProps } from "@/lib/editorialCardPhotos";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
@@ -543,6 +544,7 @@ const ExperienceCard = ({ item, lang }) => {
           name="image"
           fallback={item.image}
           alt={pick(item.title, lang)}
+          {...editorialCardPhotoProps(MOROCCO_EXPERIENCE_PHOTOS[item.id], item.image)}
           aspectRatio="auto"
           imgProps={{ loading: "lazy" }}
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"

@@ -7,7 +7,7 @@ import { ESCAPADAS_GALLERIES, MARRUECOS_GALLERIES, SUR_GALLERIES } from "@/lib/s
 import SectionGallery from "./SectionGallery";
 
 jest.mock("@/contexts/EditModeContext", () => ({ useEditMode: () => ({ editMode: false }) }));
-jest.mock("@/contexts/LanguageContext", () => ({ useLanguage: jest.fn() }));
+jest.mock("@/contexts/LanguageContext", () => ({ useLanguage: jest.fn(), pick: (value, lang) => value?.[lang] || value?.es }));
 jest.mock("@/lib/supabaseImages", () => ({ loadSupabaseImages: jest.fn() }));
 jest.mock("react-router-dom", () => ({ useLocation: () => ({ pathname: "/viajes/escapadas" }) }));
 jest.mock("./ImageLibraryPicker", () => () => null);
@@ -24,6 +24,7 @@ const placements = [
   ["escapadas-gallery-tanger", ESCAPADAS_GALLERIES[4], 3, "library/migrated_af39b14dee9d4ce4a67758e953ffd77e.webp"],
   ["sur-gallery-kasbahs", SUR_GALLERIES[0], 1, "slots/sur-gallery-kasbahs.image.1/6f2c82c4450a4f7f8c56adbc489fd164.webp"],
   ["sur-gallery-atlas-sahara", SUR_GALLERIES[2], 1, "slots/sur-gallery-atlas-sahara.image.1/17a2d787245649b486cb1d24fa1da10d.webp"],
+  ["sur-gallery-atlas-sahara", SUR_GALLERIES[2], 4, "slots/sur-gallery-atlas-sahara.image.4/dfbec50f1cef4f2b83251a7969bf7a39.webp"],
   ["sur-gallery-essaouira", SUR_GALLERIES[3], 5, "library/pexels_34187909_c5ff32cd.webp"],
   ["marruecos-gallery-intro", MARRUECOS_GALLERIES[0], 1, "library/pexels_12117907_b4832f4d.jpg"],
 ];
@@ -33,6 +34,8 @@ const galleries = Array.from(new Map(placements).entries());
 
 test("localizes corrected captions and alt texts without replacing correct live photos", async () => {
   const tg = ESCAPADAS_GALLERIES[4];
+  const skoura = SUR_GALLERIES[2].images[4];
+  const aitBenHaddou = SUR_GALLERIES[0].images[6];
   const newer = "https://example.test/editor-selection.webp";
   loadSupabaseImages.mockResolvedValue({
     slots: [
@@ -47,6 +50,8 @@ test("localizes corrected captions and alt texts without replacing correct live 
       }),
       { slot_id: "updated.image.0", url: newer, alt_i18n: { es: "Texto del editor" } },
       { slot_id: "cleared.image.0", url: tg.images[0].supersedes[0], cleared: true },
+      { slot_id: "updated-skoura.image.0", url: newer, alt_i18n: { es: "Otra imagen del editor" } },
+      { slot_id: "cleared-skoura.image.0", url: aitBenHaddou.src, cleared: true },
     ],
   });
 
@@ -67,6 +72,8 @@ test("localizes corrected captions and alt texts without replacing correct live 
           ))}
           <SectionGallery testid="updated" images={[tg.images[0]]} />
           <SectionGallery testid="cleared" images={[tg.images[0]]} />
+          <SectionGallery testid="updated-skoura" images={[skoura]} />
+          <SectionGallery testid="cleared-skoura" images={[skoura]} />
         </>,
       ));
 
@@ -78,7 +85,7 @@ test("localizes corrected captions and alt texts without replacing correct live 
         expect(image.alt).toBe(alt[lang]);
         expect(alt[lang]).not.toBe(caption[lang]);
         const actual = galleryPhotoIdentity(image.getAttribute("src"));
-        const replacesLivePhoto = gallery === tg;
+        const replacesLivePhoto = gallery === tg || src === skoura.src;
         expect(actual).toBe(galleryPhotoIdentity(replacesLivePhoto ? src : savedUrl(file)));
         expect(actual === galleryPhotoIdentity(savedUrl(file))).toBe(!replacesLivePhoto);
 
@@ -93,6 +100,17 @@ test("localizes corrected captions and alt texts without replacing correct live 
       expect(updated.getAttribute("src")).toBe(newer);
       if (lang === "es") expect(updated.alt).toBe("Texto del editor");
       expect(container.querySelector('img[data-cms-image-slot="cleared.image.0"]')).toBeNull();
+      const restored = container.querySelector('[data-testid="sur-gallery-kasbahs-image-6"]');
+      const restoredImage = restored.querySelector('img[data-cms-image-slot]');
+      expect(restored.textContent).toContain(aitBenHaddou.caption[lang]);
+      expect(restoredImage.alt).toBe(aitBenHaddou.alt[lang]);
+      expect(galleryPhotoIdentity(restoredImage.src)).toBe(galleryPhotoIdentity(skoura.supersedes[0]));
+      const credits = container.querySelectorAll('[data-testid="sur-gallery-atlas-sahara-image-4"] [data-testid="verified-place-photo-credit"] a');
+      expect([...credits].map((link) => link.href)).toEqual([skoura.credit.source, skoura.credit.licenseUrl]);
+      expect(container.querySelector('img[data-cms-image-slot="updated-skoura.image.0"]').src).toBe(newer);
+      expect(container.querySelector('[data-testid="updated-skoura"] [data-testid="verified-place-photo-credit"]')).toBeNull();
+      expect(container.querySelector('img[data-cms-image-slot="cleared-skoura.image.0"]')).toBeNull();
+      expect(container.querySelector('[data-testid="cleared-skoura"] [data-testid="verified-place-photo-credit"]')).toBeNull();
     }
   } finally {
     await act(async () => root.unmount());

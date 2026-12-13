@@ -2,6 +2,7 @@ import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { TEAM_MEMBERS } from "@/lib/teamMembers";
 import { getTestimonialsForThemes } from "@/lib/testimonials";
+import { TEAM_CARD_PHOTOS } from "@/lib/editorialCardPhotos";
 
 jest.mock("react-router-dom", () => ({
   Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a>,
@@ -17,7 +18,7 @@ jest.mock("@/components/EditableImage", () => ({ fallback, alt }) => <img src={f
 jest.mock("@/components/slotScope", () => ({ SlotScope: ({ children }) => <>{children}</> }));
 jest.mock("@/components/EditableSection", () => ({
   E: ({ as: Tag = "span", defaults }) => <Tag>{defaults.es}</Tag>,
-  EImg: ({ src, alt }) => <img src={src} alt={alt} />,
+  EImg: ({ src, alt, describeSource }) => <img src={src} alt={describeSource?.(src, "es") || alt} />,
 }));
 jest.mock("@/components/FounderContactModal", () => ({ open, initialRecipient, contactType, onOpenChange }) => open ? (
   <div role="dialog" data-recipient={initialRecipient} data-contact-type={contactType}>
@@ -85,5 +86,11 @@ describe("the complete Xaluca team", () => {
   test("does not attribute another person's testimonials to Magda", () => {
     const magda = TEAM_MEMBERS.find((member) => member.id === "magda");
     expect(getTestimonialsForThemes([magda.reviewTheme], 6, { pad: false })).toEqual([]);
+  });
+
+  test.each(Object.entries(TEAM_CARD_PHOTOS))("shows the reviewed photo and alt on the %s card", (id, photo) => {
+    const image = container.querySelector(`[data-testid="eq-ecosystem-${id}"] img`);
+    expect(image.getAttribute("src")).toBe(photo.src);
+    expect(image.alt).toBe(photo.alt.es);
   });
 });

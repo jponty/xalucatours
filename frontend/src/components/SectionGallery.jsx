@@ -6,6 +6,7 @@ import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import xMonogram from "@/assets/monograma-x-white.png";
 import ImageContactBubble from "@/components/ImageContactBubble";
 import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
+import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 
 /* ============================================================
    SectionGallery — Editorial mosaic gallery used inside the
@@ -28,10 +29,13 @@ const pickLang = (val, lang) => {
 };
 
 function SectionGalleryPhotoCopy({ image, slot, children }) {
-  const saved = useImageSlotValue(image.reviewedCopy ? slot : null);
+  const saved = useImageSlotValue(image.reviewedCopy || image.credit ? slot : null);
+  const savedSource = galleryPhotoIdentity(saved?.url);
   const active = image.reviewedCopy && !saved?.cleared
-    && galleryPhotoIdentity(saved?.url || image.src) === galleryPhotoIdentity(image.reviewedCopy.editorSource);
-  return children(active ? image.reviewedCopy : image);
+    && (savedSource || galleryPhotoIdentity(image.src)) === galleryPhotoIdentity(image.reviewedCopy.editorSource);
+  const credited = image.credit && !saved?.cleared
+    && (!savedSource || [image.src, ...(image.supersedes || [])].some((src) => galleryPhotoIdentity(src) === savedSource));
+  return children(active ? image.reviewedCopy : image, credited ? image.credit : null);
 }
 
 export default function SectionGallery({
@@ -95,10 +99,10 @@ export default function SectionGallery({
         <div className="grid grid-cols-12 gap-3 md:gap-4">
           {images.map((img, i) => (
             <SectionGalleryPhotoCopy key={`${testid}-img-${i}`} image={img} slot={`${testid}.image.${i}`}>
-              {(copy) => (
+              {(copy, credit) => (
             <figure
               data-testid={`${testid}-image-${i}`}
-              className={`group relative overflow-hidden bg-[#1A1513] ${SPAN_CLASSES[i % SPAN_CLASSES.length]}`}
+              className={`group relative overflow-hidden bg-[#1A1513] ${img.wide ? "col-span-12 aspect-[16/9] md:aspect-[5/2]" : SPAN_CLASSES[i % SPAN_CLASSES.length]}`}
             >
               <EditableImage
                 slot={`${testid}.image.${i}`}
@@ -127,13 +131,18 @@ export default function SectionGallery({
                 className="pointer-events-none select-none absolute bottom-3 right-3 w-10 h-10 md:w-12 md:h-12 object-contain opacity-90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] z-[3]"
               />
 
-              <span className="absolute left-5 right-16 bottom-5 text-left pointer-events-none">
+              <span className="absolute left-5 right-16 bottom-5 z-[4] text-left pointer-events-none">
                 <span className="block text-[10px] tracking-[0.3em] uppercase text-[#FDFBF7]/70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="block font-serif-x text-[#FDFBF7] text-base md:text-lg leading-snug mt-1 line-clamp-2">
                   {pickLang(copy.caption, lang)}
                 </span>
+                {credit && (
+                  <span className="pointer-events-auto mt-1 inline-block bg-[#1A1513]/80 px-1.5 py-0.5 text-[#FDFBF7]">
+                    <VerifiedPlacePhotoCredit credit={credit} lang={lang} />
+                  </span>
+                )}
               </span>
 
               {/* Quick contact bubble — top-left of every image.
@@ -144,7 +153,7 @@ export default function SectionGallery({
                   from `md` upward. */}
               {showContact && (() => {
                 const pos = i % SPAN_CLASSES.length;
-                const smallOnMobile = pos !== 0 && pos !== 3; // col-span-6 tiles
+                const smallOnMobile = !img.wide && pos !== 0 && pos !== 3; // col-span-6 tiles
                 const bubble = (
                   <ImageContactBubble slug={`${testid}-${i}`} align="left" vertical="top" zClass="z-[10]" />
                 );

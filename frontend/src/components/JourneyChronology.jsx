@@ -10,6 +10,7 @@ import { granSurDayPhotoCopy } from "@/lib/granSurDayPhotos";
 import { isRetiredMarrakechEssaouiraAlt, marrakechEssaouiraPhotoCopy, marrakechEssaouiraReplacement } from "@/lib/marrakechEssaouiraDayPhotos";
 import { galleryAuthoredAlt } from "@/lib/galleryPhotoAlt";
 import { atlasDayPhotoCopy, atlasDayPhotoReplacement } from "@/lib/atlasDayPhotos";
+import { correctSixNightDayGallery, sixNightDayPhotoCopy } from "@/lib/sixNightDayPhotos";
 import { correctEnduroDayGallery, enduroAuthoredAlt, enduroDayPhotoCopy, isEnduroDayGallery } from "@/lib/adventurePhotos";
 import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
@@ -192,7 +193,8 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear, imagesReady }) => {
   const managedGallery = useDayGallery(indexedKey, { includeEmpty: isNewYear });
   const saved = useImageSlotValue(isNewYear ? newYearPhotoSlot(day.id) : `${legacyBase}.image`);
   const gallery = isNewYear ? managedGallery ?? newYearDefaultGallery(day, saved) : managedGallery;
-  const displayedGallery = gallery && correctEnduroDayGallery(indexedKey, gallery, (image) => image?.url);
+  const displayedGallery = gallery && correctEnduroDayGallery(indexedKey,
+    correctSixNightDayGallery(indexedKey, gallery), (image) => image?.url);
   const featured = displayedGallery?.find((image) => image?.url);
   const fromSlot = !isNewYear && !featured && saved?.url && !saved.cleared;
   const rawImage = imagesReady ? resolveGalleryUrl(featured?.url || (fromSlot && saved.url)
@@ -203,13 +205,13 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear, imagesReady }) => {
   const enduroPhoto = enduroDayPhotoCopy(indexedKey, selectedImage);
   const reviewedPhoto = replacement || enduroPhoto || northDayPhotoCopy(indexedKey, selectedImage)
     || granSurDayPhotoCopy(indexedKey, selectedImage) || marrakechEssaouiraPhotoCopy(indexedKey, selectedImage)
-    || atlasDayPhotoCopy(indexedKey, selectedImage);
+    || atlasDayPhotoCopy(indexedKey, selectedImage) || sixNightDayPhotoCopy(indexedKey, selectedImage);
   const rawAlt = replacement ? "" : featured
     ? (featured.alt_i18n?.[lang] || featured.alt) : (fromSlot && saved.alt_i18n?.[lang]);
   const cleanAlt = galleryAuthoredAlt(rawAlt);
   const authoredAlt = isEnduroDayGallery(indexedKey) ? enduroAuthoredAlt(cleanAlt) : cleanAlt;
   const usableAlt = !isRetiredMarrakechEssaouiraAlt(indexedKey, selectedImage, authoredAlt)
-    && (!reviewedPhoto || !Object.values(day.title || {}).includes(authoredAlt)) ? authoredAlt : "";
+    && (!reviewedPhoto || (!Object.values(day.title || {}).includes(authoredAlt) && authoredAlt !== reviewedPhoto.legacyAlt)) ? authoredAlt : "";
   const description = isNewYear
     ? newYearPhotoCaption(selectedImage || null, lang)
       || usableAlt
@@ -262,7 +264,7 @@ const ChronologyDayCard = ({ day, index, lang, t, isNewYear, imagesReady }) => {
           <p className="mt-3 min-h-[80px] text-xs leading-5 text-[#FDFBF7]/60 xl:text-[13px]">
             {summary}
           </p>
-          {reviewedPhoto && (
+          {reviewedPhoto?.caption && (
             <p data-testid={`journey-chronology-caption-${index + 1}`} className="mb-3 text-xs text-[#FDFBF7]/75">
               {pick(reviewedPhoto.caption, lang)}
             </p>

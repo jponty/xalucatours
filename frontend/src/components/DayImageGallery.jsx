@@ -23,6 +23,7 @@ import { northDayPhotoCopy, northDayPhotoReplacement } from "@/lib/northDayPhoto
 import { isRetiredMarrakechEssaouiraAlt, marrakechEssaouiraPhotoCopy, marrakechEssaouiraReplacement } from "@/lib/marrakechEssaouiraDayPhotos";
 import { galleryAuthoredAlt } from "@/lib/galleryPhotoAlt";
 import { atlasClonedGalleryReplacement, atlasDayPhotoCopy, atlasDayPhotoReplacement } from "@/lib/atlasDayPhotos";
+import { correctSixNightDayGallery, sixNightDayPhotoCopy } from "@/lib/sixNightDayPhotos";
 import { correctEnduroDayGallery, enduroAuthoredAlt, enduroDayPhotoCopy, isEnduroDayGallery } from "@/lib/adventurePhotos";
 import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import grupXalucaLogo from "@/assets/grup-xaluca-logo.webp";
@@ -127,7 +128,7 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
 
   const slides = useMemo(() => {
     const restored = atlasClonedGalleryReplacement(galleryKey, dynamic);
-    const photos = restored ? restored.map(({ src }) => ({ url: src })) : dynamic;
+    const photos = restored ? restored.map(({ src }) => ({ url: src })) : correctSixNightDayGallery(galleryKey, dynamic);
     const candidates = photos?.length
       ? photos.map((im, i) => ({
         id: `dyn-${i}`,
@@ -159,7 +160,8 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
   const current = slides[safeActive] || slides[0];
   const photoCopy = (src) => enduroDayPhotoCopy(galleryKey, src)
     || northDayPhotoCopy(galleryKey, src) || granSurDayPhotoCopy(galleryKey, src)
-    || marrakechEssaouiraPhotoCopy(galleryKey, src) || atlasDayPhotoCopy(galleryKey, src);
+    || marrakechEssaouiraPhotoCopy(galleryKey, src) || atlasDayPhotoCopy(galleryKey, src)
+    || sixNightDayPhotoCopy(galleryKey, src);
   const photoAlt = (slide, src = slideSource(slide)) => {
     const rawAlt = slide.slot ? getImageSlot(slide.slot)?.alt_i18n?.[lang] : (slide.altI18n?.[lang] || slide.alt);
     const cleanAlt = galleryAuthoredAlt(rawAlt);
@@ -167,13 +169,14 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
     const reviewed = photoCopy(src);
     // Keep an explicit image description; an itinerary title copied into
     // the field isn't a description of a specific image.
-    const sameAsDay = Object.values(day.title || {}).includes(authored);
+    const sameAsDay = Object.values(day.title || {}).includes(authored) || authored === reviewed?.legacyAlt;
     return (authored && (!reviewed || !sameAsDay) && !isRetiredMarrakechEssaouiraAlt(galleryKey, src, authored) ? authored : null)
       || (reviewed && pick(reviewed.alt, lang))
       || imageBankAlt(src, lang);
   };
   const activeSource = current && slideSource(current);
   const activePhotoCopy = activeSource && photoCopy(activeSource);
+  const activeCaption = activePhotoCopy?.caption && pick(activePhotoCopy.caption, lang);
   const thumbnailLabel = (slide, index) => {
     const description = photoAlt(slide);
     return `${controls.image} ${index + 1}${description ? ` · ${description}` : ""}`;
@@ -341,9 +344,9 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
           <ImageContactBubble slug={`gallery-day-${idx1}`} align="left" zClass="z-[10]" />
         </div>
 
-        {activePhotoCopy && (
+        {(activeCaption || activePhotoCopy?.credit) && (
           <div className="mt-2 text-sm text-[#5C5046]">
-            <p data-testid={`day-gallery-caption-${day.id}`} aria-live="polite">{pick(activePhotoCopy.caption, lang)}</p>
+            {activeCaption && <p data-testid={`day-gallery-caption-${day.id}`} aria-live="polite">{activeCaption}</p>}
             <VerifiedPlacePhotoCredit credit={activePhotoCopy.credit} lang={lang} />
           </div>
         )}
@@ -471,9 +474,9 @@ export const DayImageGallery = ({ day, dayLabel, dayNum, dayIndex }) => {
             )}
           </div>
 
-          {activePhotoCopy && (
+          {(activeCaption || activePhotoCopy?.credit) && (
             <div className="shrink-0 px-4 pb-1 text-center text-sm text-[#FDFBF7]">
-              <p data-testid={`day-gallery-lightbox-caption-${day.id}`} aria-live="polite">{pick(activePhotoCopy.caption, lang)}</p>
+              {activeCaption && <p data-testid={`day-gallery-lightbox-caption-${day.id}`} aria-live="polite">{activeCaption}</p>}
               <VerifiedPlacePhotoCredit credit={activePhotoCopy.credit} lang={lang} />
             </div>
           )}
