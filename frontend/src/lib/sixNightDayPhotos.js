@@ -32,7 +32,7 @@ const ergChebbi = photo("slots/landmark.erg-chebbi-duna.gallery.0/4b75b467f54b4d
   T("El sol bajo sobre el Erg Chebbi", "Low sun over Erg Chebbi", "Soleil bas sur l’erg Chebbi"),
   T("Dos siluetas sobre una duna del Erg Chebbi, con el sol bajo en el horizonte", "Two silhouettes on an Erg Chebbi dune, with the sun low on the horizon", "Deux silhouettes sur une dune de l’erg Chebbi, avec le soleil bas sur l’horizon"),
 );
-const tizi = {
+export const TIZI_PASS_PHOTO = {
   src: "/gallery-photos/tizi-ntichka-road.jpg",
   caption: T("Paso del Tizi n’Tichka", "Tizi n’Tichka pass", "Col du Tizi n’Tichka"),
   alt: T("Carretera de montaña que serpentea por las laderas ocres del Alto Atlas", "Mountain road winding through the ochre slopes of the High Atlas", "Route de montagne serpentant sur les versants ocre du Haut Atlas"),
@@ -109,7 +109,7 @@ const rules = {
   [days.erg]: { retire: known([oman]), insert: [ergChebbi] },
   [days.mgoun]: { retire: known([todraEditor.src]), insert: [mgoun] },
   [days.arrival]: { retire: known([...highAtlas, ...dadesHotel].map(({ src }) => src)), insert: [], empty: marrakech[0] },
-  [days.crossing]: { retire: known(marrakech.map(({ src }) => src)), insert: [tizi] },
+  [days.crossing]: { retire: known(marrakech.map(({ src }) => src)), insert: [TIZI_PASS_PHOTO] },
 };
 const reviews = {
   [days.atlas]: rules[days.atlas].insert,
@@ -117,7 +117,7 @@ const reviews = {
   [days.todra]: [todraEditor],
   [days.mgoun]: [mgoun],
   [days.arrival]: marrakech,
-  [days.crossing]: [tizi, ...highAtlas, ...dadesHotel],
+  [days.crossing]: [TIZI_PASS_PHOTO, ...highAtlas, ...dadesHotel],
 };
 
 // Render only: leave every stored photo and its metadata intact. Remove

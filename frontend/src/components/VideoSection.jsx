@@ -2,7 +2,10 @@ import React, { useRef, useState, useEffect, useCallback } from "react";
 import { Play, Pause, Volume2, VolumeX, Headset } from "lucide-react";
 import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { useEditMode } from "@/contexts/EditModeContext";
-import { EditableImage } from "@/components/EditableImage";
+import { EditableImage, useImageSlotValue } from "@/components/EditableImage";
+import { VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
+import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
+import { isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
 import {
   subscribeNarration,
   getNarrationState,
@@ -36,6 +39,7 @@ export default function VideoSection({
   src,
   audioSrc = DEFAULT_NARRATION_AUDIO,
   poster,
+  posterPhoto,
   describePoster,
   eyebrow,
   title,
@@ -45,6 +49,12 @@ export default function VideoSection({
 }) {
   const { lang } = useLanguage();
   const { editMode } = useEditMode();
+  const posterSlot = `video.${testid}.poster`;
+  const savedPoster = useImageSlotValue(posterPhoto ? posterSlot : null);
+  const posterCredit = isVerifiedPlacePhotoActive(posterPhoto, savedPoster) ? posterPhoto.credit : null;
+  const describeActivePoster = posterPhoto
+    ? (url) => galleryPhotoIdentity(url) === galleryPhotoIdentity(posterPhoto.src) ? pick(posterPhoto.alt, lang) : ""
+    : describePoster;
   const isAudio = Boolean(audioSrc);
   const videoRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
@@ -172,10 +182,12 @@ export default function VideoSection({
               video mode it sits behind the video; in audio mode it is the
               permanent cinematic background. */}
           <EditableImage
-            slot={`video.${testid}.poster`}
-            fallback={poster}
-            alt={!describePoster && title ? pick(title, lang) : ""}
-            describeSource={describePoster}
+            slot={posterSlot}
+            fallback={posterPhoto?.src || poster}
+            supersedes={posterPhoto?.supersedes}
+            alt={!describeActivePoster && title ? pick(title, lang) : ""}
+            describeSource={describeActivePoster}
+            sizes={posterPhoto ? "(max-width: 767px) calc(100vw - 48px), (max-width: 1279px) calc(100vw - 96px), 1184px" : undefined}
             aspectRatio="16/9"
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -262,7 +274,11 @@ export default function VideoSection({
         <div className="md:hidden mt-6 max-w-xl">
           {textContent}
         </div>
-
+        {posterCredit && (
+          <div className="mt-3 text-right text-[#FDFBF7]/75">
+            <VerifiedPlacePhotoCredit credit={posterCredit} lang={lang} />
+          </div>
+        )}
       </div>
     </section>
   );

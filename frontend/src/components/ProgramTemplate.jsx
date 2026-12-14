@@ -41,6 +41,7 @@ import JourneyStoryPostcard from "@/components/JourneyStoryPostcard";
 import TripCustomizationSection from "@/components/TripCustomizationSection";
 import { journeyPostcardFor } from "@/lib/journeyPostcards";
 import { programAudioGuideForRoute } from "@/lib/programAudioGuides";
+import { LEGACY_AUDIO_POSTERS, PROGRAM_AUDIO_POSTERS } from "@/lib/programAudioPosters";
 import { hasHiddenProgramPrices } from "@/lib/programPricing";
 import { SHOW_TRIP_BOTTOM_NAV } from "@/lib/featureFlags";
 
@@ -842,6 +843,7 @@ export default function ProgramTemplate({ program, variant = "da", flipbookSrc, 
   );
   const journeyPostcard = journeyPostcardFor(routeId);
   const programAudioSrc = programAudioGuideForRoute(routeId, lang);
+  const audioPoster = PROGRAM_AUDIO_POSTERS[routeId] || { src: tripHeroImage(routeId) || program.days?.[0]?.image };
   const programAudioLabel = [vt.title, pick(program.duration, lang)]
     .filter(Boolean)
     .join(" · ");
@@ -872,7 +874,7 @@ export default function ProgramTemplate({ program, variant = "da", flipbookSrc, 
     <VideoSection
       testid={`program-audio-${routeId || program.duration_key}`}
       audioSrc={programAudioSrc}
-      poster="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=2400&q=85"
+      posterPhoto={{ ...audioPoster, supersedes: LEGACY_AUDIO_POSTERS }}
       eyebrow={programAudioLabel}
       title={{
         es: "Deja que te contemos la ruta.",

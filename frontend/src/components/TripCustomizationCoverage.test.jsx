@@ -4,6 +4,8 @@ import fs from "fs";
 import path from "path";
 import { TRIP_PROGRAMS } from "@/lib/tripPrograms";
 import { hasHiddenProgramPrices } from "@/lib/programPricing";
+import { programAudioGuideForRoute } from "@/lib/programAudioGuides";
+import { LEGACY_AUDIO_POSTERS, PROGRAM_AUDIO_POSTERS } from "@/lib/programAudioPosters";
 import { pathFor } from "@/lib/routes";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "react-router-dom";
@@ -49,7 +51,10 @@ jest.mock("./PricingSection", () => ({ id, routeId }) => (
 jest.mock("./FromPrice", () => () => null);
 jest.mock("./DownloadProgramModal", () => () => null);
 jest.mock("./WhatsAppContactModal", () => ({ requestWhatsAppContact: jest.fn() }));
-jest.mock("./VideoSection", () => () => null);
+jest.mock("./VideoSection", () => ({ testid, audioSrc, posterPhoto }) => (
+  <section data-testid={testid} data-audio={audioSrc} data-poster={posterPhoto?.src}
+    data-supersedes={posterPhoto?.supersedes?.join(" ")} />
+));
 jest.mock("./JourneyChronology", () => () => <section id="journey-chronology" data-testid="journey-chronology" />);
 jest.mock("./TripFloatingActions", () => ({ sectionIds }) => <nav data-testid="trip-shortcuts" data-targets={sectionIds.join(" ")} />);
 jest.mock("./JourneyStoryPostcard", () => () => <section data-testid="journey-story-postcard" />);
@@ -84,6 +89,19 @@ describe.each(["es", "en", "fr"])("customization rollout in %s", (lang) => {
     const Page = pageFor(routeId);
     const container = document.createElement("div");
     container.innerHTML = renderToStaticMarkup(<Page />);
+    const audio = programAudioGuideForRoute(routeId, lang);
+    const player = container.querySelector(`[data-testid="program-audio-${routeId}"]`);
+    const pending = container.querySelector(`[data-testid="program-audio-pending-${routeId}"]`);
+    if (audio) {
+      expect(player.dataset.audio).toBe(audio);
+      expect(player.dataset.poster).toBe(PROGRAM_AUDIO_POSTERS[routeId].src);
+      expect(player.dataset.supersedes).toBe(LEGACY_AUDIO_POSTERS.join(" "));
+      expect(pending).toBeNull();
+    } else {
+      expect(player).toBeNull();
+      if (routeId !== "tourFinDeAno2025") expect(pending).not.toBeNull();
+    }
+
     const sections = container.querySelectorAll('[data-testid="trip-customization"]');
     expect(sections).toHaveLength(1);
     expect(sections[0].previousElementSibling.dataset.testid).toBe(
