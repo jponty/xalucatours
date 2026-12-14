@@ -15,7 +15,7 @@ import { pathFor } from "@/lib/routes";
 import { IMG, banner } from "@/lib/imageBank";
 import { REGIONS as CLIMATE_REGIONS } from "@/lib/bestTimeData";
 import EditableImage from "@/components/EditableImage";
-import { useVerifiedPlacePhoto, VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
+import { GuidePhotoFigure, useVerifiedPlacePhoto, VerifiedPlacePhotoCredit } from "@/components/VerifiedPlacePhoto";
 import HeroMonogram from "@/components/HeroMonogram";
 import CardBrandOverlay from "@/components/CardBrandOverlay";
 import FromPrice from "@/components/FromPrice";
@@ -1040,15 +1040,16 @@ const DestinationsMap = ({ lang }) => {
                 data-testid={`qvm-map-detail-${active.card.id}`}
                 className="bg-[#FDFBF7] text-[#2C2621] h-full flex flex-col animate-slide-down"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#1A1513]">
-                  <EditableImage
+                <GuidePhotoFigure
+                    lang={lang}
+                    frameClassName="relative aspect-[4/3] overflow-hidden bg-[#1A1513]"
                     slot={`que-ver.map-detail.${active.card.id}.image`}
                     fallback={active.card.image}
                     alt={pick(active.card.name, lang)}
                     aspectRatio="4/3"
                     imgProps={{ loading: "lazy" }}
                     className="absolute inset-0 w-full h-full object-cover"
-                  />
+                >
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1A1513]/55 to-transparent pointer-events-none" />
                   <span
                     className="absolute top-3 left-3 inline-flex items-center gap-2 bg-[#FDFBF7]/95 backdrop-blur-sm px-3 py-1.5 text-[10px] tracking-[0.25em] uppercase"
@@ -1066,7 +1067,7 @@ const DestinationsMap = ({ lang }) => {
                   >
                     <X className="w-4 h-4" strokeWidth={1.8} />
                   </button>
-                </div>
+                </GuidePhotoFigure>
                 <div className="p-6 md:p-7 flex flex-col flex-1">
                   <h3 className="font-serif-x text-2xl md:text-[26px] leading-[1.12]">
                     {pick(active.card.name, lang)}

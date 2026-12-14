@@ -15,6 +15,7 @@ import {
   HERO, INTRO, SEASONS, REGIONS, TRAVEL_STYLES, MONTHS, FAQ, INTERNAL_LINKS,
 } from "@/lib/bestTimeData";
 import EditableImage from "@/components/EditableImage";
+import { GuidePhotoFigure } from "@/components/VerifiedPlacePhoto";
 import HeroMonogram from "@/components/HeroMonogram";
 import CardBrandOverlay from "@/components/CardBrandOverlay";
 import FromPrice from "@/components/FromPrice";
@@ -186,15 +187,16 @@ const SeasonRecommendedCarousel = ({ season, lang, label }) => {
             data-testid={`season-recommended-${season.id}-${i}`}
             className="group/reco relative shrink-0 w-[260px] sm:w-[280px] snap-start flex flex-col bg-[#FDFBF7] border border-[#2C2621]/12 hover:border-[var(--accent)] transition-colors duration-300"
           >
-            <div className="relative overflow-hidden aspect-[4/3]">
-              <EditableImage
+            <GuidePhotoFigure
+                lang={lang}
+                frameClassName="relative overflow-hidden aspect-[4/3]"
                 slot={`when-travel.season.${season.id}.reco.${i}`}
                 fallback={it.image}
                 alt={pick(it.label, lang)}
                 aspectRatio="4 / 3"
                 className="w-full h-full"
                 imgProps={{ className: "w-full h-full object-cover transition-transform duration-[1200ms] group-hover/reco:scale-105" }}
-              />
+            >
               <span
                 className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[9px] tracking-[0.22em] uppercase text-[#FDFBF7] pointer-events-none"
                 style={{ backgroundColor: `${season.accent}E6` }}
@@ -202,7 +204,7 @@ const SeasonRecommendedCarousel = ({ season, lang, label }) => {
                 <MapPin className="w-3 h-3" strokeWidth={1.8} />
                 {pick(it.region, lang)}
               </span>
-            </div>
+            </GuidePhotoFigure>
 
             <div className="flex flex-col flex-1 p-4">
               <h4 className="font-serif-x text-lg md:text-xl leading-snug text-[#2C2621] mb-1.5">
@@ -463,15 +465,16 @@ export default function WhenToTravelPage() {
                   isReverse ? "md:[&>div:first-child]:order-2" : ""
                 }`}>
                   <div className="md:col-span-6">
-                    <div className="relative overflow-hidden">
-                      <EditableImage
+                    <GuidePhotoFigure
+                        lang={lang}
+                        frameClassName="relative overflow-hidden"
                         slot={`when-travel.season.${season.id}.image`}
                         fallback={season.image}
                         alt={pick(season.title, lang)}
                         aspectRatio="4/5"
                         imgProps={{ loading: "lazy" }}
                         className="w-full h-[420px] md:h-[560px] object-cover transition-transform duration-[1200ms] hover:scale-105"
-                      />
+                    >
                       <span
                         className="absolute top-5 left-5 inline-flex items-center gap-2 px-3 py-1.5 text-[10px] tracking-[0.3em] uppercase text-[#FDFBF7] backdrop-blur-md"
                         style={{ backgroundColor: `${season.accent}DD` }}
@@ -480,7 +483,7 @@ export default function WhenToTravelPage() {
                         {pick(season.months, lang)}
                       </span>
                       <CardBrandOverlay slug={`when-season-${season.id}`} testid={`when-season-${season.id}`} />
-                    </div>
+                    </GuidePhotoFigure>
                   </div>
 
                   <div className="md:col-span-6 md:px-4">

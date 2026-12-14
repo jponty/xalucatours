@@ -5,6 +5,7 @@ import { REGIONS, SEASONS } from "@/lib/bestTimeData";
 import { pathFor, resolvePath } from "@/lib/routes";
 import { seoImageForRoute } from "@/lib/seoImages";
 import { skyCondition, temperature, climateDate } from "@/lib/climateCopy";
+import { TRAVEL_GUIDE_PHOTOS } from "@/lib/verifiedPlacePhotos";
 
 let mockLang = "es", mockWeather, mockNormals;
 jest.mock("@/contexts/LanguageContext", () => ({
@@ -12,7 +13,11 @@ jest.mock("@/contexts/LanguageContext", () => ({
 }));
 jest.mock("react-router-dom", () => ({ Link: ({ to, children, ...rest }) => <a href={to} {...rest}>{children}</a> }));
 jest.mock("@/hooks/useClimate", () => ({ __esModule: true, default: (kind) => kind === "current" ? mockWeather : mockNormals }));
-jest.mock("@/components/EditableImage", () => ({ __esModule: true, default: ({ fallback, alt }) => <img src={fallback} alt={alt} /> }));
+jest.mock("@/components/EditableImage", () => ({
+  __esModule: true,
+  default: ({ fallback, alt }) => <img src={fallback} alt={alt} />,
+  useImageSlotValue: () => undefined,
+}));
 jest.mock("@/components/HeroMonogram", () => () => null);
 jest.mock("@/components/SectionNav", () => () => null);
 
@@ -39,6 +44,14 @@ test.each(["es", "en", "fr"])("%s route, shared content, weather and links", asy
   expect(container.querySelectorAll("time")).toHaveLength(21);
   expect(container.textContent).toContain(REGIONS[0].body[lang]);
   for (const season of SEASONS) expect(container.textContent).toContain(season.activities[lang]);
+  const seasonCards = container.querySelectorAll(".climate-season-card");
+  SEASONS.forEach((season, index) => {
+    const card = seasonCards[index];
+    const replacement = TRAVEL_GUIDE_PHOTOS[`climate.season.${season.id}`];
+    expect(card.querySelector("img").getAttribute("src")).toBe(replacement?.src || season.recommended[0].image);
+    expect(card.querySelector("img").alt).toBe(replacement?.alt[lang] || season.title[lang]);
+    expect(card.querySelector("figcaption p")?.textContent).toBe(replacement?.caption[lang]);
+  });
   const links = [...container.querySelectorAll('a[href^="/"]')].map(a => a.getAttribute("href"));
   expect(links).toContain(pathFor(lang, "whenToTravel"));
   expect(links).toContain(pathFor(lang, "planTrip"));

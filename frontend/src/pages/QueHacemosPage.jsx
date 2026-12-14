@@ -13,6 +13,8 @@ import { IMG, banner } from "@/lib/imageBank";
 import { TESTIMONIALS } from "@/lib/testimonials";
 import { TEAM_MEMBERS } from "@/lib/teamMembers";
 import EditableImage from "@/components/EditableImage";
+import ServiceEditorialImage from "@/components/ServiceEditorialImage";
+import { LOCAL_TEAM_PHOTO } from "@/lib/serviceEditorialPhotos";
 import HeroMonogram from "@/components/HeroMonogram";
 import CardBrandOverlay from "@/components/CardBrandOverlay";
 import { SlotScope } from "@/components/slotScope";
@@ -340,7 +342,7 @@ const Intro = ({ lang }) => (
   </section>
 );
 
-const TripPillars = ({ lang }) => (
+export const TripPillars = ({ lang }) => (
   <SlotScope id="pillars">
     <section
       id="qh-pillars" data-testid="qh-pillars"
@@ -361,6 +363,8 @@ const TripPillars = ({ lang }) => (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#2C2621]/10 border border-[#2C2621]/10">
           {COPY.trips.pillars.map((p) => {
             const Icon = ICON_MAP[p.icon] || Sparkles;
+            const isTeam = p.id === "equipo";
+            const Photo = isTeam ? ServiceEditorialImage : EditableImage;
             return (
               <SlotScope key={p.id} id={p.id}>
                 <article
@@ -368,10 +372,10 @@ const TripPillars = ({ lang }) => (
                   className="group relative bg-[#FDFBF7] flex flex-col"
                 >
                   <div className="relative aspect-[5/3] overflow-hidden bg-[#1A1513]">
-                    <EditableImage
+                    <Photo
                       name="image"
                       fallback={p.image}
-                      alt={pick(p.title, lang)}
+                      {...(isTeam ? { photo: LOCAL_TEAM_PHOTO, lang } : { alt: pick(p.title, lang) })}
                       aspectRatio="5/3"
                       imgProps={{ loading: "lazy" }}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"

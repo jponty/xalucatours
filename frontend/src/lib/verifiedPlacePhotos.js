@@ -1,5 +1,7 @@
 import { galleryPhotoIdentity } from "./galleryPhotoIdentity";
 import { NORTH_HUB_IMAGES } from "./northHubImages";
+import { IMG } from "./imageBank";
+import { ESSAOUIRA_PORT_PHOTO } from "./marrakechEssaouiraDayPhotos";
 
 const T = (es, en, fr) => ({ es, en, fr });
 const LICENCES = {
@@ -313,6 +315,55 @@ export const VERIFIED_PLACE_PHOTOS = Object.freeze({
   "poi.sidiali.gallery.0": SIDIALI_LAKE_PHOTOS[0],
   "poi.sidiali.gallery.1": SIDIALI_LAKE_PHOTOS[1],
   "poi.sidiali.gallery.2": SIDIALI_LAKE_PHOTOS[2],
+});
+
+const withRetiredSources = (photo, ...sources) => ({
+  ...photo, supersedes: [...(photo.supersedes || []), ...sources],
+});
+
+const tangierBay = withRetiredSources(P("tangier-kasbah-bay", "becb33a339df4adda3af03391813de7b",
+  C("Panorama Tanger Bay Tangier Marokko.jpg", "Herbert wie"),
+  T("La bahía de Tánger desde la kasbah", "Tangier Bay from the kasbah", "La baie de Tanger depuis la kasbah"),
+  T("Azoteas de la medina de Tánger frente al puerto y la bahía", "Rooftops of Tangier’s medina overlooking the port and bay", "Toits de la médina de Tanger devant le port et la baie"),
+), IMG.essaouiraPort);
+
+const essaouiraSkala = withRetiredSources(P("essaouira-skala-du-port", "becb33a339df4adda3af03391813de7b",
+  C("Skala du Port Essaouira Morocco.jpg", "CastlesCatalog · castlescatalog.com"),
+  T("La Skala del puerto de Essaouira", "The Skala du Port in Essaouira", "La Skala du Port à Essaouira"),
+  T("Barcas pesqueras azules bajo la torre de piedra del puerto de Essaouira", "Blue fishing boats below the stone tower in Essaouira’s harbour", "Barques de pêche bleues au pied de la tour en pierre du port d’Essaouira"),
+), IMG.essaouiraPort);
+
+const springToubkal = P("toubkal-spring-blossom", null,
+  C("Spring blossom Toubkal National Park.jpg", "Toni Wöhrl"),
+  T("Primavera en el valle de Imlil, parque nacional del Toubkal", "Spring in the Imlil Valley, Toubkal National Park", "Printemps dans la vallée d’Imlil, parc national du Toubkal"),
+  T("Árboles en flor en el valle de Imlil con montañas nevadas al fondo", "Blossoming trees in the Imlil Valley with snow-covered mountains behind them", "Arbres en fleurs dans la vallée d’Imlil sur fond de montagnes enneigées"),
+);
+
+// Only exact, reviewed sources are retired. Other editor selections and clears stay in effect.
+export const TRAVEL_GUIDE_PHOTOS = Object.freeze({
+  "que-ver-en-Marruecos.destinations.norte.tanger.image": tangierBay,
+  "que-ver-en-Marruecos.destinations.costa.essaouira.image": essaouiraSkala,
+  "que-ver.map-detail.tanger.image": tangierBay,
+  "que-ver.map-detail.essaouira.image": essaouiraSkala,
+  "when-travel.season.spring.image": withRetiredSources(springToubkal, "https://images.unsplash.com/photo-1559925523-10de9e23cf90?fit=crop"),
+  "when-travel.season.summer.image": P("essaouira-atlantic-coast", "pexels_27912197_3c048dc1.webp",
+    C("Essaouira Coastline, Morocco.jpg", "Mustang Joe", "CC0"),
+    T("La costa atlántica de Essaouira", "Essaouira’s Atlantic coast", "La côte atlantique d’Essaouira"),
+    T("Rocas batidas por el Atlántico frente a Essaouira", "Waves washing over rocks off Essaouira", "Vagues de l’Atlantique sur les rochers au large d’Essaouira"),
+  ),
+  "when-travel.season.summer.reco.0": withRetiredSources(ESSAOUIRA_PORT_PHOTO, IMG.essaouiraPort),
+  "when-travel.season.winter.image": withRetiredSources(P("oukaimeden-winter", null,
+    C("Oukaimeden enneigé.jpg", "WafaaBerrada"),
+    T("El Oukaïmeden nevado, visto desde Marrakech", "Snow-covered Oukaimeden seen from Marrakech", "L’Oukaïmeden enneigé, vu de Marrakech"),
+    T("Montañas nevadas del Oukaïmeden tras las azoteas de Marrakech", "Snow-covered slopes of Oukaimeden beyond the rooftops of Marrakech", "Pentes enneigées de l’Oukaïmeden derrière les toits de Marrakech"),
+  ), "https://images.unsplash.com/photo-1547234935-80c7145ec969?fit=crop"),
+  "when-travel.season.winter.reco.2": withRetiredSources(ESCAPADAS_POSTCARD_PHOTOS.highAtlas, "/api/files/xaluca/library/pexels_37684083_cfd07c4d.webp"),
+  "climate.season.spring": withRetiredSources(springToubkal, IMG.atlasSnowy),
+  "climate.season.autumn": withRetiredSources(P("erg-chebbi-golden-dunes", null,
+    C("Erg Chebbi sunset.jpg", "Thomas Fuhrmann · SnowmanStudios"),
+    T("Atardecer en las dunas de Erg Chebbi", "Sunset over the Erg Chebbi dunes", "Coucher de soleil sur les dunes de l’erg Chebbi"),
+    T("Surcos en la arena naranja de Erg Chebbi con el sol en el horizonte", "Ripples in Erg Chebbi’s orange sand with the sun on the horizon", "Ondulations dans le sable orangé de l’erg Chebbi avec le soleil à l’horizon"),
+  ), "https://images.unsplash.com/photo-1549140600-78c9b8275e9d?fit=crop"),
 });
 
 export function isVerifiedPlacePhotoActive(photo, saved) {

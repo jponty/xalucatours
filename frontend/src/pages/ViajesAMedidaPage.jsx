@@ -1,7 +1,8 @@
 import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect } from "react";
 import { BestMonthButton } from "@/components/BestMonthFab";
-import EditableImage from "@/components/EditableImage";
+import ServiceEditorialImage from "@/components/ServiceEditorialImage";
+import { BESPOKE_EDITOR_PHOTOS } from "@/lib/serviceEditorialPhotos";
 import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import ImageContactBubble from "@/components/ImageContactBubble";
 import xMonogramBorde from "@/assets/monograma-x-borde.png";
@@ -350,7 +351,7 @@ const COPY = {
 /* ============================================================
    Sections
 ============================================================ */
-const TripTypesGrid = ({ t, lang }) => (
+export const TripTypesGrid = ({ t, lang }) => (
   <section
     id="types"
     data-testid="bespoke-types"
@@ -381,10 +382,11 @@ const TripTypesGrid = ({ t, lang }) => (
               className="group relative bg-[#FDFBF7] hover:bg-[#F2EBE1] transition-colors duration-500 flex flex-col overflow-hidden"
             >
               <div className="relative aspect-[5/4] overflow-hidden bg-[#1A1513]">
-                <EditableImage
+                <ServiceEditorialImage
                   slot={`bespoke.type.${tt.id}.image`}
                   fallback={tt.image}
-                  alt={pick(tt.title, lang)}
+                  photo={BESPOKE_EDITOR_PHOTOS[tt.id]}
+                  lang={lang}
                   aspectRatio="5/4"
                   imgProps={{ loading: "lazy" }}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"

@@ -8,6 +8,7 @@ import { HERO, REGIONS, SEASONS, MONTHS } from "@/lib/bestTimeData";
 import { CLIMATE_COPY, climateDate, skyCondition, temperature } from "@/lib/climateCopy";
 import useClimate from "@/hooks/useClimate";
 import EditableImage from "@/components/EditableImage";
+import { GuidePhotoFigure } from "@/components/VerifiedPlacePhoto";
 import HeroMonogram from "@/components/HeroMonogram";
 import SectionNav from "@/components/SectionNav";
 import { parseBestMonthsEn } from "@/components/BestMonthFab";
@@ -168,8 +169,8 @@ export default function ClimatePage() {
         <div className="climate-heading"><p className="climate-eyebrow">Xaluca Tours · {copy("seasons")}</p>
           <h2 className="font-serif-x">{copy("seasons")}</h2><p>{copy("seasonIntro")}</p></div>
         <div className="climate-seasons-grid">{SEASONS.map((season) => <article key={season.id} className="climate-season-card">
-          <div className="climate-season-image"><EditableImage slot={`climate.season.${season.id}`} fallback={season.recommended[0].image}
-            alt={pick(season.title, lang)} className="w-full h-full object-cover" loading="lazy" /></div>
+          <GuidePhotoFigure lang={lang} frameClassName="climate-season-image" slot={`climate.season.${season.id}`}
+            fallback={season.recommended[0].image} alt={pick(season.title, lang)} className="w-full h-full object-cover" imgProps={{ loading: "lazy" }} />
           <div className="climate-season-copy"><p className="climate-eyebrow">{pick(season.months, lang)}</p>
             <h3 className="font-serif-x">{pick(season.title, lang)}</h3><p>{pick(season.idealFor, lang)}</p>
             <h4>{copy("experience")}</h4><p>{pick(season.activities, lang)}</p>

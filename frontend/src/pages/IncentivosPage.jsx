@@ -11,10 +11,12 @@ import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { pathFor } from "@/lib/routes";
 import { CONTACT } from "@/lib/data";
 import { IMG, banner } from "@/lib/imageBank";
-import EditableImage from "@/components/EditableImage";
+import EditableImage, { useImageSlotValue } from "@/components/EditableImage";
+import ServiceEditorialImage from "@/components/ServiceEditorialImage";
+import { BUSINESS_EVENTS_PHOTO, CASE_ILLUSTRATIONS, CASE_ILLUSTRATION_LABEL } from "@/lib/serviceEditorialPhotos";
 import HeroMonogram from "@/components/HeroMonogram";
 import CardBrandOverlay from "@/components/CardBrandOverlay";
-import { SlotScope } from "@/components/slotScope";
+import { SlotScope, useSlotId } from "@/components/slotScope";
 
 const DOC_TITLES = {
   es: "Incentivos · Eventos corporativos en Marruecos · Xaluca",
@@ -129,7 +131,6 @@ const COPY = {
       {
         id: "bmw-launch",
         brand: "BMW",
-        image: IMG.kasbahArch,
         event:    { es: "Lanzamiento de gama M",          en: "M-Series product launch",       fr: "Lancement gamme M" },
         location: { es: "Ouarzazate · Aït Ben Haddou",   en: "Ouarzazate · Aït Ben Haddou",   fr: "Ouarzazate · Aït Ben Haddou" },
         attendees: 240,
@@ -144,7 +145,6 @@ const COPY = {
       {
         id: "vodafone-emea",
         brand: "Vodafone",
-        image: IMG.dunes,
         event:    { es: "Convención anual EMEA",  en: "EMEA annual convention",     fr: "Convention annuelle EMEA" },
         location: { es: "Erg Chebbi · Merzouga", en: "Erg Chebbi · Merzouga",       fr: "Erg Chebbi · Merzouga" },
         attendees: 180,
@@ -159,7 +159,6 @@ const COPY = {
       {
         id: "heineken-incentive",
         brand: "Heineken",
-        image: IMG.riadFountain,
         event:    { es: "Incentivo comercial regional", en: "Regional sales incentive", fr: "Incentive commercial régional" },
         location: { es: "Marrakech · Atlas",           en: "Marrakech · Atlas",         fr: "Marrakech · Atlas" },
         attendees: 320,
@@ -401,9 +400,11 @@ const TrustBar = ({ lang }) => (
   </section>
 );
 
-const VerticalRow = ({ item, index, lang }) => {
+export const IncentiveVerticalRow = ({ item, index, lang }) => {
   const Icon = ICON_MAP[item.icon] || Briefcase;
   const reverse = index % 2 === 1;
+  const isBusiness = item.id === "negocios";
+  const Photo = isBusiness ? ServiceEditorialImage : EditableImage;
   return (
     <SlotScope id={item.id}>
       <article
@@ -412,10 +413,10 @@ const VerticalRow = ({ item, index, lang }) => {
       >
         <div className="md:col-span-6 relative">
           <div className="relative aspect-[4/3] overflow-hidden bg-[#1A1513]">
-            <EditableImage
+            <Photo
               name="image"
               fallback={item.image}
-              alt={pick(item.title, lang)}
+              {...(isBusiness ? { photo: BUSINESS_EVENTS_PHOTO, lang } : { alt: pick(item.title, lang) })}
               aspectRatio="4/3"
               imgProps={{ loading: "lazy" }}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out hover:scale-[1.04]"
@@ -472,7 +473,7 @@ const Verticals = ({ lang }) => (
 
         <div className="flex flex-col gap-20 md:gap-28">
           {COPY.verticals.items.map((item, i) => (
-            <VerticalRow key={item.id} item={item} index={i} lang={lang} />
+            <IncentiveVerticalRow key={item.id} item={item} index={i} lang={lang} />
           ))}
         </div>
       </div>
@@ -480,7 +481,36 @@ const Verticals = ({ lang }) => (
   </SlotScope>
 );
 
-const Cases = ({ lang }) => (
+function CaseImage({ item, lang }) {
+  const slot = useSlotId("image");
+  const saved = useImageSlotValue(slot);
+  return (
+    <figure className="m-0">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#1A1513]">
+        <ServiceEditorialImage
+          slot={slot}
+          photo={CASE_ILLUSTRATIONS[item.id]}
+          lang={lang}
+          aspectRatio="4/3"
+          imgProps={{ loading: "lazy" }}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1A1513]/85 via-[#1A1513]/30 to-transparent pointer-events-none" />
+        <span className="absolute top-3 left-3 bg-[#FDFBF7] text-[#2C2621] font-serif-x text-base px-3 py-1.5 tracking-tight">
+          {item.brand}
+        </span>
+        <CardBrandOverlay slug={`inc-case-${item.id}`} testid={`inc-case-${item.id}`} />
+      </div>
+      {saved?.cleared !== true && (
+        <figcaption className="border-b border-[#2C2621]/10 bg-[#F2EBE1] px-4 py-2 text-xs font-medium text-[#5C5248]">
+          {pick(CASE_ILLUSTRATION_LABEL, lang)}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+export const IncentiveCases = ({ lang }) => (
   <SlotScope id="cases">
     <section
       id="inc-cases" data-testid="inc-cases"
@@ -512,21 +542,7 @@ const Cases = ({ lang }) => (
                 data-testid={`inc-case-${c.id}`}
                 className="group relative bg-[#FDFBF7] flex flex-col overflow-hidden"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#1A1513]">
-                  <EditableImage
-                    name="image"
-                    fallback={c.image}
-                    alt={`${c.brand} · ${pick(c.event, lang)}`}
-                    aspectRatio="4/3"
-                    imgProps={{ loading: "lazy" }}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.05]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A1513]/85 via-[#1A1513]/30 to-transparent pointer-events-none" />
-                  <span className="absolute top-3 left-3 bg-[#FDFBF7] text-[#2C2621] font-serif-x text-base px-3 py-1.5 tracking-tight">
-                    {c.brand}
-                  </span>
-                  <CardBrandOverlay slug={`inc-case-${c.id}`} testid={`inc-case-${c.id}`} />
-                </div>
+                <CaseImage item={c} lang={lang} />
 
                 <div className="p-6 md:p-7 flex flex-col flex-1">
                   <p className="text-[10px] tracking-[0.3em] uppercase text-[#C16542]">
@@ -899,7 +915,7 @@ export default function IncentivosPage() {
       />
       <TrustBar lang={lang} />
       <Verticals lang={lang} />
-      <Cases lang={lang} />
+      <IncentiveCases lang={lang} />
       <EventVideos lang={lang} />
       <Process lang={lang} />
       <FinalCta lang={lang} />

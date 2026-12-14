@@ -1,14 +1,14 @@
 import React from "react";
 import { pick } from "@/contexts/LanguageContext";
-import { useImageSlotValue } from "./EditableImage";
-import { VERIFIED_EDITOR_PHOTO_COPY, VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
+import EditableImage, { useImageSlotValue } from "./EditableImage";
+import { TRAVEL_GUIDE_PHOTOS, VERIFIED_EDITOR_PHOTO_COPY, VERIFIED_PLACE_PHOTOS, isVerifiedPlacePhotoActive } from "@/lib/verifiedPlacePhotos";
 import { galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
 import { ADVENTURE_SLOT_PHOTOS } from "@/lib/adventurePhotos";
 
 const RESIZED = { es: "versión reducida", en: "resized", fr: "version redimensionnée" };
 
 export function useVerifiedPlacePhoto(slot, lang) {
-  const fallbackPhoto = VERIFIED_PLACE_PHOTOS[slot] || ADVENTURE_SLOT_PHOTOS[slot];
+  const fallbackPhoto = VERIFIED_PLACE_PHOTOS[slot] || TRAVEL_GUIDE_PHOTOS[slot] || ADVENTURE_SLOT_PHOTOS[slot];
   const editorPhoto = VERIFIED_EDITOR_PHOTO_COPY[slot];
   const saved = useImageSlotValue(fallbackPhoto || editorPhoto ? slot : null);
   const photo = isVerifiedPlacePhotoActive(editorPhoto, saved) ? editorPhoto : fallbackPhoto || editorPhoto;
@@ -36,5 +36,24 @@ export function VerifiedPlacePhotoCredit({ credit, lang }) {
       {" · "}
       {pick(RESIZED, lang)}
     </span>
+  );
+}
+
+export function GuidePhotoFigure({ slot, lang, fallback, alt, frameClassName, children, ...imageProps }) {
+  const photo = useVerifiedPlacePhoto(slot, lang);
+  return (
+    <figure className="m-0">
+      <div className={frameClassName}>
+        <EditableImage {...imageProps} slot={slot} fallback={photo?.fallback || fallback}
+          supersedes={photo?.supersedes} describeSource={photo?.describeSource} alt={photo?.alt ?? alt} />
+        {children}
+      </div>
+      {photo?.caption && (
+        <figcaption className="border-b border-[#2C2621]/10 px-3 py-2 text-xs leading-snug text-[#5C5248]" data-testid="verified-place-photo-caption">
+          <p>{photo.caption}</p>
+          <VerifiedPlacePhotoCredit credit={photo.credit} lang={lang} />
+        </figcaption>
+      )}
+    </figure>
   );
 }
