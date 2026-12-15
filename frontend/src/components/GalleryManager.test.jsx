@@ -516,9 +516,17 @@ test('Fin de Año preserves the legacy photo, supports keyboard navigation and s
     await act(async () => container.querySelector('[data-testid="gallery-trip-tourFinDeAno2025"]').click());
     expect(container.querySelectorAll('[data-testid^="gallery-day-"]')).toHaveLength(6);
     expect(src()).toBe(day.image);
+    const logo = gallery().querySelector(`[data-testid="findeano-gallery-${day.id}-logo"]`);
+    const monogram = gallery().querySelector(`[data-testid="findeano-gallery-${day.id}-monogram"]`);
+    for (const badge of [logo, monogram]) {
+      expect(badge.getAttribute('aria-hidden')).toBe('true');
+      expect(badge.classList.contains('pointer-events-none')).toBe(true);
+    }
     const next = gallery().querySelector('[aria-label="Foto siguiente"]');
     await act(async () => next.click());
     expect(src()).toBe(mockLegacyFin.url);
+    expect(gallery().contains(logo)).toBe(true);
+    expect(gallery().contains(monogram)).toBe(true);
     expect(gallery().querySelector('figcaption').textContent).toContain('Foto del editor');
     await act(async () => next.dispatchEvent(new KeyboardEvent('keydown', { key:'ArrowLeft', bubbles:true })));
     expect(src()).toBe(day.image);

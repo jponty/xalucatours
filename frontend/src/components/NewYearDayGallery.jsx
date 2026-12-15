@@ -6,6 +6,7 @@ import { useSlotId } from "@/components/slotScope";
 import { useImageSlotValue } from "@/components/EditableImage";
 import { DayGalleryEditor } from "@/components/DayGalleryEditor";
 import { Img } from "@/components/Img";
+import CardBrandOverlay from "@/components/CardBrandOverlay";
 import { dayGallerySegment, resolveGalleryUrl, setDayGalleryLocal, useDayGallery } from "@/lib/dayGalleryStore";
 import { distinctGalleryPhotos, galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
 import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
@@ -53,11 +54,12 @@ export default function NewYearDayGallery({ day, index, lang }) {
   return (
     <figure className="min-w-0 lg:col-span-6 [direction:ltr]" data-testid={`findeano-gallery-${day.id}`}>
       {image && <>
-        <div className="relative aspect-[4/3] overflow-hidden bg-[#2C2621]"
+        <div className="relative isolate aspect-[4/3] overflow-hidden bg-[#2C2621]"
           role="group" aria-label={`${t.gallery} · ${title}`} onKeyDown={onKeyDown} data-edit-allow="true">
           <Img key={src} src={src} alt={description || knownCaption || ""}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="absolute inset-0 h-full w-full object-cover" />
+          <CardBrandOverlay testid={`findeano-gallery-${day.id}`} showBubble={false} />
           {hasControls && <>
             <button type="button" className={`${arrowClass} left-2 sm:left-4`} aria-label={t.prev}
               onClick={() => step(-1)}><ChevronLeft aria-hidden="true" className="size-6" /></button>
