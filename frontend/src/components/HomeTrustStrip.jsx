@@ -7,6 +7,7 @@ import { pathFor } from "@/lib/routes";
 import { HOME_HELP_COPY, HOME_HELP_OPTIONS } from "@/lib/homeHelpOptions";
 import ContactDetailsCard from "@/components/ContactDetailsCard";
 import xMonogramBorde from "@/assets/monograma-x-borde.png";
+import { Img } from "@/components/Img";
 
 const COPY = {
   eyebrow: {
@@ -235,11 +236,11 @@ export default function HomeTrustStrip() {
                 data-testid={`home-trust-help-${option.routeId}`}
                 className="group relative isolate flex min-h-[210px] overflow-hidden border-b border-white/12 text-white focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#DDA27F] sm:min-h-[235px] sm:border-r lg:min-h-[270px] lg:border-b-0 last:sm:border-r-0"
               >
-                <img
+                <Img
                   src={option.image}
                   alt=""
                   aria-hidden="true"
-                  loading={index < 2 ? "eager" : "lazy"}
+                  sizes="(min-width: 1280px) 237px, (min-width: 1024px) calc((100vw - 96px) / 5), (min-width: 768px) calc((100vw - 96px) / 2), (min-width: 640px) calc((100vw - 48px) / 2), calc(100vw - 48px)"
                   className="absolute inset-0 -z-20 h-full w-full object-cover opacity-48 transition duration-[900ms] ease-out group-hover:scale-[1.055] group-hover:opacity-60"
                 />
                 <span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#17120F]/95 via-[#17120F]/46 to-[#17120F]/12" />

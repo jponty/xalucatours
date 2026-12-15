@@ -18,6 +18,7 @@ export default function TripImageCarousel({
   lang,
   className = "aspect-[16/10]",
   imageClassName = "",
+  sizes,
   priorityFirst = false,
   showBadge = true,
   showCount = true,
@@ -103,6 +104,7 @@ export default function TripImageCarousel({
         src={images[safeActive]}
         alt={imageBankAlt(images[safeActive], lang) || ""}
         width={720}
+        sizes={sizes}
         priority={priorityFirst && safeActive === 0}
         className={`absolute inset-0 h-full w-full object-cover animate-in fade-in duration-500 ${imageClassName}`}
       />

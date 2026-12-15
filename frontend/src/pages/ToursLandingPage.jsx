@@ -16,6 +16,8 @@ import { IMG, imageBankAlt } from "@/lib/imageBank";
 import ContactForm from "@/components/ContactForm";
 import HomeAllTripsCatalog from "@/components/HomeAllTripsCatalog";
 import EditableImage from "@/components/EditableImage";
+import { ImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
+import { GRID_THREE_SIZES, GRID_FOUR_SIZES, HALF_PAGE_SIZES } from "@/lib/imageDeliveryPilot";
 import FromPrice from "@/components/FromPrice";
 import PexelsMoroccoVideos from "@/components/PexelsMoroccoVideos";
 import ToursRegionMap from "@/components/ToursRegionMap";
@@ -168,6 +170,7 @@ const TravelPostcard = ({ p }) => (
                   slot="viajes.postcard.stamp"
                   fallback={IMG.camelCaravan}
                   alt={p.stamp_caption}
+                  sizes="102px"
                   aspectRatio="7/8"
                   imgProps={{ loading: "lazy" }}
                   className="block w-full"
@@ -221,6 +224,7 @@ const RegionsSection = ({ t, lang }) => (
                 fallback={r.image}
                 alt={pick(r.label, lang)}
                 describeSource={imageBankAlt}
+                sizes="(min-width: 1280px) 380px, (min-width: 768px) calc((100vw - 144px) / 3), calc(100vw - 48px)"
                 aspectRatio="3/4"
                 imgProps={{ loading: "lazy" }}
                 className="ken-burns absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -300,6 +304,7 @@ const ExperiencesSection = ({ t, lang }) => (
                   fallback={e.image}
                   alt={pick(e.label, lang)}
                   describeSource={imageBankAlt}
+                  sizes={GRID_THREE_SIZES}
                   aspectRatio="5/3"
                   imgProps={{ loading: "lazy" }}
                   className="absolute inset-0 w-full h-full object-cover opacity-70 transition-all duration-[1200ms] ease-out group-hover:opacity-100 group-hover:scale-[1.05]"
@@ -465,6 +470,7 @@ const TripExplorer = ({ t, lang }) => {
                     fallback={trip.image}
                     alt={pick(trip.title, lang)}
                     describeSource={imageBankAlt}
+                    sizes={GRID_THREE_SIZES}
                     aspectRatio="4/3"
                     imgProps={{ loading: "lazy" }}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -602,6 +608,7 @@ const ProximasSalidas = ({ t, lang }) => {
                   fallback={d.image}
                   alt={pick(d.title, lang)}
                   describeSource={imageBankAlt}
+                  sizes={GRID_FOUR_SIZES}
                   aspectRatio="5/4"
                   imgProps={{ loading: "lazy" }}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"
@@ -1076,6 +1083,7 @@ const CatalogoCTA = ({ lang }) => {
                 fallback="https://images.unsplash.com/photo-1565689157206-0fddef7589a2?auto=format&fit=crop&w=900&q=85"
                 alt={c.title}
                 aspectRatio="3/4"
+                sizes={HALF_PAGE_SIZES}
                 imgProps={{ loading: "lazy" }}
                 className="absolute inset-0 w-full h-full object-cover"
               />
@@ -1101,6 +1109,7 @@ export default function ToursLandingPage() {
   }, [t.docTitle]);
 
   return (
+    <ImageDeliveryPilot>
     <div data-testid="tours-landing-page">
       <Hero t={t.hero} />
       <SectionNav
@@ -1132,5 +1141,6 @@ export default function ToursLandingPage() {
       <ContactIntro t={t.contact} lang={lang} />
       <ContactForm />
     </div>
+    </ImageDeliveryPilot>
   );
 }

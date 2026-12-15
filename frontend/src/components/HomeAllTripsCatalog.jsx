@@ -13,6 +13,8 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Moon, Compass, Gauge, Search, X, ChevronDown, ChevronUp } from "lucide-react";
 import { useLanguage, pick } from "@/contexts/LanguageContext";
 import EditableImage from "@/components/EditableImage";
+import { useImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
+import { CATALOGUE_CARD_SIZES } from "@/lib/imageDeliveryPilot";
 import XalucaLogoBadge from "@/components/XalucaLogoBadge";
 import CardHighlightsMarquee from "@/components/CardHighlightsMarquee";
 import TripCardActions from "@/components/TripCardActions";
@@ -163,6 +165,7 @@ const ChipGroup = ({ icon: Icon, label, options, value, onChange, testidBase }) 
 
 /* ---------- Card ---------- */
 const TripCard = ({ trip, lang, expandable = false }) => {
+  const pilot = useImageDeliveryPilot();
   const href = pathFor(lang, trip.routeId);
   // Shares the trip's MASTER image slot with the page Hero and all listings.
   const slot = tripHeroSlot(trip.routeId);
@@ -179,6 +182,7 @@ const TripCard = ({ trip, lang, expandable = false }) => {
               fallback={trip.image}
               alt={pick(trip.title, lang)}
               describeSource={imageBankAlt}
+              sizes={pilot ? CATALOGUE_CARD_SIZES : undefined}
               aspectRatio="4/3"
               imgProps={{ loading: "lazy" }}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"

@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { ImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { pathFor } from "@/lib/routes";
 import HeroSlider from "@/components/HeroSlider";
@@ -120,6 +121,7 @@ export default function HomePage() {
   }, [lang]);
 
   return (
+    <ImageDeliveryPilot>
     <div id="inicio" tabIndex={-1} data-testid="home-page">
       {/* The modal remains implemented and reusable; its automatic Home
           trigger is intentionally disabled while the choices are displayed
@@ -255,5 +257,6 @@ export default function HomePage() {
       </div>
       <NewsletterSignup />
     </div>
+    </ImageDeliveryPilot>
   );
 }

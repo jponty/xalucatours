@@ -117,7 +117,7 @@ export default function HomeMoroccoTripMap() {
               {available.slice(0, visibleCount).map((trip) => <article className="morocco-trip-map-card" key={trip.routeId}>
                 <Link to={pathFor(lang, trip.routeId)} className="flex w-full min-w-0" aria-labelledby={`morocco-map-trip-${trip.routeId}`}>
                 <div className="morocco-trip-map-card-image">
-                  <EditableImage slot={tripHeroSlot(trip.routeId)} fallback={trip.image} alt={pick(trip.title, lang)} describeSource={imageBankAlt} imgProps={{ loading: "lazy" }} className="morocco-trip-map-card-photo w-full h-full object-cover" />
+                  <EditableImage slot={tripHeroSlot(trip.routeId)} fallback={trip.image} alt={pick(trip.title, lang)} describeSource={imageBankAlt} sizes="(min-width: 1151px) 110px, (min-width: 801px) 190px, (min-width: 591px) 125px, 30vw" imgProps={{ loading: "lazy" }} className="morocco-trip-map-card-photo w-full h-full object-cover" />
                   <img src={xMonogramBorde} alt="" aria-hidden="true" className="morocco-trip-map-card-monogram" />
                 </div>
                 <div className="morocco-trip-map-card-body">

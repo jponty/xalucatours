@@ -12,6 +12,7 @@ import { useLanguage, pick } from "@/contexts/LanguageContext";
 import { ADVENTURE_SLOT_PHOTOS } from "@/lib/adventurePhotos";
 import { useSlotId } from "@/components/slotScope";
 import ImageLibraryPicker from "@/components/ImageLibraryPicker";
+import { PilotWebpPicture, useImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
 import EditableImageMeta from "@/components/EditableImageMeta";
 import SlotUsagePanel from "@/components/SlotUsagePanel";
 import { buildSrcSet, optimizedSrc, defaultSizes, isOptimizable, lqipSrc, preloadImageLink } from "@/lib/imageUrl";
@@ -186,6 +187,7 @@ const EmptyState = ({ className, aspectRatio, alt, slot, decorative }) => (
    • Falls back to the code default ONLY if the real image errors.
 ------------------------------------------------------------ */
 const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgProps, aspectRatio, slot, priority, sizes, ready, decorative }) => {
+  const pilot = useImageDeliveryPilot();
   const resolved = resolveUrl(url);
   const resolvedFallback = resolveUrl(fallback);
 
@@ -197,7 +199,7 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
 
   const currentSrc = src || resolvedFallback;
   const imageAlt = describeSource?.(currentSrc, lang) || alt;
-  const canOptimize = isOptimizable(currentSrc);
+  const canOptimize = isOptimizable(currentSrc, pilot);
 
   useEffect(() => {
     const r = resolveUrl(url);
@@ -224,13 +226,14 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
   // for `priority` (above-the-fold) images, once the definitive URL resolves.
   useEffect(() => {
     if (!priority || !ready || !currentSrc) return undefined;
-    const opt = isOptimizable(currentSrc);
+    const opt = isOptimizable(currentSrc, pilot);
     return preloadImageLink(currentSrc, {
-      srcSet: opt ? buildSrcSet(currentSrc) : undefined,
+      srcSet: opt ? buildSrcSet(currentSrc, undefined, pilot) : undefined,
       sizes: sizes || defaultSizes(true),
       width: 1920,
+      pilot,
     });
-  }, [priority, ready, currentSrc, sizes]);
+  }, [priority, ready, currentSrc, sizes, pilot]);
 
   // 1) Slot cache still resolving → reserve the box with a shimmer skeleton.
   if (!ready) {
@@ -267,13 +270,13 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
   };
 
   // Responsive + modern-format delivery (AVIF/WebP via lib/imageUrl).
-  const finalSrc = canOptimize ? optimizedSrc(currentSrc, priority ? 1920 : 960) : currentSrc;
-  const finalSrcSet = canOptimize ? buildSrcSet(currentSrc) : undefined;
+  const finalSrc = canOptimize ? optimizedSrc(currentSrc, priority ? 1920 : 960, pilot) : currentSrc;
+  const finalSrcSet = canOptimize ? buildSrcSet(currentSrc, undefined, pilot) : undefined;
   const finalSizes = finalSrcSet ? (sizes || defaultSizes(priority)) : undefined;
   // Blur-up: show a tiny LQIP (a real, soft preview of the photo) behind the
   // image while it decodes — never a black/empty box. Non-optimizable sources
   // (local assets, SVG, …) keep the warm shimmer skeleton instead.
-  const lqip = canOptimize ? lqipSrc(currentSrc) : undefined;
+  const lqip = canOptimize ? lqipSrc(currentSrc, pilot) : undefined;
   const skeletonClass = loaded ? " is-loaded" : (lqip ? "" : " cms-skeleton");
   const blurStyle = lqip && !loaded
     ? {
@@ -286,6 +289,7 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
     : undefined;
 
   return (
+    <PilotWebpPicture url={currentSrc} enabled={pilot}>
     <img
       ref={imgRef}
       src={finalSrc}
@@ -303,6 +307,7 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
       data-cms-alt={imageAlt || undefined}
       {...imgProps}
     />
+    </PilotWebpPicture>
   );
 };
 

@@ -39,6 +39,8 @@ export const mediaDeliveryUrl = (url) => {
 
 const isBunnyMedia = (url) =>
   Boolean(MEDIA_CDN_URL) && typeof url === "string" && url.startsWith(`${MEDIA_CDN_URL}/`);
+const isPilotBunny = (url, pilot) =>
+  pilot && typeof url === "string" && /^https:\/\/cdn\.visitxaluca\.com\//i.test(url);
 
 /* ------------------------------------------------------------------
    Browser format support, detected once and persisted. Lets the
@@ -72,11 +74,11 @@ if (_avif === null && typeof window !== "undefined" && typeof Image !== "undefin
 const proxyFormat = () => (_avif === true ? "avif" : _avif === false ? "webp" : "auto");
 
 /* Can this URL be width-optimized at all? */
-export const isOptimizable = (url) => {
+export const isOptimizable = (url, pilot = false) => {
   if (!url || typeof url !== "string") return false;
   if (url.startsWith("data:")) return false;
   if (/\.svg(\?|$)/i.test(url) || /\.gif(\?|$)/i.test(url)) return false;
-  return isStorageProxy(url) || isBunnyMedia(mediaDeliveryUrl(url)) || isUnsplash(url) || isPexels(url);
+  return isStorageProxy(url) || isBunnyMedia(mediaDeliveryUrl(url)) || isPilotBunny(url, pilot) || isUnsplash(url) || isPexels(url);
 };
 
 /* Set/override query params, preserving relative vs absolute form. */
@@ -95,8 +97,8 @@ const withParams = (url, params) => {
 };
 
 /* A single optimized URL at the given width. */
-export const optimizedSrc = (url, w) => {
-  if (!isOptimizable(url)) return url;
+export const optimizedSrc = (url, w, pilot = false) => {
+  if (!isOptimizable(url, pilot)) return url;
   const delivered = mediaDeliveryUrl(url);
   if (isUnsplash(url)) {
     return withParams(url, { auto: "format", fit: "crop", q: 80, w });
@@ -104,7 +106,7 @@ export const optimizedSrc = (url, w) => {
   if (isPexels(url)) {
     return withParams(url, { auto: "compress", cs: "tinysrgb", w });
   }
-  if (isBunnyMedia(delivered)) {
+  if (isBunnyMedia(delivered) || isPilotBunny(delivered, pilot)) {
     const format = proxyFormat();
     return withParams(delivered, {
       width: w,
@@ -121,9 +123,9 @@ export const optimizedSrc = (url, w) => {
 };
 
 /* A srcSet string ("url 320w, url 640w, …") or undefined if not optimizable. */
-export const buildSrcSet = (url, widths = RESPONSIVE_WIDTHS) => {
-  if (!isOptimizable(url)) return undefined;
-  return widths.map((w) => `${optimizedSrc(url, w)} ${w}w`).join(", ");
+export const buildSrcSet = (url, widths = RESPONSIVE_WIDTHS, pilot = false) => {
+  if (!isOptimizable(url, pilot)) return undefined;
+  return widths.map((w) => `${optimizedSrc(url, w, pilot)} ${w}w`).join(", ");
 };
 
 /* A tiny low-quality image placeholder (LQIP, ~24px) for blur-up: a few
@@ -131,7 +133,7 @@ export const buildSrcSet = (url, widths = RESPONSIVE_WIDTHS) => {
    sees a soft preview instantly instead of a black/empty box. Returns
    undefined for non-optimizable sources (local assets, SVG, data:). */
 export const LQIP_WIDTH = 24;
-export const lqipSrc = (url) => (isOptimizable(url) ? optimizedSrc(url, LQIP_WIDTH) : undefined);
+export const lqipSrc = (url, pilot = false) => (isOptimizable(url, pilot) ? optimizedSrc(url, LQIP_WIDTH, pilot) : undefined);
 
 /* Sensible default `sizes`. Full-bleed (hero/banner) → 100vw; otherwise a
    card-friendly heuristic. Callers can override via the `sizes` prop. */
@@ -160,9 +162,9 @@ export const prefetchImage = (url, w = 960) => {
    ref-counted by href; returns a cleanup that removes the tag once no
    mounted image still needs it. No-op on the server / when unsupported. */
 const _preloadRefs = new Map(); // href → { count, link }
-export const preloadImageLink = (url, { srcSet, sizes, width = 1920 } = {}) => {
+export const preloadImageLink = (url, { srcSet, sizes, width = 1920, pilot = false } = {}) => {
   if (typeof document === "undefined" || !url) return () => {};
-  const href = isOptimizable(url) ? optimizedSrc(url, width) : url;
+  const href = isOptimizable(url, pilot) ? optimizedSrc(url, width, pilot) : url;
   let entry = _preloadRefs.get(href);
   if (entry) {
     entry.count += 1;

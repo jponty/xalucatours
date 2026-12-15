@@ -67,6 +67,7 @@ const TripCard = ({ trip, lang, tone, accent, ctaLabel, compactMeta }) => {
             fallback={imgFallback}
             alt={pick(trip.title, lang)}
             describeSource={imageBankAlt}
+            sizes="(min-width: 768px) 360px, (min-width: 640px) 340px, 82vw"
             imgProps={{ loading: "lazy" }}
             aspectRatio="4/3"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]"

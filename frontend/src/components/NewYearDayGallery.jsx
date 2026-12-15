@@ -7,6 +7,7 @@ import { useImageSlotValue } from "@/components/EditableImage";
 import { DayGalleryEditor } from "@/components/DayGalleryEditor";
 import { Img } from "@/components/Img";
 import CardBrandOverlay from "@/components/CardBrandOverlay";
+import { HALF_PAGE_SIZES } from "@/lib/imageDeliveryPilot";
 import { dayGallerySegment, resolveGalleryUrl, setDayGalleryLocal, useDayGallery } from "@/lib/dayGalleryStore";
 import { distinctGalleryPhotos, galleryPhotoIdentity } from "@/lib/galleryPhotoIdentity";
 import { newYearDefaultGallery, newYearPhotoCaption, newYearPhotoSlot } from "@/lib/newYearPhotos";
@@ -57,7 +58,7 @@ export default function NewYearDayGallery({ day, index, lang }) {
         <div className="relative isolate aspect-[4/3] overflow-hidden bg-[#2C2621]"
           role="group" aria-label={`${t.gallery} · ${title}`} onKeyDown={onKeyDown} data-edit-allow="true">
           <Img key={src} src={src} alt={description || knownCaption || ""}
-            sizes="(min-width: 1024px) 50vw, 100vw"
+            sizes={HALF_PAGE_SIZES}
             className="absolute inset-0 h-full w-full object-cover" />
           <CardBrandOverlay testid={`findeano-gallery-${day.id}`} showBubble={false} />
           {hasControls && <>

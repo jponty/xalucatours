@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { loadYouTubeAPI } from "@/lib/youtubeApi";
 import { preloadImageLink } from "@/lib/imageUrl";
+import { useImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
+import { muxPosterSrcSet } from "@/lib/imageDeliveryPilot";
 
 // The poster stays underneath: loading, blocked autoplay and embed failures
 // must never leave an empty hero. YouTube may still display its own branding;
@@ -12,6 +14,8 @@ export default function YouTubeHeroBackground({
   posterTestId = "hero-video-poster",
   children,
 }) {
+  const pilot = useImageDeliveryPilot();
+  const posterSrcSet = pilot ? muxPosterSrcSet(posterSrc) : undefined;
   const containerRef = useRef(null);
   const stageRef = useRef(null);
   const [playbackState, setPlaybackState] = useState("loading");
@@ -22,8 +26,8 @@ export default function YouTubeHeroBackground({
 
   useEffect(() => {
     if (!posterSrc) return undefined;
-    return preloadImageLink(posterSrc, { width: 1280 });
-  }, [posterSrc]);
+    return preloadImageLink(posterSrc, { width: 1280, srcSet: posterSrcSet, sizes: "100vw" });
+  }, [posterSrc, posterSrcSet]);
 
   useEffect(() => {
     const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");
@@ -150,6 +154,8 @@ export default function YouTubeHeroBackground({
         <img
           data-testid={posterTestId}
           src={posterSrc}
+          srcSet={posterSrcSet}
+          sizes={posterSrcSet ? "100vw" : undefined}
           alt=""
           className="absolute inset-0 h-full w-full select-none object-cover"
           loading="eager"

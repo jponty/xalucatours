@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useReducer } from "react";
 import { optimizedSrc, buildSrcSet, defaultSizes, isOptimizable, lqipSrc, preloadImageLink } from "@/lib/imageUrl";
 import { useAdminRegistryEntry } from "@/lib/adminRegistry";
+import { PilotWebpPicture, useImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
 
 const API = process.env.REACT_APP_BACKEND_URL || "";
 
@@ -63,6 +64,7 @@ export const Img = ({
   onLoad,
   ...rest
 }) => {
+  const pilot = useImageDeliveryPilot();
   const [loaded, setLoaded] = useState(false);
   const [, force] = useReducer((x) => x + 1, 0);
   useAdminRegistryEntry("image_urls", isRemoteStock(src) ? src : null, src || null);
@@ -77,18 +79,19 @@ export const Img = ({
   useEffect(() => {
     if (!priority || !src) return undefined;
     const r = resolveCmsUrl(src);
-    const opt = isOptimizable(r);
+    const opt = isOptimizable(r, pilot);
     return preloadImageLink(r, {
-      srcSet: opt ? buildSrcSet(r) : undefined,
+      srcSet: opt ? buildSrcSet(r, undefined, pilot) : undefined,
       sizes: sizes || defaultSizes(true),
       width,
+      pilot,
     });
-  }, [priority, src, sizes, width]);
+  }, [priority, src, sizes, width, pilot]);
   if (!src) return null;
   const resolved = resolveCmsUrl(src);
-  const opt = isOptimizable(resolved);
-  const srcSet = opt ? buildSrcSet(resolved) : undefined;
-  const lqip = opt ? lqipSrc(resolved) : undefined;
+  const opt = isOptimizable(resolved, pilot);
+  const srcSet = opt ? buildSrcSet(resolved, undefined, pilot) : undefined;
+  const lqip = opt ? lqipSrc(resolved, pilot) : undefined;
   // Reserve layout space (prevents CLS) when an aspect ratio is provided and
   // the element isn't already sized by its container. Opt-in / non-breaking.
   const ratioStyle = aspectRatio ? { aspectRatio } : undefined;
@@ -97,8 +100,9 @@ export const Img = ({
     if (onLoad) onLoad(e);
   };
   return (
+    <PilotWebpPicture url={resolved} enabled={pilot}>
     <img
-      src={opt ? optimizedSrc(resolved, width) : resolved}
+      src={opt ? optimizedSrc(resolved, width, pilot) : resolved}
       srcSet={srcSet}
       sizes={srcSet ? (sizes || defaultSizes(priority)) : undefined}
       alt={alt}
@@ -114,6 +118,7 @@ export const Img = ({
       }
       {...rest}
     />
+    </PilotWebpPicture>
   );
 };
 

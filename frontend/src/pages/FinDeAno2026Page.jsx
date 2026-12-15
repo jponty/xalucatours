@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import EditableImage from "@/components/EditableImage";
 import NewYearDayGallery from "@/components/NewYearDayGallery";
 import NewYearDayAudio from "@/components/NewYearDayAudio";
+import { ImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
 import { FIN_DE_ANO_ITINERARY } from "@/lib/programs/finDeAno2026";
 import { NEW_YEAR_DAY_AUDIO } from "@/lib/finDeAno2026Audio";
 import { NEW_YEAR_ROUTE_ID, NEW_YEAR_COVER, NEW_YEAR_POSTER, NEW_YEAR_CONTACT, newYearPhotoCaption } from "@/lib/newYearPhotos";
@@ -211,6 +212,7 @@ export default function FinDeAno2026Page() {
   }, [lang]);
 
   return (
+    <ImageDeliveryPilot>
     <div data-testid="findeano-2026-page" className="bg-[#FDFBF7]" data-trip-nav-page={SHOW_TRIP_BOTTOM_NAV || undefined}>
       <TripFloatingActions routeId={NEW_YEAR_ROUTE_ID} lang={lang} hasChronology
         sectionIds={["overview", "journey-chronology", "itinerary", "pricing"]} heroSelector='[data-testid="findeano-hero"]' />
@@ -227,6 +229,7 @@ export default function FinDeAno2026Page() {
       <ContactBand lang={lang} />
       <div id="form"><ContactForm /></div>
     </div>
+    </ImageDeliveryPilot>
   );
 }
 

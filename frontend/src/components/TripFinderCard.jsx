@@ -10,6 +10,7 @@ import { tripFinderPreview } from "@/lib/tripFinderPreview";
 import { setTripContext } from "@/lib/tripContext";
 import monogramWhite from "@/assets/monograma-x-white.png";
 import monogramBorder from "@/assets/monograma-x-borde.png";
+import { GRID_THREE_SIZES } from "@/lib/imageDeliveryPilot";
 
 const T = (es, en, fr) => ({ es, en, fr });
 const COPY = {
@@ -43,7 +44,7 @@ export default function TripFinderCard({ trip, images, chip, lang, favorite, onT
         images={images} title={title} lang={lang}
         className="aspect-[4/3] bg-[#1A1513]"
         imageClassName="transition-transform duration-[900ms] group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
-        priorityFirst showBadge={false} showCount={false}
+        sizes={GRID_THREE_SIZES} showBadge={false} showCount={false}
         testidPrefix={`trip-finder-carousel-${trip.routeId}`}
         renderFrame={({ photo, controls }) => <>
           <Link to={href} aria-labelledby={titleId} data-testid={`trip-finder-main-link-${trip.routeId}`}
