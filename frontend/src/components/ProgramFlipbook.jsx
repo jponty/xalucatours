@@ -33,8 +33,6 @@ const COPY = {
   },
   selectDay: { es: "Día del itinerario", en: "Itinerary day", fr: "Jour de l’itinéraire" },
   day: { es: "Día", en: "Day", fr: "Jour" },
-  external: { es: "Abrir en Publuu", en: "Open in Publuu", fr: "Ouvrir dans Publuu" },
-  newTab: { es: "(nueva pestaña)", en: "(new tab)", fr: "(nouvel onglet)" },
 };
 
 /* Seamless Moroccan zellige — 8-point star (Rub el Hizb) lattice. */
@@ -151,13 +149,6 @@ export const ProgramFlipbook = ({ src, routeId, editions }) => {
             className="absolute inset-0 w-full h-full"
           />
         </div>
-        {selected && (
-          <a href={selected.url} target="_blank" rel="noopener noreferrer"
-            className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded text-sm text-[#E8DECE] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A373]">
-            {pick(COPY.external, lang)} <span aria-hidden="true">↗</span>
-            <span className="sr-only">{pick(COPY.newTab, lang)} · {dayLabel(selected)}</span>
-          </a>
-        )}
       </div>
     </section>
   );

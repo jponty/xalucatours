@@ -6,7 +6,7 @@ import ProgramFlipbook from "@/components/ProgramFlipbook";
 import { ImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
 import { FIN_DE_ANO_ITINERARY } from "@/lib/programs/finDeAno2026";
 import { NEW_YEAR_DAY_AUDIO } from "@/lib/finDeAno2026Audio";
-import { newYearDayCatalogueFor } from "@/lib/publuuCatalogues";
+import { newYearDayCatalogueSrc } from "@/lib/publuuCatalogues";
 import { NEW_YEAR_ROUTE_ID, NEW_YEAR_COVER, NEW_YEAR_POSTER, NEW_YEAR_CONTACT, newYearPhotoCaption } from "@/lib/newYearPhotos";
 import { Link } from "react-router-dom";
 import {
@@ -206,8 +206,8 @@ const VIDEO = {
    Component
 =========================================================== */
 const DAY_BROCHURES = FIN_DE_ANO_ITINERARY.flatMap(({ id, title }, index) => {
-  const catalogue = newYearDayCatalogueFor(id);
-  return catalogue ? [{ id, title, number: index + 1, ...catalogue }] : [];
+  const embed = newYearDayCatalogueSrc(id);
+  return embed ? [{ id, title, number: index + 1, embed }] : [];
 });
 
 export default function FinDeAno2026Page() {

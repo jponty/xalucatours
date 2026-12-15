@@ -23,10 +23,9 @@ export const PUBLUU_NEW_YEAR_DAY_IDS = Object.freeze({
   "1-ene": "2745936",
 });
 
-export function newYearDayCatalogueFor(dayId) {
+export function newYearDayCatalogueSrc(dayId) {
   if (!Object.prototype.hasOwnProperty.call(PUBLUU_NEW_YEAR_DAY_IDS, dayId)) return null;
-  const url = `https://publuu.com/flip-book/${PUBLUU_BOOK_ID}/${PUBLUU_NEW_YEAR_DAY_IDS[dayId]}`;
-  return { url, embed: `${url}/page/1#embed` };
+  return `https://publuu.com/flip-book/${PUBLUU_BOOK_ID}/${PUBLUU_NEW_YEAR_DAY_IDS[dayId]}/page/1#embed`;
 }
 
 export const PUBLUU_BY_ROUTE = {
