@@ -12,6 +12,23 @@
 
 export const PUBLUU_BOOK_ID = "1044718";
 
+// Folder “Fin de Año 2026” in Publuu. These are the individual brochures,
+// not the separate full-trip catalogue. Date keys match the itinerary.
+export const PUBLUU_NEW_YEAR_DAY_IDS = Object.freeze({
+  "27-dic": "2745916",
+  "28-dic": "2745913",
+  "29-dic": "2745915",
+  "30-dic": "2745935",
+  "31-dic": "2745937",
+  "1-ene": "2745936",
+});
+
+export function newYearDayCatalogueFor(dayId) {
+  if (!Object.prototype.hasOwnProperty.call(PUBLUU_NEW_YEAR_DAY_IDS, dayId)) return null;
+  const url = `https://publuu.com/flip-book/${PUBLUU_BOOK_ID}/${PUBLUU_NEW_YEAR_DAY_IDS[dayId]}`;
+  return { url, embed: `${url}/page/1#embed` };
+}
+
 export const PUBLUU_BY_ROUTE = {
   // ── Gran Sur · Marrakech → Fez ──
   tourMarrakechFez67:  "2316449",

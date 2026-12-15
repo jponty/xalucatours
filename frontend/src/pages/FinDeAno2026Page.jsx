@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import EditableImage from "@/components/EditableImage";
 import NewYearDayGallery from "@/components/NewYearDayGallery";
 import NewYearDayAudio from "@/components/NewYearDayAudio";
+import NewYearDayCatalogue from "@/components/NewYearDayCatalogue";
 import { ImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
 import { FIN_DE_ANO_ITINERARY } from "@/lib/programs/finDeAno2026";
 import { NEW_YEAR_DAY_AUDIO } from "@/lib/finDeAno2026Audio";
@@ -398,6 +399,7 @@ function Itinerary({ lang }) {
                 )}
                 <NewYearDayAudio day={d} lang={lang} />
               </div>
+              <NewYearDayCatalogue day={d} number={i + 1} lang={lang} />
             </article>
           ))}
         </div>
