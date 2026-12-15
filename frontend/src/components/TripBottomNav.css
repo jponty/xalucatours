@@ -40,10 +40,16 @@
   text-align: center;
 }
 .trip-bottom-nav a:hover { background: #f2ebe1; }
+.trip-bottom-nav a[aria-current="location"] { color: #813d26; background: #f0dfd1; }
 .trip-bottom-nav a:focus-visible { outline: 2px solid #8a422b; outline-offset: -2px; }
 .trip-bottom-nav a.trip-bottom-nav-contact { background: #8a422b; color: #fdfbf7; }
 .trip-bottom-nav a.trip-bottom-nav-contact:hover { background: #71341f; }
 .trip-bottom-nav a.trip-bottom-nav-contact:focus-visible { outline-color: #fdfbf7; outline-offset: -3px; }
+
+.landing-bottom-nav { margin-top: 8px; }
+main [data-landing-shortcut-anchor] {
+  scroll-margin-top: var(--landing-shortcut-anchor-top, 0px);
+}
 
 /* Reserve space even when the sticky headers reappear after an upward jump. */
 [data-trip-nav-page] :is(#description, #journey-chronology, #route-map, #overview) {

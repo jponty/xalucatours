@@ -1,7 +1,6 @@
 import React, { useLayoutEffect } from "react";
-import { AlignLeft, History, Map, MessageCircle, Route, Tag } from "lucide-react";
-import { Link } from "react-router-dom";
-import "./TripBottomNav.css";
+import { AlignLeft, History, Map, Route, Tag } from "lucide-react";
+import BottomShortcutBar from "./BottomShortcutBar";
 
 const COPY = {
   es: { title: "Accesos rápidos del viaje", summary: "Resumen", chronology: "Cronología", map: "Mapa", itinerary: "Itinerario", pricing: "Precios", contact: "Contacto" },
@@ -50,27 +49,10 @@ export default function TripBottomNav({ lang, sectionIds, contactPath, onContact
     };
   }, [sectionKey]);
 
-  return (
-    <nav className="trip-bottom-nav" aria-label={t.title} data-testid="trip-bottom-nav">
-      <ul style={{ "--trip-nav-items": sectionIds.length + 1 }}>
-        {sectionIds.map(id => {
-          const [Icon, label] = SECTIONS[id];
-          return (
-            <li key={id}>
-              <a href={`#${id}`}>
-                <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
-                <span>{t[label]}</span>
-              </a>
-            </li>
-          );
-        })}
-        <li>
-          <Link className="trip-bottom-nav-contact" to={contactPath} onClick={onContact} data-testid="trip-bottom-nav-contact">
-            <MessageCircle size={18} strokeWidth={1.7} aria-hidden="true" />
-            <span>{t.contact}</span>
-          </Link>
-        </li>
-      </ul>
-    </nav>
-  );
+  const items = sectionIds.map(id => {
+    const [icon, label] = SECTIONS[id];
+    return { id, icon, label: t[label] };
+  });
+  return <BottomShortcutBar label={t.title} items={items} contactLabel={t.contact}
+    contactPath={contactPath} onContact={onContact} testId="trip-bottom-nav" />;
 }

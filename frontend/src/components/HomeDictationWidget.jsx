@@ -41,7 +41,7 @@ export default function HomeDictationWidget({ bottomNav }) {
   }, []);
 
   return <Dialog open={open} onOpenChange={setOpen}>
-    <FloatingActionsDock testId="home-dictation-dock" className={bottomNav ? "trip-floating-dock--home-nav" : ""}>
+    <FloatingActionsDock testId="home-dictation-dock" className={bottomNav ? "trip-floating-dock--trip-nav" : ""}>
       <DialogTrigger asChild>
         <button ref={triggerButton} type="button" data-testid="home-dictation-trigger" className="home-dictation-trigger"
           onClick={event => { returnFocusTarget.current = event.currentTarget; }}
