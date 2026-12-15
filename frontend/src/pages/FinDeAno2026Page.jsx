@@ -1,7 +1,9 @@
 import React, { useEffect } from "react";
 import EditableImage from "@/components/EditableImage";
 import NewYearDayGallery from "@/components/NewYearDayGallery";
+import NewYearDayAudio from "@/components/NewYearDayAudio";
 import { FIN_DE_ANO_ITINERARY } from "@/lib/programs/finDeAno2026";
+import { NEW_YEAR_DAY_AUDIO } from "@/lib/finDeAno2026Audio";
 import { NEW_YEAR_ROUTE_ID, NEW_YEAR_COVER, NEW_YEAR_POSTER, NEW_YEAR_CONTACT, newYearPhotoCaption } from "@/lib/newYearPhotos";
 import { Link } from "react-router-dom";
 import {
@@ -183,7 +185,8 @@ const COPY = {
 const VIDEO = {
   poster: NEW_YEAR_POSTER,
   describePoster: newYearPhotoCaption,
-  eyebrow: { es: "Nochevieja en el Sahara", en: "New Year's Eve in the Sahara", fr: "Réveillon au Sahara" },
+  audioSrc: NEW_YEAR_DAY_AUDIO["31-dic"].src,
+  eyebrow: { es: "Nochevieja en el Sáhara · Audioguía del día 5", en: "New Year’s Eve in the Sahara · Day 5 audio in Spanish", fr: "Réveillon au Sahara · Audioguide du jour 5 en espagnol" },
   title: {
     es: "Brindar bajo las dunas del Erg Chebbi.",
     en: "A toast under the Erg Chebbi dunes.",
@@ -390,6 +393,7 @@ function Itinerary({ lang }) {
                     {pick(d.footnote, lang)}
                   </p>
                 )}
+                <NewYearDayAudio day={d} lang={lang} />
               </div>
             </article>
           ))}

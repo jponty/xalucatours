@@ -66,7 +66,9 @@ export function playNarration(src, meta = {}) {
       title: meta.title ?? "",
       eyebrow: meta.eyebrow ?? "",
       sectionTestId: meta.sectionTestId ?? null,
+      playing: false,
       currentTime: 0,
+      duration: 0,
     });
   } else {
     set({
