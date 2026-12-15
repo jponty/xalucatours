@@ -2,9 +2,12 @@ import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { FIN_DE_ANO_ITINERARY } from "@/lib/programs/finDeAno2026";
 import { newYearDayCatalogueFor, PUBLUU_NEW_YEAR_DAY_IDS } from "@/lib/publuuCatalogues";
-import NewYearDayCatalogue from "./NewYearDayCatalogue";
+import ProgramFlipbook from "./ProgramFlipbook";
 
+jest.mock("react-router-dom", () => ({ useLocation: () => ({ pathname: "/findeano2026" }) }));
+let mockActiveLang = "es";
 jest.mock("@/contexts/LanguageContext", () => ({
+  useLanguage: () => ({ lang: mockActiveLang }),
   pick: (value, lang) => value[lang] || value.es,
 }));
 
@@ -21,42 +24,59 @@ test("each itinerary date links to its own verified Publuu catalogue", () => {
 });
 
 test.each([
-  ["es", "Ver catálogo · Día 1", "En español"],
-  ["en", "View brochure · Day 1", "Brochure in Spanish"],
-  ["fr", "Voir la brochure · Jour 1", "Brochure en espagnol"],
-])("the %s page opens the correct viewer on demand and keeps a direct link", (lang, firstLabel, languageNote) => {
+  ["es", "Día", "Elige un día"],
+  ["en", "Day", "in Spanish"],
+  ["fr", "Jour", "en espagnol"],
+])("the %s page switches the single lazy viewer and the external link between all six days", (lang, dayLabel, description) => {
+  mockActiveLang = lang;
   const previous = global.IS_REACT_ACT_ENVIRONMENT;
   global.IS_REACT_ACT_ENVIRONMENT = true;
   const container = document.createElement("div");
   const root = createRoot(container);
   try {
-    act(() => root.render(FIN_DE_ANO_ITINERARY.map((day, index) => (
-      <NewYearDayCatalogue key={day.id} day={day} number={index + 1} lang={lang} />
-    ))));
+    const editions = FIN_DE_ANO_ITINERARY.map((day, index) => ({
+      ...day, number: index + 1, ...newYearDayCatalogueFor(day.id),
+    }));
+    act(() => root.render(<ProgramFlipbook editions={editions} />));
     const buttons = [...container.querySelectorAll("button")];
-    const links = [...container.querySelectorAll("a")];
+    expect(container.querySelectorAll("section")).toHaveLength(1);
     expect(buttons).toHaveLength(6);
-    expect(buttons[0].textContent).toBe(firstLabel);
-    expect(container.textContent).toContain(languageNote);
-    expect(container.querySelector("iframe")).toBeNull();
+    expect(container.querySelector("p").textContent).toContain(description);
+    expect(buttons[0].getAttribute("aria-pressed")).toBe("true");
+    expect(container.querySelector("iframe").getAttribute("src")).toBe(editions[0].embed);
     buttons.forEach((button, index) => {
       const { id, title } = FIN_DE_ANO_ITINERARY[index];
       const { embed, url } = newYearDayCatalogueFor(id);
-      expect(button.getAttribute("aria-expanded")).toBe("false");
-      expect(links[index].href).toBe(url);
-      expect(links[index].target).toBe("_blank");
+      expect(button.textContent).toBe(`${dayLabel} ${index + 1}`);
       act(() => button.click());
       const [frame] = container.querySelectorAll("iframe");
       expect(container.querySelectorAll("iframe")).toHaveLength(1);
       expect(frame.getAttribute("src")).toBe(embed);
+      expect(frame.getAttribute("loading")).toBe("lazy");
       expect(frame.title).toContain(title[lang]);
       expect(frame.hasAttribute("allowfullscreen")).toBe(true);
-      expect(button.getAttribute("aria-controls")).toBe(frame.parentElement.id);
-      expect(frame.parentElement.hidden).toBe(false);
-      expect(button.getAttribute("aria-expanded")).toBe("true");
-      act(() => button.click());
-      expect(container.querySelector("iframe")).toBeNull();
+      expect(buttons.filter(item => item.getAttribute("aria-pressed") === "true")).toEqual([button]);
+      const link = container.querySelector("a");
+      expect(link.href).toBe(url);
+      expect(link.target).toBe("_blank");
     });
+  } finally {
+    act(() => root.unmount());
+    global.IS_REACT_ACT_ENVIRONMENT = previous;
+  }
+});
+
+test("the shared programme still embeds a single brochure with no day selector by default", () => {
+  mockActiveLang = "es";
+  const previous = global.IS_REACT_ACT_ENVIRONMENT;
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  try {
+    act(() => root.render(<ProgramFlipbook routeId="tourDesiertoAtlas56" />));
+    expect(container.querySelector("h2").textContent).toBe("Hojea el programa completo");
+    expect(container.querySelector("iframe").getAttribute("src")).toBe("https://publuu.com/flip-book/1044718/2316312?embed&transparent");
+    expect(container.querySelectorAll("button, a")).toHaveLength(0);
   } finally {
     act(() => root.unmount());
     global.IS_REACT_ACT_ENVIRONMENT = previous;

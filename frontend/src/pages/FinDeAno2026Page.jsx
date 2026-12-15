@@ -2,10 +2,11 @@ import React, { useEffect } from "react";
 import EditableImage from "@/components/EditableImage";
 import NewYearDayGallery from "@/components/NewYearDayGallery";
 import NewYearDayAudio from "@/components/NewYearDayAudio";
-import NewYearDayCatalogue from "@/components/NewYearDayCatalogue";
+import ProgramFlipbook from "@/components/ProgramFlipbook";
 import { ImageDeliveryPilot } from "@/components/ImageDeliveryPilot";
 import { FIN_DE_ANO_ITINERARY } from "@/lib/programs/finDeAno2026";
 import { NEW_YEAR_DAY_AUDIO } from "@/lib/finDeAno2026Audio";
+import { newYearDayCatalogueFor } from "@/lib/publuuCatalogues";
 import { NEW_YEAR_ROUTE_ID, NEW_YEAR_COVER, NEW_YEAR_POSTER, NEW_YEAR_CONTACT, newYearPhotoCaption } from "@/lib/newYearPhotos";
 import { Link } from "react-router-dom";
 import {
@@ -204,6 +205,11 @@ const VIDEO = {
 /* ===========================================================
    Component
 =========================================================== */
+const DAY_BROCHURES = FIN_DE_ANO_ITINERARY.flatMap(({ id, title }, index) => {
+  const catalogue = newYearDayCatalogueFor(id);
+  return catalogue ? [{ id, title, number: index + 1, ...catalogue }] : [];
+});
+
 export default function FinDeAno2026Page() {
   const { lang } = useLanguage();
 
@@ -223,6 +229,7 @@ export default function FinDeAno2026Page() {
       <Overview lang={lang} />
       <VideoSection {...VIDEO} testid="findeano-video" />
       <Itinerary lang={lang} />
+      <ProgramFlipbook routeId={NEW_YEAR_ROUTE_ID} editions={DAY_BROCHURES} />
       <Pricing lang={lang} />
       <Inclusions lang={lang} />
       <Notes lang={lang} />
@@ -399,7 +406,6 @@ function Itinerary({ lang }) {
                 )}
                 <NewYearDayAudio day={d} lang={lang} />
               </div>
-              <NewYearDayCatalogue day={d} number={i + 1} lang={lang} />
             </article>
           ))}
         </div>
