@@ -12,6 +12,8 @@
 
 export const PUBLUU_BOOK_ID = "1044718";
 
+const editionEmbedSrc = (id) => `https://publuu.com/flip-book/${PUBLUU_BOOK_ID}/${id}/page/1#embed`;
+
 // Folder “Fin de Año 2026” in Publuu. These are the individual brochures,
 // not the separate full-trip catalogue. Date keys match the itinerary.
 export const PUBLUU_NEW_YEAR_DAY_IDS = Object.freeze({
@@ -25,7 +27,22 @@ export const PUBLUU_NEW_YEAR_DAY_IDS = Object.freeze({
 
 export function newYearDayCatalogueSrc(dayId) {
   if (!Object.prototype.hasOwnProperty.call(PUBLUU_NEW_YEAR_DAY_IDS, dayId)) return null;
-  return `https://publuu.com/flip-book/${PUBLUU_BOOK_ID}/${PUBLUU_NEW_YEAR_DAY_IDS[dayId]}/page/1#embed`;
+  return editionEmbedSrc(PUBLUU_NEW_YEAR_DAY_IDS[dayId]);
+}
+
+export function newYearCatalogueEditions(days) {
+  return [
+    {
+      id: "full-programme",
+      label: { es: "Programa completo", en: "Full programme", fr: "Programme complet" },
+      title: { es: "Programa completo de Fin de Año 2026", en: "Full New Year's Eve 2026 programme", fr: "Programme complet du Réveillon 2026" },
+      embed: editionEmbedSrc("2614462"),
+    },
+    ...days.flatMap(({ id, title }, index) => {
+      const embed = newYearDayCatalogueSrc(id);
+      return embed ? [{ id, title, number: index + 1, embed }] : [];
+    }),
+  ];
 }
 
 export const PUBLUU_BY_ROUTE = {

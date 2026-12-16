@@ -1,5 +1,6 @@
-import { distinctGalleryPhotos } from "./galleryPhotoIdentity";
+import { distinctGalleryPhotos, galleryPhotoIdentity } from "./galleryPhotoIdentity";
 import { moroccoPhotoCaption } from "./moroccoPhotos";
+import { NEW_YEAR_ITINERARY_PHOTOS } from "./newYearItineraryPhotos";
 
 export const NEW_YEAR_ROUTE_ID = "tourFinDeAno2025";
 export const newYearPhotoSlot = (dayId) => `findeano.day.${dayId}.image`;
@@ -58,14 +59,20 @@ const captionKey = (url) => {
   return base?.match(/(?:^|\/)xaluca\/((?:library|slots)\/[^?#]+)$/)?.[1] || base;
 };
 const captions = new Map(Object.entries(photos).map(([key, [, caption]]) => [captionKey(urlFor(key)), caption]));
+const additionsBySource = new Map(Object.values(NEW_YEAR_ITINERARY_PHOTOS).flat()
+  .map(photo => [galleryPhotoIdentity(photo.src), photo]));
+
+export const newYearPhotoDetail = (url) => additionsBySource.get(galleryPhotoIdentity(url));
+
 export function newYearPhotoCaption(url, lang) {
-  return captions.get(captionKey(url))?.[lang] || moroccoPhotoCaption(url, lang);
+  return newYearPhotoDetail(url)?.caption?.[lang] || captions.get(captionKey(url))?.[lang] || moroccoPhotoCaption(url, lang);
 }
 
 export function newYearDefaultGallery(day, legacy) {
   // The chosen stage photo leads; an existing editorial selection is retained
   // as another slide. Preserve the remaining order, skipping the same object
   // delivered from different CDN/proxy URLs.
-  const sources = [...(!legacy?.cleared ? [day.image, legacy?.url] : []), ...(extraPhotos[day.id] || [])];
+  const additions = (NEW_YEAR_ITINERARY_PHOTOS[day.id] || []).map(photo => photo.src);
+  const sources = [...(!legacy?.cleared ? [day.image, legacy?.url] : []), ...(extraPhotos[day.id] || []), ...additions];
   return distinctGalleryPhotos(sources, (url) => url).map((url) => ({ url, alt: null }));
 }

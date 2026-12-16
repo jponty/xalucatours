@@ -26,12 +26,12 @@ const COPY = {
     en: "Flip through our digital brochure to see the day-by-day itinerary, accommodations and every trip detail.",
     fr: "Feuilletez notre brochure numérique pour découvrir l'itinéraire jour par jour, les hébergements et tous les détails du voyage.",
   },
-  dailyDescription: {
-    es: "Elige un día para hojear su catálogo.",
-    en: "Choose a day to browse its brochure (in Spanish).",
-    fr: "Choisissez un jour pour feuilleter sa brochure (en espagnol).",
+  editionsDescription: {
+    es: "Consulta el programa completo o elige un día para hojear su catálogo.",
+    en: "Browse the full programme or choose a day (brochures in Spanish).",
+    fr: "Consultez le programme complet ou choisissez un jour (brochures en espagnol).",
   },
-  selectDay: { es: "Día del itinerario", en: "Itinerary day", fr: "Jour de l’itinéraire" },
+  selectEdition: { es: "Folletos del itinerario", en: "Itinerary brochures", fr: "Brochures de l’itinéraire" },
   day: { es: "Día", en: "Day", fr: "Jour" },
 };
 
@@ -56,7 +56,7 @@ export const ProgramFlipbook = ({ src, routeId, editions }) => {
   if (!finalSrc) return null;
 
   const title = pick(COPY.title, lang);
-  const dayLabel = (edition) => `${pick(COPY.day, lang)} ${edition.number}`;
+  const editionLabel = (edition) => edition.label ? pick(edition.label, lang) : `${pick(COPY.day, lang)} ${edition.number}`;
 
   return (
     <section
@@ -117,18 +117,18 @@ export const ProgramFlipbook = ({ src, routeId, editions }) => {
           {title}
         </h2>
         <p className="mt-5 max-w-2xl text-base text-[#E8DECE]/70 leading-relaxed">
-          {pick(selected ? COPY.dailyDescription : COPY.description, lang)}
+          {pick(selected ? COPY.editionsDescription : COPY.description, lang)}
         </p>
 
         {selected && (
-          <div className="mt-6 grid max-w-md grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label={pick(COPY.selectDay, lang)}>
+          <div className="mt-6 grid max-w-md grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label={pick(COPY.selectEdition, lang)}>
             {editions.map(edition => (
               <button key={edition.id} type="button" aria-pressed={selected.id === edition.id}
                 onClick={() => setSelectedId(edition.id)}
-                className={`min-h-11 whitespace-nowrap rounded-full border px-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A373] ${selected.id === edition.id
+                className={`min-h-11 whitespace-nowrap rounded-full border text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4A373] ${edition.label ? "col-span-full justify-self-start px-4" : "px-2"} ${selected.id === edition.id
                   ? "border-[#D4A373] bg-[#D4A373] text-[#14100C]"
                   : "border-[#D4A373]/40 text-[#F6EFE3] hover:border-[#D4A373]"}`}>
-                {dayLabel(edition)}
+                {editionLabel(edition)}
               </button>
             ))}
           </div>
@@ -139,7 +139,7 @@ export const ProgramFlipbook = ({ src, routeId, editions }) => {
         >
           <iframe
             src={finalSrc}
-            title={selected ? `${dayLabel(selected)} — ${pick(selected.title, lang)}` : title}
+            title={selected ? [!selected.label && editionLabel(selected), pick(selected.title, lang)].filter(Boolean).join(" — ") : title}
             data-testid="program-flipbook-iframe"
             loading="lazy"
             scrolling="no"
