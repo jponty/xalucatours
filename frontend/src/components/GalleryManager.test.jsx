@@ -530,22 +530,10 @@ test('Fin de Año preserves the legacy photo, supports keyboard navigation and s
     expect(gallery().querySelector('figcaption').textContent).toContain('Foto del editor');
     await act(async () => next.dispatchEvent(new KeyboardEvent('keydown', { key:'ArrowLeft', bubbles:true })));
     expect(src()).toBe(day.image);
-    const newThumb = gallery().querySelector('[aria-label*="Kasbah de Taourirt"]');
-    expect(newThumb.querySelector('img').getAttribute('alt')).toBe('');
-    expect(newThumb.querySelector('img').getAttribute('src')).toBe('/gallery-photos/ouarzazate-taourirt-thumb.jpg');
-    await act(async () => newThumb.click());
-    expect(src()).toBe('/gallery-photos/ouarzazate-taourirt.jpg');
-    expect(newThumb.getAttribute('aria-pressed')).toBe('true');
-    expect(gallery().querySelector('img').getAttribute('alt')).toContain('Muralla y torres');
-    expect(gallery().querySelector('figcaption').textContent).toContain('Antony Stanley');
     await act(async () => container.querySelector(`[data-testid="gallery-setmain-${key}-1"]`).click());
     expect(global.fetch.mock.calls[0][0]).toContain(key);
     expect(getDayGallery(key)[0].url).toBe(mockLegacyFin.url);
     expect(container.querySelector('[data-testid="journey-chronology-day-1"] img').getAttribute('src')).toBe(mockLegacyFin.url);
-    await act(async () => setDayGalleryLocal(key, [{ url: mockLegacyFin.url, alt: 'Selección explícita del editor' }]));
-    expect(src()).toBe(mockLegacyFin.url);
-    expect(gallery().querySelector('[aria-label*="Kasbah de Taourirt"]')).toBeNull();
-    expect(gallery().querySelector('img').getAttribute('alt')).toBe('Foto del editor');
     await act(async () => setDayGalleryLocal(key, []));
     expect(gallery()).toBeNull();
   } finally {

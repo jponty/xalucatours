@@ -1,6 +1,5 @@
-import { distinctGalleryPhotos, galleryPhotoIdentity } from "./galleryPhotoIdentity";
+import { distinctGalleryPhotos } from "./galleryPhotoIdentity";
 import { moroccoPhotoCaption } from "./moroccoPhotos";
-import { NEW_YEAR_ITINERARY_PHOTOS } from "./newYearItineraryPhotos";
 
 export const NEW_YEAR_ROUTE_ID = "tourFinDeAno2025";
 export const newYearPhotoSlot = (dayId) => `findeano.day.${dayId}.image`;
@@ -54,25 +53,54 @@ const extraPhotos = {
   "1-ene": [urlFor("duneView")],
 };
 
+// Original photo layers from the Xaluca Tours Canva programme, not rendered
+// brochure pages. Keep these after the existing galleries' slides.
+const canvaPhotos = {
+  "27-dic": [ // Canva pages 6–15
+    ["01-atlas-nevado", T("Cumbres nevadas del Alto Atlas", "Snow-covered peaks of the High Atlas", "Sommets enneigés du Haut Atlas")],
+    ["01-ait-ben-haddou", T("El ksar de Aït Ben Haddou junto al cauce del río", "The ksar of Aït Ben Haddou beside the riverbed", "Le ksar d’Aït Ben Haddou au bord du lit de la rivière")],
+  ],
+  "28-dic": [ // Canva pages 16–25
+    ["02-laderas-alto-atlas", T("Laderas rojizas sobre un valle del Alto Atlas", "Red slopes above a High Atlas valley", "Versants rougeâtres au-dessus d’une vallée du Haut Atlas")],
+    ["02-pista-entre-montanas", T("Carretera entre montañas del Alto Atlas", "Road between mountains in the High Atlas", "Route entre les montagnes du Haut Atlas")],
+  ],
+  "29-dic": [ // Canva pages 26–35
+    ["03-curvas-dades", T("Curvas de la carretera de las gargantas del Dadès", "Hairpin bends on the road through the Dadès Gorge", "Lacets de la route des gorges du Dadès")],
+    ["03-palmeral-ruta-erfoud", T("Palmeral y casas de tierra en la ruta hacia Erfoud", "Palm grove and earthen houses on the way to Erfoud", "Palmeraie et maisons en terre sur la route d’Erfoud")],
+  ],
+  "30-dic": [ // Canva pages 36–44
+    ["04-fosiles-marinos", T("Fósiles marinos en la roca del desierto", "Marine fossils in desert rock", "Fossiles marins dans la roche du désert")],
+    ["04-faroles-campamento", T("Faroles encendidos en el campamento del desierto", "Glowing lanterns at the desert camp", "Lanternes allumées dans le campement du désert")],
+  ],
+  "31-dic": [ // Canva pages 45–54
+    ["05-musicos-khamlia", T("Músicos gnawa en Khamlia", "Gnawa musicians in Khamlia", "Musiciens gnawa à Khamlia")],
+    ["05-merdani", T("Ruinas de adobe del antiguo poblado de Merdani", "Adobe ruins of the old village of Merdani", "Ruines en terre de l’ancien village de Merdani")],
+  ],
+  "1-ene": [ // Canva pages 55–57
+    ["06-rio-y-palmeral", T("Un río junto a un palmeral, entre laderas áridas", "A river and palm grove between dry hillsides", "Un cours d’eau et une palmeraie entre des versants arides")],
+    ["06-pueblo-entre-palmeras", T("Pueblo de tierra al pie de una ladera, entre palmeras", "Earthen village among palms at the foot of a hillside", "Village en terre au pied d’un versant, parmi les palmiers")],
+  ],
+};
+const canvaUrl = (name) => `/gallery-photos/findeano2026-canva/${name}.webp`;
+
 const captionKey = (url) => {
   const base = url?.split(/[?#]/)[0];
   return base?.match(/(?:^|\/)xaluca\/((?:library|slots)\/[^?#]+)$/)?.[1] || base;
 };
 const captions = new Map(Object.entries(photos).map(([key, [, caption]]) => [captionKey(urlFor(key)), caption]));
-const additionsBySource = new Map(Object.values(NEW_YEAR_ITINERARY_PHOTOS).flat()
-  .map(photo => [galleryPhotoIdentity(photo.src), photo]));
-
-export const newYearPhotoDetail = (url) => additionsBySource.get(galleryPhotoIdentity(url));
-
+for (const [name, caption] of Object.values(canvaPhotos).flat()) captions.set(canvaUrl(name), caption);
 export function newYearPhotoCaption(url, lang) {
-  return newYearPhotoDetail(url)?.caption?.[lang] || captions.get(captionKey(url))?.[lang] || moroccoPhotoCaption(url, lang);
+  return captions.get(captionKey(url))?.[lang] || moroccoPhotoCaption(url, lang);
 }
 
 export function newYearDefaultGallery(day, legacy) {
   // The chosen stage photo leads; an existing editorial selection is retained
   // as another slide. Preserve the remaining order, skipping the same object
   // delivered from different CDN/proxy URLs.
-  const additions = (NEW_YEAR_ITINERARY_PHOTOS[day.id] || []).map(photo => photo.src);
-  const sources = [...(!legacy?.cleared ? [day.image, legacy?.url] : []), ...(extraPhotos[day.id] || []), ...additions];
+  const sources = [
+    ...(!legacy?.cleared ? [day.image, legacy?.url] : []),
+    ...(extraPhotos[day.id] || []),
+    ...(canvaPhotos[day.id] || []).map(([name]) => canvaUrl(name)),
+  ];
   return distinctGalleryPhotos(sources, (url) => url).map((url) => ({ url, alt: null }));
 }
