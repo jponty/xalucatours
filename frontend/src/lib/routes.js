@@ -163,7 +163,15 @@ export const pathFor = (lang, routeId = "home") => {
 
 // Inbound compatibility only: never enumerate legacy URLs as navigation links.
 // Keep in sync with the permanent redirect rules in render.yaml.
-const LEGACY_REDIRECTS = {
+export const LEGACY_REDIRECTS = {
+  // December SEO migration review: explicit historical aliases only.
+  "/es/contacto": { lang: "es", routeId: "contact" },
+  "/fez_sidiali_marrakech/programa_7n_8d": { lang: "es", routeId: "tourFezSidialiRak78" },
+  "/fez_sidiali_marrakech/programa_8n_9d": { lang: "es", routeId: "tourFezSidialiRak89" },
+  "/fez_sidiali_marrakech/programa_9n_10d": { lang: "es", routeId: "tourFezSidialiRak910" },
+  "/fez_sidiali_ozz/programa_5n_6d": { lang: "es", routeId: "tourFezSidialiOzz56" },
+  "/fez_sidiali_ozz/programa_6n_7d": { lang: "es", routeId: "tourFezSidialiOzz67" },
+  "/ozz_sidiali_fez/programa_6n_7d": { lang: "es", routeId: "tourOzzSidialiFez67" },
   // No Errachidia → Atlas → Fez programme exists yet. Keep inbound links useful
   // without presenting the generic enquiry stub as an available programme.
   "/viajes/errachidia-atlas-fez/programa_5n_6d": { lang: "es", routeId: "tourErrAtlasFezHub" },

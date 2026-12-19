@@ -9,8 +9,9 @@ import { getRouteStructuredData } from "./seoStructuredData";
 import { UPCOMING_DEPARTURES } from "./upcomingDepartures";
 
 const STRUCTURED_ROUTES = {
-  home: "Organization", tourDesiertoAtlas56: "TouristTrip",
-  contact: "ContactPage", toursLanding: "CollectionPage", tourUpcoming: "CollectionPage",
+  home: ["Organization", "TravelAgency"], tourDesiertoAtlas56: "TouristTrip",
+  tourBespoke: "Service", tourEnduroAventura45: "TouristTrip", tourAtlasDesierto45: "TouristTrip",
+  tourShort: "CollectionPage", contact: "ContactPage", toursLanding: "CollectionPage", tourUpcoming: "CollectionPage",
 };
 
 const escapeHtml = (value) => value.replace(/[<>&"']/g, (char) => ({
@@ -45,7 +46,7 @@ test("every route publishes identical clean-URL HTML and directory metadata on t
             meta: getSeoMeta(id, lang, route), departures: UPCOMING_DEPARTURES,
             routeUrl: (id) => ROUTES[id] ? canonicalUrl(pathFor(lang, id)) : undefined,
           }));
-          expect(schema["@type"]).toBe(STRUCTURED_ROUTES[id]);
+          expect(schema["@type"]).toEqual(STRUCTURED_ROUTES[id]);
           if (id === "contact") expect(schema.about).toEqual({ "@id": "https://xalucatours.com/#organization" });
           if (id === "tourUpcoming") {
             expect(schema.mainEntity.itemListElement).toEqual(UPCOMING_DEPARTURES.filter((d) => d.tripRouteId).map((departure, i) => ({
@@ -60,4 +61,23 @@ test("every route publishes identical clean-URL HTML and directory metadata on t
   } finally {
     fs.rmSync(output, { recursive: true, force: true });
   }
+});
+
+test("new travel guides include crawlable editorial body, metadata and article schema in every language", () => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), "xaluca-guides-"));
+  try {
+    fs.copyFileSync(path.resolve("public/index.html"), path.join(output, "index.html"));
+    execFileSync(process.execPath, [path.resolve("scripts/generate-social-pages.cjs"), "--output", output]);
+    for (const lang of SUPPORTED_LANGS) {
+      for (const slug of ["marrakech-en-3-y-4-dias", "requisitos-viajar-a-marruecos"]) {
+        const route = pathFor(lang, "blog") + "/" + slug;
+        const html = fs.readFileSync(path.join(output, route.slice(1), "index.html"), "utf8");
+        expect(html).toContain('<h2>');
+        expect(html).toContain('"@type":"Article"');
+        expect(html).toContain(`"inLanguage":"${lang}"`);
+        expect([...html.matchAll(/hreflang=/g)]).toHaveLength(4);
+        if (slug === "requisitos-viajar-a-marruecos") expect(html).toContain("https://www.acces-maroc.ma/");
+      }
+    }
+  } finally { fs.rmSync(output, { recursive: true, force: true }); }
 });

@@ -1,6 +1,6 @@
 import SectionNav from "@/components/SectionNav";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Popup, CircleMarker, Tooltip } from "react-leaflet";
 import MapBaseLayers from "@/components/MapBaseLayers";
 import MapLogoBadge from "@/components/MapLogoBadge";
@@ -245,19 +245,8 @@ const SeasonRecommendedCarousel = ({ season, lang, label }) => {
 ============================================================ */
 export default function WhenToTravelPage() {
   const { lang } = useLanguage();
-  const location = useLocation();
   const [selectedMonth, setSelectedMonth] = useState(null);
   const [activeStyle, setActiveStyle] = useState(TRAVEL_STYLES[0].id);
-
-  /* trilingual <title> — `titles` is a local literal; deps only on inputs */
-  useEffect(() => {
-    const titles = {
-      es: "Cuándo viajar a Marruecos · Guía editorial · Xaluca Tours",
-      en: "When to travel to Morocco · Editorial guide · Xaluca Tours",
-      fr: "Quand partir au Maroc · Guide éditorial · Xaluca Tours",
-    };
-    document.title = titles[lang] || titles.es;
-  }, [lang, location.pathname]);
 
   /* scroll to top on mount */
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, []);

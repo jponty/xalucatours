@@ -31,8 +31,22 @@ async function loadSiteData() {
     if (slug?.type !== "StringLiteral") throw new Error("Blog slug must be a string literal.");
     return {
       slug: slug.value,
+      publishedAt: propertyValue(post, "publishedAt")?.value,
+      updatedAt: propertyValue(post, "updatedAt")?.value,
+      author: propertyValue(post, "author")?.value,
       title: translated(propertyValue(post, "title")),
       excerpt: translated(propertyValue(post, "excerpt")),
+      body: (propertyValue(post, "body")?.elements || []).map((block) => ({
+        type: propertyValue(block, "type")?.value,
+        text: translated(propertyValue(block, "text")),
+        items: (propertyValue(block, "items")?.elements || []).map((item) => ({
+          ...translated(item),
+          label: translated(propertyValue(item, "label")),
+          url: propertyValue(item, "url")?.value,
+          route: propertyValue(item, "route")?.value,
+          slug: propertyValue(item, "slug")?.value,
+        })),
+      })),
     };
   });
   return { ...registry, ...config, blogSlugs: blogPosts.map((post) => post.slug), blogPosts };

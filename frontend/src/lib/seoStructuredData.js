@@ -7,16 +7,27 @@ export function getRouteStructuredData(routeId, { url, site, meta, lang, departu
   if (routeId === "home") {
     return {
       "@context": CONTEXT,
-      "@type": "Organization",
+      "@type": ["Organization", "TravelAgency"],
       "@id": organizationId,
       name: "Xaluca Tours",
       url: homepage,
       email: "xalucatours@xaluca.com",
       telephone: "+34937268366",
+      subjectOf: { "@type": "WebSite", "@id": `${homepage}#website`, url: homepage, name: "Xaluca Tours", publisher: { "@id": organizationId } },
     };
   }
 
-  if (routeId === "tourDesiertoAtlas56") {
+  const name = meta.title.replace(/ · Xaluca Tours$/, "");
+  const breadcrumb = (parent) => ({
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: { es: "Inicio", en: "Home", fr: "Accueil" }[lang], item: routeUrl?.("home") || homepage },
+      ...(parent && routeUrl?.(parent) ? [{ "@type": "ListItem", position: 2, name: { es: "Viajes", en: "Tours", fr: "Voyages" }[lang], item: routeUrl(parent) }] : []),
+      { "@type": "ListItem", position: parent && routeUrl?.(parent) ? 3 : 2, name, item: url },
+    ],
+  });
+  const provider = { "@id": organizationId, "@type": "TravelAgency", name: "Xaluca Tours" };
+  if (routeId !== "tourErrAtlasFez56" && /\/(?:programa|program|programme)[_-]\d+n[_-]\d+[dj](?:$|\/)/i.test(url)) {
     return {
       "@context": CONTEXT,
       "@type": "TouristTrip",
@@ -24,11 +35,21 @@ export function getRouteStructuredData(routeId, { url, site, meta, lang, departu
       name: meta.title.replace(/ · Xaluca Tours$/, ""),
       description: meta.description,
       url,
-      provider: { "@id": organizationId, "@type": "Organization", name: "Xaluca Tours" },
+      provider,
+      subjectOf: { "@type": "WebPage", "@id": `${url}#webpage`, url, inLanguage: lang, breadcrumb: breadcrumb("toursLanding") },
     };
   }
 
-  if (["contact", "toursLanding", "tourUpcoming"].includes(routeId)) {
+  if (routeId === "tourBespoke") {
+    return {
+      "@context": CONTEXT, "@type": "Service", "@id": `${url}#service`,
+      name, description: meta.description, url, provider,
+      areaServed: { "@type": "Country", name: "Morocco" },
+      subjectOf: { "@type": "WebPage", "@id": `${url}#webpage`, url, inLanguage: lang, breadcrumb: breadcrumb("toursLanding") },
+    };
+  }
+
+  if (["contact", "toursLanding", "tourUpcoming", "tourShort", "tourSouth", "tourFull", "tourEscapadaTanger", "tourEscapadaMarrakech"].includes(routeId)) {
     const isContact = routeId === "contact";
     const items = routeId === "tourUpcoming" && routeUrl
       ? departures.flatMap(({ tripRouteId, title }) => {
@@ -45,6 +66,7 @@ export function getRouteStructuredData(routeId, { url, site, meta, lang, departu
       description: meta.description,
       url,
       inLanguage: lang,
+      breadcrumb: breadcrumb(routeId === "toursLanding" || isContact ? undefined : "toursLanding"),
       ...(isContact ? { about: { "@id": organizationId } } : {}),
       ...(items.length ? { mainEntity: {
         "@type": "ItemList",

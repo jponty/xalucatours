@@ -131,6 +131,9 @@ export default function SeoHead({
 
     // 6. Canonical + hreflang
     if (currentUrl) ensureLink(head, "canonical", currentUrl);
+    // Static HTML also contains alternates without a dynamic marker. Remove
+    // only hreflang link nodes (not RSS or other rel=alternate links).
+    head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
     if (hreflang) {
       const map = {
         es: absolutize(hreflang.es, origin),

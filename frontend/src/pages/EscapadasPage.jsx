@@ -1,3 +1,4 @@
+import TravelSeoContent from "@/components/TravelSeoContent";
 import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -175,7 +176,6 @@ export default function EscapadasPage() {
   const t = COPY[lang] || COPY.es;
 
   useEffect(() => {
-    document.title = t.docTitle;
     window.scrollTo(0, 0);
   }, [t.docTitle]);
 
@@ -258,6 +258,7 @@ export default function EscapadasPage() {
         );
       })}
 
+      <TravelSeoContent kind="short" lang={lang} />
       <WhyXaluca pillars={ESCAPADAS_PILLARS} t={t.why} lang={lang} testid="escapadas-why" />
 
       <Testimonials

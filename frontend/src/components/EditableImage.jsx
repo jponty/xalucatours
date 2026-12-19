@@ -295,7 +295,6 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
       src={finalSrc}
       srcSet={finalSrcSet}
       sizes={finalSizes}
-      alt={decorative ? "" : imageAlt}
       className={`${className} cms-img-fade${skeletonClass}`}
       style={{ ...ratioStyle, ...blurStyle }}
       onLoad={handleLoad}
@@ -306,6 +305,8 @@ const SmartImage = ({ url, fallback, alt, describeSource, lang, className, imgPr
       data-cms-image-slot={slot || undefined}
       data-cms-alt={imageAlt || undefined}
       {...imgProps}
+      alt={decorative ? "" : imageAlt}
+      aria-hidden={decorative || imgProps?.["aria-hidden"] || undefined}
     />
     </PilotWebpPicture>
   );

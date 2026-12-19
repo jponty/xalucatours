@@ -15,7 +15,7 @@ import SaharaMarrakechArticle from "@/pages/SaharaMarrakechArticle";
 import SafeArticleHtml from "@/components/SafeArticleHtml";
 import { fetchRankspotPost, fetchRankspotPosts } from "@/lib/rankspotBlog";
 import { blogCoverSlot, describeBlogCover, isBlogCoverActive } from "@/lib/blogPhotos";
-import { canonicalUrl } from "@/lib/siteConfig";
+import { canonicalUrl, PUBLIC_SITE_ORIGIN } from "@/lib/siteConfig";
 
 const COPY = {
   breadcrumb: { es: "Inicio",  en: "Home",  fr: "Accueil" },
@@ -263,7 +263,7 @@ export default function BlogPage() {
     en: pathFor("en", "blog"),
     fr: pathFor("fr", "blog"),
   };
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const origin = PUBLIC_SITE_ORIGIN;
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
@@ -333,6 +333,15 @@ const renderBlock = (block, lang, i) => {
       </ul>
     );
   }
+  if (block.type === "source" || block.type === "links") {
+    return <ul key={i} className="mt-6 space-y-3 text-[#C16542]">
+      {block.items.map((item, j) => <li key={j}>
+        {block.type === "source"
+          ? <a className="underline underline-offset-4" href={item.url} target="_blank" rel="noopener noreferrer">{pick(item.label, lang)}</a>
+          : <Link className="underline underline-offset-4" to={item.slug ? pathFor(lang, "blog") + "/" + item.slug : pathFor(lang, item.route)}>{pick(item.label, lang)}</Link>}
+      </li>)}
+    </ul>;
+  }
   if (block.type === "quote") {
     return (
       <blockquote key={i} className="mt-10 md:mt-12 pl-6 md:pl-8 border-l-2 border-[#C16542] flex flex-col gap-3">
@@ -381,11 +390,6 @@ export function BlogPostPage() {
   }, [slug, lang]);
   const post = remotePost || getPostBySlug(slug);
 
-  useEffect(() => {
-    if (post) {
-      document.title = `${pick(post.title, lang)} · Blog · Xaluca`;
-    }
-  }, [post, lang]);
 
   if (!post && loading) return <div className="min-h-[60vh] bg-[#FDFBF7]" />;
   if (!post) {
@@ -410,8 +414,8 @@ export function BlogPostPage() {
   const related = POSTS.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 2);
 
   // ---------- SEO ----------
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const seoTitle    = `${pick(post.title, lang)} · Blog · Xaluca`;
+  const origin = PUBLIC_SITE_ORIGIN;
+  const seoTitle    = `${pick(post.title, lang)} · Xaluca Tours`;
   const seoDesc     = pick(post.excerpt, lang);
   const postPath    = pathFor(lang, "blog") + "/" + post.slug;
   const articleUrl  = origin + postPath;

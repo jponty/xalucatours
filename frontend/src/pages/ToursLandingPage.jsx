@@ -1104,7 +1104,6 @@ export default function ToursLandingPage() {
   const t = COPY[lang] || COPY.es;
 
   useEffect(() => {
-    document.title = t.docTitle;
     window.scrollTo(0, 0);
   }, [t.docTitle]);
 

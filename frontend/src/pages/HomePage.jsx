@@ -102,12 +102,6 @@ const COPY = {
   },
 };
 
-const DOC_TITLES = {
-  es: "Xaluca Tours · Viajes a medida por Marruecos",
-  en: "Xaluca Tours · Tailor-made journeys across Morocco",
-  fr: "Xaluca Tours · Voyages sur mesure au Maroc",
-};
-
 const REVIEWS_CTA = {
   es: "Ver todas las opiniones",
   en: "View all reviews",
@@ -117,7 +111,6 @@ const REVIEWS_CTA = {
 export default function HomePage() {
   const { lang } = useLanguage();
   useEffect(() => {
-    document.title = DOC_TITLES[lang] || DOC_TITLES.es;
   }, [lang]);
 
   return (

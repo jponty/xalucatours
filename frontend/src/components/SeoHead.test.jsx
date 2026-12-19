@@ -51,3 +51,29 @@ test("React replaces a prerendered JSON-LD script instead of duplicating it", ()
     delete global.IS_REACT_ACT_ENVIRONMENT;
   }
 });
+
+test("deduplicates static and dynamic hreflang without removing other alternate links", () => {
+  global.IS_REACT_ACT_ENVIRONMENT = true;
+  const root = createRoot(document.createElement("div"));
+  const alternates = { es: "/viajesamedida", en: "/en/tailor-made-tours", fr: "/fr/voyages-sur-mesure" };
+  const staticLinks = Object.entries({ ...alternates, "x-default": alternates.es }).map(([code, href]) => {
+    const link = document.createElement("link");
+    link.rel = "alternate";
+    link.hreflang = code;
+    link.href = href;
+    document.head.appendChild(link);
+    return link;
+  });
+  const feed = document.createElement("link"); feed.rel = "alternate"; feed.type = "application/rss+xml";
+  document.head.appendChild(feed);
+  try {
+    act(() => root.render(<SeoHead title="Viajes a medida" hreflang={alternates} />));
+    expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(4);
+    for (const code of ["es", "en", "fr", "x-default"]) expect(document.head.querySelectorAll(`link[hreflang="${code}"]`)).toHaveLength(1);
+    expect(feed.isConnected).toBe(true);
+    act(() => root.render(<SeoHead title="Solo en español" />));
+    expect(document.head.querySelectorAll('link[rel="alternate"][hreflang]')).toHaveLength(0);
+  } finally {
+    act(() => root.unmount()); staticLinks.forEach(link => link.remove()); feed.remove(); delete global.IS_REACT_ACT_ENVIRONMENT;
+  }
+});

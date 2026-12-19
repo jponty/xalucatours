@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { imageBankAlt } from "@/lib/imageBank";
 import EditableImage from "@/components/EditableImage";
 import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, MapPin, Plane, Mail, Phone } from "lucide-react";
@@ -77,7 +78,8 @@ const Hero = ({ data, lang, t, routeId }) => (
     <EditableImage
       slot={tripHeroSlot(routeId)}
       fallback={tripHeroImage(routeId) || data.image}
-      alt={pick(data.title, lang)}
+      alt=""
+      describeSource={imageBankAlt}
       priority
       aspectRatio="16/9"
       className="absolute inset-0 w-full h-full object-cover opacity-65"
@@ -179,7 +181,8 @@ const Gallery = ({ items, lang, t, accent, routeId }) => {
               <EditableImage
                 slot={`escapada.${routeId}.gallery.${i}`}
                 fallback={it.image}
-                alt={pick(it.kind, lang)}
+                alt=""
+                describeSource={imageBankAlt}
                 aspectRatio="5/4"
                 imgProps={{ loading: "lazy" }}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105 opacity-95"
@@ -261,7 +264,6 @@ export default function EscapadaIntroPage({ data, accent }) {
   const t = LABELS[lang] || LABELS.es;
 
   useEffect(() => {
-    document.title = `${pick(data.hero.title, lang)} · Xaluca Tours`;
     window.scrollTo(0, 0);
   }, [data, lang]);
 

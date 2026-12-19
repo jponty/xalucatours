@@ -14,9 +14,9 @@ const BRAND = "Xaluca Tours";
 // (e.g. individual trip programmes), keeping messaging consistent.
 export const DEFAULT_SEO = {
   title: T(
-    "Xaluca Tours · Viajes a medida por Marruecos",
-    "Xaluca Tours · Tailor-made journeys across Morocco",
-    "Xaluca Tours · Voyages sur mesure au Maroc"
+    "Agencia de viajes a Marruecos · Xaluca Tours",
+    "Morocco travel agency · Xaluca Tours",
+    "Agence de voyages au Maroc · Xaluca Tours"
   ),
   description: T(
     "Viaja de otra manera. Más de 30 años creando viajes personalizados e inolvidables por Marruecos — del desierto del Sáhara a las ciudades imperiales.",
@@ -34,6 +34,34 @@ const withBrand = (label) => ({
 
 const SEO = {
   home: DEFAULT_SEO,
+  whenToTravel: {
+    title: withBrand(T("Mejor época para viajar a Marruecos", "Best time to visit Morocco by month", "Quand partir au Maroc, mois par mois")),
+    description: T("Elige cuándo viajar a Marruecos según el clima, el tipo de viaje y la región. Guía por estaciones y meses para diseñar tu ruta.", "Choose the best time for your Morocco trip by month, region and travel style. Explore the seasons, from the coast to the Sahara.", "Choisissez quand partir au Maroc selon les mois, les régions et votre style de voyage. Du littoral au Sahara, préparez votre circuit."),
+  },
+  tourShort: {
+    title: withBrand(T("Escapadas a Marruecos de 3 a 5 días", "Short Morocco breaks: 3 to 5 days", "Escapades au Maroc de 3 à 5 jours")),
+    description: T("Descubre itinerarios cortos por Marrakech, Fez, Tánger, el Atlas o el desierto. Diseña tu escapada a medida según tus días.", "Explore short itineraries in Marrakech, Fez, Tangier, the Atlas or the desert. Tailor your break to the time you have.", "Découvrez Marrakech, Fès, Tanger, l’Atlas ou le désert en quelques jours. Composez une escapade sur mesure selon vos disponibilités."),
+  },
+  tourEscapadaTanger: {
+    title: withBrand(T("Escapadas a Tánger: viajes personalizados", "Tailor-made breaks in Tangier", "Escapades sur mesure à Tanger")),
+    description: T("Descubre Tánger, su medina y el norte de Marruecos a tu ritmo. Consulta programas y diseña una escapada personalizada con Xaluca Tours.", "Explore Tangier, its medina and northern Morocco at your own pace. Browse itineraries and plan a personalised short break.", "Découvrez Tanger, sa médina et le nord du Maroc à votre rythme. Consultez nos programmes et préparez une escapade personnalisée."),
+  },
+  tourEscapadaMarrakech: {
+    title: withBrand(T("Escapadas a Marrakech a tu ritmo", "Tailor-made Marrakech city breaks", "Escapades à Marrakech à votre rythme")),
+    description: T("Explora Marrakech, la medina y sus alrededores con un itinerario personalizado. Consulta las escapadas y planifica tu viaje con Xaluca.", "Explore Marrakech, its medina and surroundings on a personalised itinerary. Browse short breaks and plan your trip with Xaluca.", "Explorez Marrakech, sa médina et ses environs avec un itinéraire personnalisé. Découvrez nos escapades et préparez votre voyage."),
+  },
+  tourEnduroAventura45: {
+    title: withBrand(T("Viaje de enduro por Marruecos en 5 días", "5-day Morocco enduro trip", "Voyage enduro au Maroc en 5 jours")),
+    description: T("Itinerario de 5 días y 4 noches de enduro por el sur de Marruecos. Consulta la ruta, las etapas y las opciones de planificación.", "A five-day, four-night enduro itinerary in southern Morocco. Explore the route, stages and planning options with Xaluca Tours.", "Circuit enduro de cinq jours et quatre nuits dans le sud du Maroc. Découvrez les étapes et préparez votre aventure."),
+  },
+  tourAtlasDesierto45: {
+    title: withBrand(T("Atlas y desierto de Erg Chebbi en 5 días", "Atlas and Erg Chebbi desert in 5 days", "Atlas et désert d’Erg Chebbi en 5 jours")),
+    description: T("Viaje de 5 días y 4 noches del Alto Atlas a las dunas del Erg Chebbi. Descubre el itinerario y personaliza el viaje por Marruecos.", "A five-day, four-night journey from the High Atlas to the Erg Chebbi dunes. Explore the route and tailor your Morocco trip.", "Circuit de cinq jours et quatre nuits du Haut Atlas aux dunes d’Erg Chebbi. Découvrez les étapes et personnalisez votre voyage."),
+  },
+  tourEscapadaRakAgafay34: {
+    title: withBrand(T("Marrakech y Agafay en 4 días", "Marrakech and Agafay in 4 days", "Marrakech et Agafay en 4 jours")),
+    description: T("Escapada de 4 días y 3 noches por Marrakech y el paisaje desértico de Agafay. Consulta el programa y diseña tu viaje a medida.", "A four-day, three-night break exploring Marrakech and the Agafay desert landscape. Browse the itinerary and plan your trip.", "Escapade de quatre jours et trois nuits à Marrakech et dans le désert d’Agafay. Découvrez le programme et personnalisez votre voyage."),
+  },
   tourDesiertoAtlas56: {
     title: withBrand(T(
       "Erg Chebbi y el Alto Atlas · 5 noches",
@@ -71,7 +99,7 @@ const SEO = {
     description: T("Explora fotografías del desierto, el Atlas, las ciudades y los alojamientos que forman parte de los viajes Xaluca Tours.", "Explore photos of the desert, Atlas, cities and accommodation featured in Xaluca Tours journeys.", "Découvrez les photos du désert, de l'Atlas, des villes et des hébergements des voyages Xaluca Tours."),
   },
   tourBespoke: {
-    title: withBrand(T("Viajes a medida por Marruecos", "Tailor-made Morocco trips", "Voyages sur mesure au Maroc")),
+    title: withBrand(T("Viajes a medida a Marruecos, a tu ritmo", "Tailor-made Morocco trips at your pace", "Voyages au Maroc sur mesure, à votre rythme")),
     description: T("Diseña un itinerario personalizado por Marruecos con el equipo de Xaluca Tours, adaptado a tus fechas, intereses y ritmo.", "Design a personalised Morocco itinerary with Xaluca Tours, tailored to your dates, interests and pace.", "Concevez un itinéraire au Maroc avec Xaluca Tours, adapté à vos dates, vos envies et votre rythme."),
   },
   planTrip: {
@@ -141,7 +169,7 @@ const SEO = {
   },
 
   toursLanding: {
-    title: withBrand(T("Nuestros viajes por Marruecos", "Our Morocco tours", "Nos voyages au Maroc")),
+    title: withBrand(T("Viajes y circuitos por Marruecos", "Morocco tours & itineraries", "Voyages et circuits au Maroc")),
     description: T(
       "Explora todos nuestros viajes por Marruecos: desierto del Sáhara, Atlas, ciudades imperiales, costa atlántica y rutas a medida.",
       "Explore all our Morocco tours: the Sahara desert, the Atlas, imperial cities, the Atlantic coast and fully tailor-made routes.",
@@ -177,7 +205,7 @@ const SEO = {
   },
 
   climate: {
-    title: withBrand(T("Clima en Marruecos y mejor época para viajar", "Morocco weather and best time to travel", "Climat du Maroc et meilleure saison pour partir")),
+    title: withBrand(T("Clima en Marruecos: temperaturas mes a mes", "Morocco weather: monthly temperatures", "Climat du Maroc : températures par mois")),
     description: T(
       "Consulta el tiempo actual en Marrakech, el Atlas y el sur de Marruecos. Compara temperaturas mensuales y descubre los mejores meses para cada región.",
       "Check the current weather in Marrakech, the Atlas and southern Morocco. Compare monthly temperatures and find the best months for each region.",
@@ -267,7 +295,18 @@ const fallbackMeta = (routePath, lang) => {
   const label = programme
     ? `${topic} · ${programme[1]} ${lang === "en" ? "nights" : lang === "fr" ? "nuits" : "noches"} / ${programme[2]} ${lang === "en" ? "days" : lang === "fr" ? "jours" : "días"}`
     : topic;
-  const title = `${label} · ${BRAND}`;
+  const title = programme
+    ? `${topic} · ${programme[2]} ${lang === "en" ? "days" : lang === "fr" ? "jours" : "días"} · ${BRAND}`
+    : `${label} · ${BRAND}`;
+  if (programme) {
+    const nights = programme[1], days = programme[2];
+    const description = lang === "en"
+      ? `${days}-day, ${nights}-night Morocco itinerary: ${topic}. Explore the daily route and tailor your journey with Xaluca Tours.`
+      : lang === "fr"
+      ? `Circuit de ${days} jours et ${nights} nuits au Maroc : ${topic}. Découvrez les étapes et personnalisez votre voyage avec Xaluca Tours.`
+      : `Itinerario de ${days} días y ${nights} noches por Marruecos: ${topic}. Consulta las etapas y personaliza tu viaje con Xaluca Tours.`;
+    return { title, description };
+  }
   const description = lang === "en"
     ? `Explore ${label} with Xaluca Tours. See the itinerary and plan your Morocco trip.`
     : lang === "fr"

@@ -53,3 +53,16 @@ test("retired campaign redirects retain precedence and the generated block is cu
   expect(rules).toContainEqual({ type: "redirect", source: "/findeano2025", destination: "/findeano2026" });
   expect(() => execFileSync(process.execPath, [path.resolve("scripts/sync-render-routes.cjs"), "--check"])).not.toThrow();
 });
+
+test("SEO migration aliases have matching server and client destinations", () => {
+  const { LEGACY_REDIRECTS, redirectForPath } = require("./routes");
+  for (const [source, { lang, routeId }] of Object.entries(LEGACY_REDIRECTS)) {
+    const destination = pathFor(lang, routeId);
+    expect(ROUTES[routeId]).toBeDefined();
+    expect(redirectForPath(source)).toBe(destination);
+    expect(resolveRule(source)).toEqual({ type: "redirect", destination });
+    expect(redirectForPath(destination)).toBeNull();
+  }
+  expect(redirectForPath("/findeano2025/dia3")).toBeNull();
+  expect(redirectForPath("/semanasanta")).toBeNull();
+});

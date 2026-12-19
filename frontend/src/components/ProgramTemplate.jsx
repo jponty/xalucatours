@@ -255,6 +255,7 @@ const ProgramHero = ({ vt, t, program, lang, variant, routeId, onDownload }) => 
       slot={heroSlot}
       fallback={tripHeroImage(routeId) || vt.hero_image}
       alt=""
+      decorative
       aspectRatio="21/9"
       priority
       className="ken-burns absolute inset-0 w-full h-full object-cover"
@@ -828,7 +829,6 @@ export default function ProgramTemplate({ program, variant = "da", flipbookSrc, 
   const vt = metaOverride ? { ...baseVt, ...metaOverride } : baseVt;
 
   useEffect(() => {
-    document.title = `${vt.title} · ${pick(program.duration, lang)} · Xaluca Tours`;
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [vt.title, program.duration, lang]);
 

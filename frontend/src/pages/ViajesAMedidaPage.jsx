@@ -1,3 +1,4 @@
+import TravelSeoContent from "@/components/TravelSeoContent";
 import { MOROCCO_PHOTOS } from "@/lib/moroccoPhotos";
 import React, { useEffect } from "react";
 import { BestMonthButton } from "@/components/BestMonthFab";
@@ -554,7 +555,6 @@ export default function ViajesAMedidaPage() {
   const t = COPY[lang] || COPY.es;
 
   useEffect(() => {
-    document.title = t.docTitle;
     window.scrollTo(0, 0);
   }, [t.docTitle]);
 
@@ -588,6 +588,7 @@ export default function ViajesAMedidaPage() {
 
       <TripTypesGrid t={t.types} lang={lang} />
 
+      <TravelSeoContent kind="bespoke" lang={lang} />
       <SportsGrid t={t.sports} lang={lang} />
 
       <ProcessTimeline t={t.process} lang={lang} />
