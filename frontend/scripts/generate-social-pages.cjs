@@ -13,7 +13,11 @@ const outputArg = process.argv.indexOf("--output");
 const BUILD = outputArg < 0 ? path.join(ROOT, "build") : path.resolve(process.argv[outputArg + 1]);
 
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
-const template = fs.readFileSync(path.join(BUILD, "index.html"), "utf8");
+// Normalize the generated root on repeat runs, including builds in an existing
+// directory. Never use the previously generated home shell or schema as a template.
+const template = fs.readFileSync(path.join(BUILD, "index.html"), "utf8")
+  .replace(/<script\b(?=[^>]*\btype=["']application\/ld\+json["'])(?=[^>]*\bdata-seo=["']dynamic["'])[^>]*>[\s\S]*?<\/script>/gi, "")
+  .replace(/<div id="root">\s*<main id="static-page-content"[^>]*>[\s\S]*?<\/main>\s*<\/div>/, '<div id="root"></div>');
 const importData = (file) => import(`data:text/javascript;base64,${Buffer.from(read(file)).toString("base64")}`);
 const escapeHtml = (value) => String(value).replace(/[<>&"']/g, (c) => ({
   "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&#39;",

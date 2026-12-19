@@ -68,12 +68,15 @@ test("new travel guides include crawlable editorial body, metadata and article s
   try {
     fs.copyFileSync(path.resolve("public/index.html"), path.join(output, "index.html"));
     execFileSync(process.execPath, [path.resolve("scripts/generate-social-pages.cjs"), "--output", output]);
+    execFileSync(process.execPath, [path.resolve("scripts/generate-social-pages.cjs"), "--output", output]); // repeat on generated root
     for (const lang of SUPPORTED_LANGS) {
       for (const slug of ["marrakech-en-3-y-4-dias", "requisitos-viajar-a-marruecos"]) {
         const route = pathFor(lang, "blog") + "/" + slug;
         const html = fs.readFileSync(path.join(output, route.slice(1), "index.html"), "utf8");
         expect(html).toContain('<h2>');
         expect(html).toContain('"@type":"Article"');
+        expect([...html.matchAll(/<script type="application\/ld\+json" data-seo="dynamic">/g)]).toHaveLength(1);
+        expect(html).not.toContain('"@type":["Organization","TravelAgency"]');
         expect(html).toContain(`"inLanguage":"${lang}"`);
         expect([...html.matchAll(/hreflang=/g)]).toHaveLength(4);
         if (slug === "requisitos-viajar-a-marruecos") expect(html).toContain("https://www.acces-maroc.ma/");
